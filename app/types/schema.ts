@@ -15,9 +15,9 @@ export interface ClientBrief {
 
 // 2. Movement Meta Info
 export interface MovementMeta {
-  id: string; // e.g. "editorial-pizza"
-  title: string; // e.g. "Downtown Editorial Noir & Cast-Iron Craft"
-  styleName: string; // e.g. "Editorial Noir"
+  id: string; // e.g. "warm-organic-moes-nails"
+  title: string; // e.g. "Warm Organic Minimalism"
+  styleName: string; // e.g. "Warm Organic Minimalism"
   date: string;
   category: string;
   description: string;
@@ -47,7 +47,7 @@ export interface UniversalItem {
   body?: string | string[];
   price?: string | number;
   badge?: string;
-  status?: string; // e.g., "IN OVEN", "READY", "SOLD OUT"
+  status?: string;
   tags?: string[];
   media?: MediaAsset | string;
   metadata?: Record<string, string | number | boolean>;
@@ -61,8 +61,8 @@ export interface UniversalItem {
 
 // 5. Exhaustive Metric / Statistic Pill
 export interface MetricItem {
-  value: string; // e.g. "18:00 - 02:00", "450°F", "18 SEATS"
-  label: string; // e.g. "Service Hours", "Stone Deck Heat"
+  value: string;
+  label: string;
   caption?: string;
 }
 
@@ -72,24 +72,24 @@ export interface AudioModule {
   artist?: string;
   album?: string;
   bpm?: string | number;
-  rpm?: string; // e.g. "33⅓ RPM"
+  rpm?: string;
   audioSrc?: string;
   spotifyUrl?: string;
   coverArt?: string;
 }
 
 // 7. THE UNIVERSAL SECTION BLOCK
-// Every single section (01 to 05, Hero, etc.) uses this exact same shape.
+// Every single section (01 to 05, Hero, etc.) uses this exact shape.
 export interface UniversalSectionBlock {
   // Identifiers
-  id: string; // e.g. "hero", "slices", "story", "sound"
-  sectionNumber?: string; // e.g. "01", "02"
-  label?: string; // Menu label e.g. "Pizza Slices"
+  id: string;
+  sectionNumber?: string;
+  label?: string;
 
   // Typographic Hierarchy
   eyebrow?: string;
   title?: string;
-  titleItalic?: string; // Second-line italic display hook
+  titleItalic?: string;
   subtitle?: string;
   description?: string;
   body?: string | string[];
@@ -102,9 +102,9 @@ export interface UniversalSectionBlock {
   // Media & Visuals
   heroImage?: MediaAsset | string;
   gallery?: Array<MediaAsset | string>;
-  skilletImage?: string; // Or rotating centerpiece asset
+  skilletImage?: string;
 
-  // Numeric Stats / Fast Facts (e.g. Hero 3-stat strip)
+  // Numeric Stats / Fast Facts
   metrics?: MetricItem[];
 
   // Repeated Items / Cards / Lineups / FAQs
@@ -127,22 +127,32 @@ export interface UniversalSectionBlock {
     neighborhood?: string;
     coordinates?: string;
     hours?: string[];
-    policies?: string[]; // e.g. ["Walk-ins strictly", "Cash & Card"]
+    policies?: string[];
   };
 
-  // Safety Escape Hatch (Accepts any edge-case field without breaking)
+  // Safety Escape Hatch
   [key: string]: any;
 }
 
-// 8. Global Navigation & Footer
+// 8. Global Navigation & Footer Data
 export interface GlobalNavData {
   brandName: string;
+  subBrandName?: string;
+  logoImage?: string | null;
+  statusBadge?: string;
   menuLabel?: string;
   links: Array<{
     id?: string;
     label: string;
     href: string;
+    indexNumber?: string;
   }>;
+  primaryAction?: {
+    label: string;
+    href: string;
+    variant?: string;
+  };
+  [key: string]: any;
 }
 
 export interface GlobalFooterData {
@@ -153,38 +163,12 @@ export interface GlobalFooterData {
     label: string;
     href: string;
   }>;
+  [key: string]: any;
 }
 
-// 9. Phase 11: Build Teardown & Case Study Architecture
-export interface KeyDecision {
-  area: string; // e.g., "Hero Layout", "Typography Pair", "Audio Module"
-  choice: string; // What was implemented
-  rationale: string; // Direct practical reason behind the choice
-}
-
-export interface CommercialSignal {
-  vector: string; // e.g., "Operational Friction", "Direct Conversion", "Foot Traffic"
-  expectedOutcome: string; // Realistic expected change
-}
-
-export interface CommercialHypothesis {
-  primaryGoal: string; // Core business intent
-  signals: CommercialSignal[];
-}
-
-export interface CaseStudyRationale {
-  angle: string; // The simulated brief & cliché avoided
-  decisions: KeyDecision[]; // Key choices and the "why"
-  scrapped: string[]; // Real trials/failures scrapped during the build
-  takeaway: string; // 1 actionable rule learned
-  hypothesis: CommercialHypothesis; // Commercial viability & expected conversion impact
-}
-
-// 10. Root Movement Contract
-export interface DesignMovementPayload {
-  meta: MovementMeta;
-  brief: ClientBrief;
-  nav: GlobalNavData;
+// 9. Shared View Container for Dual-Mode (Live & Educational)
+export interface MovementSections {
+  navbar: GlobalNavData;
   hero: UniversalSectionBlock;
   section01: UniversalSectionBlock;
   section02: UniversalSectionBlock;
@@ -192,6 +176,40 @@ export interface DesignMovementPayload {
   section04: UniversalSectionBlock;
   section05: UniversalSectionBlock;
   footer: GlobalFooterData;
+  [key: string]: any;
+}
+
+// 10. Phase 11: Build Teardown & Case Study Architecture
+export interface KeyDecision {
+  area: string;
+  choice: string;
+  rationale: string;
+}
+
+export interface CommercialSignal {
+  vector: string;
+  expectedOutcome: string;
+}
+
+export interface CommercialHypothesis {
+  primaryGoal: string;
+  signals: CommercialSignal[];
+}
+
+export interface CaseStudyRationale {
+  angle: string;
+  decisions: KeyDecision[];
+  scrapped: string[];
+  takeaway: string;
+  hypothesis: CommercialHypothesis;
+}
+
+// 11. Root Movement Contract
+export interface DesignMovementPayload {
+  meta: MovementMeta;
+  brief: ClientBrief;
+  live: MovementSections;
+  educational: MovementSections;
   caseStudy: CaseStudyRationale;
   tokens?: Record<string, any>;
   curriculum?: Record<string, any>;

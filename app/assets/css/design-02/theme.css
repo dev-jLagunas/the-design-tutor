@@ -1,19 +1,24 @@
-/* ==========================================================================
-   MOVEMENT 02 STARTER BASELINE: WARM ORGANIC MINIMALISM
-   Moe's Nails (Hakusan, Ishikawa)
-   Bare-bones tokens, strict 2-font system, 8pt scales & unopinionated starters.
-   ========================================================================== */
+/* =============================================================================
+   MOVEMENT 02 THEME SYSTEM: WARM ORGANIC MINIMALISM
+   Client: Moe's Nails (Hakusan, Ishikawa)
+   ============================================================================= */
 
-/* 0. GOOGLE FONTS PREVIEW IMPORT (Temporary; refactored locally at final pass) */
+/* -----------------------------------------------------------------------------
+   00. EXTERNAL FONT LOADERS
+   ----------------------------------------------------------------------------- */
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
 
-:root {
-  /* 1. TYPOGRAPHY: STRICT 2-FONT LIMIT (CJK + Western Paired Fallbacks) */
+.moes-landing-root {
+  /* ===========================================================================
+     01. DESIGN TOKENS (CSS VARIABLES)
+     =========================================================================== */
+
+  /* --- 1.1 Typography: Strict 2-Font Limit --- */
   --font-display: "Shippori Mincho", "Cormorant Garamond", "Yu Mincho", serif;
   --font-body:
     "Zen Kaku Gothic New", "Plus Jakarta Sans", -apple-system, sans-serif;
 
-  /* 2. STANDARD TYPE SCALE */
+  /* --- 1.2 Type Scale --- */
   --text-xs: 0.75rem; /* 12px */
   --text-sm: 0.875rem; /* 14px */
   --text-base: 1rem; /* 16px */
@@ -24,7 +29,7 @@
   --text-4xl: 2.5rem; /* 40px */
   --text-5xl: 3.5rem; /* 56px */
 
-  /* 3. STANDARD SPACING SCALE (8pt System) */
+  /* --- 1.3 Spacing Scale (8pt System) --- */
   --space-1: 0.25rem; /*  4px */
   --space-2: 0.5rem; /*  8px */
   --space-3: 0.75rem; /* 12px */
@@ -35,96 +40,139 @@
   --space-16: 4rem; /* 64px */
   --space-24: 6rem; /* 96px */
 
-  /* 4. PALETTE FOUNDATION: WARM ORGANIC LINEN */
-  --color-bg: #fbf8f4; /* Warm Linen Canvas */
-  --color-surface: #f4ece1; /* Soft Cedar & Warm Clay Tile */
-  --color-card: #ffffff; /* Crisp Silk White Card Plate */
-  --color-border: #e8ded1; /* Subtle Warm Border Hairline */
-  --color-border-strong: #d8c7b5; /* Defined Border */
-  --color-text: #2d2724; /* Deep Warm Roasted Coffee */
-  --color-text-secondary: #6e635c; /* Warm Earth Taupe */
-  --color-muted: #9c8f85; /* Soft Gray */
+  /* --- 1.4 Palette: Warm Organic Linen Baseline --- */
+  --color-bg: #fbf8f4;
+  --color-surface: #f4ece1;
+  --color-card: #ffffff;
+  --color-border: #e8ded1;
+  --color-border-strong: #d8c7b5;
+  --color-text: #2d2724;
+  --color-text-secondary: #6e635c;
+  --color-muted: #9c8f85;
 
-  /* 5. PLAYFUL MID-TONE ACCENTS */
-  --accent-orange: #e08568; /* Terracotta Orange */
-  --accent-green: #7e9677; /* Botanical Sage Green */
-  --accent-pink: #de8698; /* Rosy Blush Pink */
-  --accent-yellow: #e5ac44; /* Honey Butter Yellow */
+  /* --- 1.5 Playful Mid-Tone Accents --- */
+  --accent-orange: #e08568;
+  --accent-green: #7e9677;
+  --accent-pink: #de8698;
+  --accent-yellow: #e5ac44;
 
-  /* 6. GEOMETRY & RADIUS */
+  /* --- 1.6 Geometry & Radius --- */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px; /* Warm card radius */
-  --radius-pill: 9999px; /* Pill tags & CTAs */
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
 
-  /* 7. LAYOUT DEFAULTS */
-  --container-max: 1200px;
+  /* --- 1.7 Layout Defaults & Motion --- */
+  --container-max: 1600px;
   --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
 
-/* ROOT SCOPE */
-.movement-root {
+  /* ===========================================================================
+     02. ROOT CANVAS STYLES
+     =========================================================================== */
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.7;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
 }
 
-/* TYPOGRAPHY UTILITY HOOKS */
-.font-display {
+/* =============================================================================
+   03. GLOBAL BOX-SIZING RESET
+   ============================================================================= */
+.moes-landing-root *,
+.moes-landing-root *::before,
+.moes-landing-root *::after {
+  box-sizing: border-box;
+}
+
+/* =============================================================================
+   04. TYPOGRAPHY UTILITY CLASSES
+   ============================================================================= */
+/* Font Families */
+.moes-landing-root .font-display {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
-.font-body {
+
+.moes-landing-root .font-body {
   font-family: var(--font-body);
 }
-.text-muted {
+
+/* Text Colors */
+.moes-landing-root .text-muted {
   color: var(--color-muted);
 }
-.text-secondary {
+
+.moes-landing-root .text-secondary {
   color: var(--color-text-secondary);
 }
 
-.text-xs {
+/* Font Sizes */
+.moes-landing-root .text-xs {
   font-size: var(--text-xs);
 }
-.text-sm {
+.moes-landing-root .text-sm {
   font-size: var(--text-sm);
 }
-.text-base {
+.moes-landing-root .text-base {
   font-size: var(--text-base);
 }
-.text-lg {
+.moes-landing-root .text-lg {
   font-size: var(--text-lg);
 }
-.text-xl {
+.moes-landing-root .text-xl {
   font-size: var(--text-xl);
 }
-.text-2xl {
+.moes-landing-root .text-2xl {
   font-size: var(--text-2xl);
 }
-.text-3xl {
+.moes-landing-root .text-3xl {
   font-size: var(--text-3xl);
 }
-.text-4xl {
+.moes-landing-root .text-4xl {
   font-size: var(--text-4xl);
 }
-.text-5xl {
+.moes-landing-root .text-5xl {
   font-size: var(--text-5xl);
 }
 
-/* UNOPINIONATED REUSABLE STRUCTURES */
-.container {
+/* =============================================================================
+   05. HAND-DRAWN ORGANIC GRAPHICS & ACCENTS
+   ============================================================================= */
+.moes-landing-root .organic-squiggle {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.moes-landing-root .organic-squiggle path {
+  stroke: var(--accent-pink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.moes-landing-root .organic-squiggle--orange path {
+  stroke: var(--accent-orange);
+}
+
+.moes-landing-root .organic-squiggle--yellow path {
+  stroke: var(--accent-yellow);
+}
+
+/* =============================================================================
+   06. LAYOUT PRIMITIVES & CONTAINERS
+   ============================================================================= */
+.moes-landing-root .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--space-4);
 }
 
-.card {
+.moes-landing-root .card {
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -134,7 +182,7 @@
     box-shadow var(--transition-smooth);
 }
 
-.badge {
+.moes-landing-root .badge {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -149,22 +197,52 @@
   letter-spacing: 0.04em;
 }
 
-.grid-cards {
+.moes-landing-root .grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--space-6);
 }
 
-.divider {
+.moes-landing-root .divider {
   width: 100%;
   height: 1px;
   background-color: var(--color-border);
   margin-block: var(--space-8);
 }
 
-/* UNOPINIONATED ACTIONS */
-.btn-primary,
-.btn-secondary {
+/* =============================================================================
+   07. BUTTONS & INTERACTION PRIMITIVES
+   ============================================================================= */
+/* Primary Restrained Pink Button (Navbar & Floating CTAs) */
+.moes-landing-root .btn-pink-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 20px;
+  background-color: var(--accent-pink);
+  color: #ffffff;
+  border: 1px solid var(--accent-pink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.moes-landing-root .btn-pink-soft:hover {
+  background-color: var(--color-bg);
+  color: var(--accent-pink);
+  border-color: var(--accent-pink);
+  box-shadow: 0 4px 18px rgba(222, 134, 152, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Base Theme Buttons (Holdovers from Movement Starter) */
+.moes-landing-root .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -176,30 +254,42 @@
   cursor: pointer;
   text-decoration: none;
   border-radius: var(--radius-pill);
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  border: 1px solid var(--accent-orange);
   transition:
     transform var(--transition-smooth),
     opacity var(--transition-smooth),
     background-color var(--transition-smooth);
 }
 
-.btn-primary {
-  background-color: var(--accent-orange);
-  color: #ffffff;
-  border: 1px solid var(--accent-orange);
-}
-
-.btn-primary:hover {
+.moes-landing-root .btn-primary:hover {
   opacity: 0.92;
   transform: translateY(-2px);
 }
 
-.btn-secondary {
+.moes-landing-root .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
   background-color: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
+  transition:
+    transform var(--transition-smooth),
+    opacity var(--transition-smooth),
+    background-color var(--transition-smooth);
 }
 
-.btn-secondary:hover {
+.moes-landing-root .btn-secondary:hover {
   background-color: var(--color-card);
   border-color: var(--color-border-strong);
 }
