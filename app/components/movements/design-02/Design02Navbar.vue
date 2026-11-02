@@ -50,10 +50,19 @@ const scrollToSection = (href?: string) => {
         </template>
         <template v-else>
           <span class="brand-text font-display">{{ data.brandName }}</span>
+          <div class="sidebar-squiggle-wrap" aria-hidden="true">
+            <svg
+              viewBox="0 0 160 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="organic-squiggle"
+            >
+              <path
+                d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
+              />
+            </svg>
+          </div>
         </template>
-        <span v-if="data.subBrandName" class="brand-sub">
-          {{ data.subBrandName }}
-        </span>
       </a>
 
       <!-- 2. Mid-Nav Context: Border-Only Hours & Maps Link (1024px+) -->

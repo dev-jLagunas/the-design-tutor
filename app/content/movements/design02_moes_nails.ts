@@ -84,7 +84,7 @@ export const moesNailsMovement: DesignMovementPayload = {
     hero: {
       id: "hero",
       sectionNumber: "00",
-      eyebrow: "PRIVATE NAIL ATELIER // HAKUSAN",
+      eyebrow: "プライベートネイリスト | 白山市",
       title: "自然光が心地いい、",
       titleItalic: "私だけの手元時間。",
       subtitle:
@@ -99,7 +99,7 @@ export const moesNailsMovement: DesignMovementPayload = {
         caption: "自然光が差し込むアトリエでの施術例",
       },
       primaryAction: {
-        label: "LINEで予約・空き状況を見る",
+        label: "LINEで予約",
         href: "#section-booking",
       },
       secondaryAction: {

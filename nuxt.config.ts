@@ -1,7 +1,7 @@
 // nuxt.config.ts
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
-  devtools: { enabled: true },
+  devtools: { enabled: false },
 
   modules: ["@pinia/nuxt", "@nuxt/icon", "@nuxtjs/google-fonts"],
 
