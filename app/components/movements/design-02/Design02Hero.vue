@@ -25,9 +25,7 @@ const heroImages = [
   "https://images.unsplash.com/photo-1612887390768-fb02affea7a6?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
 ];
 
-// Cutout portrait greeting
-const moePortraitUrl =
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0";
+const moePortraitUrl = "/images/design02/design02-moe-main-pic.jpg";
 
 const activeIndex = ref(0);
 let carouselTimer: ReturnType<typeof setInterval> | null = null;
@@ -226,7 +224,7 @@ const scrollToTarget = (href?: string) => {
         <!-- Vertical Nuance Feature Words (Left Flank) -->
         <ul
           v-if="data.tags?.length"
-          class="mag-feature-stack font-display mag-copy-block"
+          class="mag-feature-stack font-body mag-copy-block"
         >
           <li v-for="(tag, idx) in data.tags" :key="idx" class="feature-item">
             {{ tag }}
@@ -234,18 +232,26 @@ const scrollToTarget = (href?: string) => {
         </ul>
       </div>
 
-      <!-- 3. Right Editorial Column: Signature -> Scaled-Up Copy -> CTAs -> Moe Photo -->
+      <!-- 3. Right Editorial Column: Signature -> Copy -> CTAs -> Moe Photo -->
       <div class="col-editorial-right">
         <!-- Atelier Signature -->
         <div class="mag-author-credit">
           <span class="author-kanji font-display">Nails by Moe</span>
-          <span class="author-yellow-bar" aria-hidden="true"></span>
-          <span class="author-romaji font-body">{{
-            data.eyebrow || "MOE'S NAILS // HAKUSAN"
-          }}</span>
+          <div class="sidebar-squiggle-wrap" aria-hidden="true">
+            <svg
+              viewBox="0 0 160 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="organic-squiggle"
+            >
+              <path
+                d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
+              />
+            </svg>
+          </div>
         </div>
 
-        <!-- Body & Subtitle Context: Scaled-up and High Contrast -->
+        <!-- Body & Subtitle Context: Clean 1.5 Line Height -->
         <div class="mag-copy-block">
           <p v-if="data.subtitle" class="mag-subtitle font-display">
             {{ data.subtitle }}
@@ -255,7 +261,7 @@ const scrollToTarget = (href?: string) => {
           </p>
         </div>
 
-        <!-- Desktop Action Buttons: Directly below copy and above Moe profile -->
+        <!-- Desktop Action Buttons -->
         <div class="desktop-actions-bottom">
           <a
             v-if="data.primaryAction"
@@ -278,7 +284,7 @@ const scrollToTarget = (href?: string) => {
           </a>
         </div>
 
-        <!-- Moe Photo (Cutout portrait greeting visitors) -->
+        <!-- Moe Photo (Organic Forest Portrait Greeting) -->
         <div
           class="moe-portrait-wrap"
           aria-label="Nail artist Moe greeting visitors"
@@ -290,12 +296,15 @@ const scrollToTarget = (href?: string) => {
               class="moe-avatar-img"
               loading="lazy"
             />
-            <span class="moe-wave-hand" aria-hidden="true">👋</span>
           </div>
           <div class="moe-caption">
-            <span class="moe-name font-display">Moe / 代表</span>
+            <div class="moe-title-row">
+              <span class="moe-name font-display">Moe</span>
+              <span class="moe-role font-body">/ Atelier Owner</span>
+              <Icon name="lucide:sparkles" class="moe-sparkle-icon" />
+            </div>
             <span class="moe-sub font-body text-xs"
-              >丁寧な施術をお約束します</span
+              >自爪を育てる、心地よい時間を。</span
             >
           </div>
         </div>
@@ -306,7 +315,7 @@ const scrollToTarget = (href?: string) => {
          LAYOUT B: BALANCED WARM MINIMALIST MOBILE LAYOUT (<= 767px)
          ========================================================================= -->
     <div class="container mobile-stage-layout d-mobile-only">
-      <!-- Top Eyebrow Tag (Outline border only, no fill) -->
+      <!-- Top Eyebrow Tag -->
       <div class="mobile-badge-row">
         <span class="mobile-pill-badge font-body">{{
           data.eyebrow || "HAKUSAN // PRIVATE ATELIER"
@@ -412,7 +421,7 @@ const scrollToTarget = (href?: string) => {
         </a>
       </div>
 
-      <!-- Mobile Artist Accent (Border-only badge, no filled surface) -->
+      <!-- Mobile Artist Accent (Clean Organic Profile, No Box/Border) -->
       <div class="mobile-artist-badge">
         <img
           :src="moePortraitUrl"
@@ -421,8 +430,10 @@ const scrollToTarget = (href?: string) => {
           loading="lazy"
         />
         <div class="mobile-artist-info font-body text-xs">
-          <strong>Nails by Moe</strong>
-          <span class="artist-sub-loc">石川県白山市のプライベートサロン</span>
+          <strong class="artist-name">Nails by Moe</strong>
+          <span class="artist-sub-loc font-body"
+            >自爪を育てる、心地よい時間を。</span
+          >
         </div>
       </div>
     </div>
@@ -449,7 +460,7 @@ const scrollToTarget = (href?: string) => {
   justify-content: space-between;
   padding-block: var(--space-4) var(--space-6);
   overflow: hidden;
-  max-width: 1300px;
+  max-width: 1400px;
   margin-inline: auto;
 }
 
@@ -468,7 +479,7 @@ const scrollToTarget = (href?: string) => {
     align-items: center;
     gap: var(--space-4);
     flex: 1;
-    max-width: 1300px;
+    max-width: 1400px;
     margin-inline: auto;
   }
 }
@@ -507,7 +518,7 @@ const scrollToTarget = (href?: string) => {
 .mag-vertical-title {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  font-size: clamp(2rem, 2.5vw, 2.8rem);
+  font-size: clamp(2.4rem, 2.8vw, 2.8rem);
   letter-spacing: 0.22em;
   line-height: 1.5;
   color: var(--color-text);
@@ -543,7 +554,7 @@ const scrollToTarget = (href?: string) => {
 .editorial-triptych-stage {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 500px;
   aspect-ratio: 3 / 4;
   display: flex;
   align-items: center;
@@ -559,10 +570,9 @@ const scrollToTarget = (href?: string) => {
 .mag-scallop-crest {
   position: absolute;
   top: -1px;
-  right: -50px;
+  left: -50px;
   width: 170px;
   z-index: 8;
-  transform: rotate(25deg);
   pointer-events: none;
 }
 
@@ -637,8 +647,8 @@ const scrollToTarget = (href?: string) => {
 }
 
 .plate-dot {
-  width: 6px;
-  height: 6px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background-color: rgba(251, 248, 244, 0.6);
   cursor: pointer;
@@ -687,16 +697,16 @@ const scrollToTarget = (href?: string) => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
   z-index: 6;
 }
 
 .feature-item {
-  font-size: var(--text-xl);
-  letter-spacing: 0.18em;
+  font-size: var(--text-base);
+  letter-spacing: 0.15em;
   color: var(--color-text);
   white-space: nowrap;
   display: inline-block;
+  line-height: 1.5;
 }
 
 /* 3. Desktop Right Column (Signature -> Scaled-Up Copy -> CTAs -> Moe Card) */
@@ -709,7 +719,12 @@ const scrollToTarget = (href?: string) => {
   max-height: 600px;
   z-index: 10;
   padding-left: var(--space-2);
-  margin-left: -5rem;
+  margin-left: -8rem;
+}
+
+.sidebar-squiggle-wrap {
+  width: 130px;
+  margin-top: var(--space-2);
 }
 
 .mag-author-credit {
@@ -720,66 +735,47 @@ const scrollToTarget = (href?: string) => {
 }
 
 .author-kanji {
-  font-size: var(--text-lg);
+  font-size: var(--text-2xl);
   letter-spacing: 0.28em;
   color: var(--color-text);
   font-weight: 600;
-}
-
-.author-romaji {
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  color: var(--color-muted);
-}
-
-.author-yellow-bar {
-  width: 120px;
-  height: 2px;
-  background-color: var(--accent-pink);
-  margin-top: 4px;
-  display: block;
+  line-height: 1.5;
 }
 
 .mag-copy-block {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  text-shadow:
-    0 1px 12px rgba(251, 248, 244, 0.95),
-    0 0 2px rgba(251, 248, 244, 0.9);
+  font-weight: 500;
 }
 
-/* Scaled-up desktop copy size */
 .mag-subtitle {
-  font-size: var(--text-xl);
-  line-height: 1.6;
+  font-size: var(--text-lg);
+  line-height: 1.5;
   color: var(--color-text);
-  font-weight: 600;
   margin: 0;
-  font-family: var(--font-body);
 }
 
 .mag-description {
   font-size: var(--text-base);
-  line-height: 1.8;
+  line-height: 1.5;
   color: var(--color-text);
-  margin: 0;
-  font-weight: 500;
   font-family: var(--font-body);
+  margin: 0;
 }
 
 @media (min-width: 1024px) {
   .mag-subtitle {
     font-size: var(--text-xl);
-    line-height: 1.6;
+    line-height: 1.5;
   }
   .mag-description {
     font-size: var(--text-base);
-    line-height: 1.85;
+    line-height: 1.5;
   }
 }
 
-/* Desktop Actions: Placed below copy, above Moe profile */
+/* Desktop Actions */
 .desktop-actions-bottom {
   display: flex;
   flex-direction: column;
@@ -793,6 +789,7 @@ const scrollToTarget = (href?: string) => {
   width: 100%;
   padding-block: 14px;
   font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 .cta-icon,
@@ -809,6 +806,7 @@ const scrollToTarget = (href?: string) => {
   text-decoration: none;
   padding: 4px 0;
   font-size: var(--text-sm);
+  line-height: 1.5;
   transition: color var(--transition-smooth);
 }
 
@@ -816,44 +814,43 @@ const scrollToTarget = (href?: string) => {
   color: var(--accent-pink);
 }
 
-/* Moe Greeting Frame (Outline only, no fill) */
+/* Moe Greeting: Refined Nature Cutout Style (No Boxy Border) */
 .moe-portrait-wrap {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin-top: auto;
-  padding: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: none;
 }
 
 .moe-avatar-frame {
-  position: relative;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
+  border-radius: 14px 4px 14px 4px;
+  overflow: hidden;
 }
 
 .moe-avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-border);
-}
-
-.moe-wave-hand {
-  position: absolute;
-  bottom: -2px;
-  right: -4px;
-  font-size: 1rem;
-  line-height: 1;
+  display: block;
 }
 
 .moe-caption {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+}
+
+.moe-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
 }
 
 .moe-name {
@@ -862,9 +859,21 @@ const scrollToTarget = (href?: string) => {
   color: var(--color-text);
 }
 
-.moe-sub {
-  color: var(--color-muted);
+.moe-role {
   font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.moe-sparkle-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--accent-yellow);
+}
+
+.moe-sub {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
 }
 
 /* =============================================================================
@@ -877,7 +886,6 @@ const scrollToTarget = (href?: string) => {
   text-align: center;
   gap: var(--space-4);
   padding-inline: var(--space-4);
-  padding-top: var(--space-3);
   padding-bottom: var(--space-4);
 }
 
@@ -889,24 +897,23 @@ const scrollToTarget = (href?: string) => {
 
 .mobile-pill-badge {
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: var(--color-text-secondary);
   background: transparent;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-muted);
   padding: 4px 14px;
   border-radius: var(--radius-pill);
+  line-height: 1.5;
 }
 
 .mobile-hero-title {
   font-size: clamp(1.85rem, 6.8vw, 2.5rem);
   line-height: 1.32;
-  letter-spacing: 0.05em;
   color: var(--color-text);
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  margin-top: -0.5rem;
 }
 
 .title-line {
@@ -931,7 +938,7 @@ const scrollToTarget = (href?: string) => {
   position: absolute;
   top: -14px;
   right: calc(50% - 130px);
-  width: 140px;
+  width: 200px;
   z-index: 6;
   pointer-events: none;
 }
@@ -943,7 +950,7 @@ const scrollToTarget = (href?: string) => {
 
 .mobile-card-carousel {
   position: relative;
-  width: 270px;
+  width: 200px;
   aspect-ratio: 3 / 4;
   display: flex;
   align-items: center;
@@ -1012,8 +1019,8 @@ const scrollToTarget = (href?: string) => {
 }
 
 .mobile-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: rgba(251, 248, 244, 0.65);
   cursor: pointer;
@@ -1042,16 +1049,16 @@ const scrollToTarget = (href?: string) => {
 .mobile-subtitle {
   font-size: var(--text-lg);
   color: var(--color-text);
-  line-height: 1.55;
-  margin-bottom: var(--space-2);
-  font-weight: 600;
+  line-height: 1.5;
+  margin-top: -1rem;
+  text-align: start;
 }
 
 .mobile-description {
   font-size: var(--text-base);
   color: var(--color-text);
-  line-height: 1.75;
-  margin: 0;
+  line-height: 1.5;
+  text-align: start;
 }
 
 .mobile-actions-stack {
@@ -1067,36 +1074,42 @@ const scrollToTarget = (href?: string) => {
   width: 100%;
   padding-block: 14px;
   font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
+/* Mobile Artist: Pure Minimalist Attribution, Zero Box/Fill */
 .mobile-artist-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin-top: var(--space-2);
-  padding: 6px 14px;
+  padding: 0;
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border: none;
 }
 
 .mobile-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px 2px 8px 2px;
   object-fit: cover;
-  border: 1px solid var(--color-border-strong);
 }
 
 .mobile-artist-info {
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.artist-name {
   color: var(--color-text);
-  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .artist-sub-loc {
   color: var(--color-text-secondary);
+  font-size: 0.7rem;
 }
 
 /* Bottom Colophon */
@@ -1109,5 +1122,6 @@ const scrollToTarget = (href?: string) => {
   font-size: var(--text-sm);
   letter-spacing: 0.28em;
   color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 </style>
