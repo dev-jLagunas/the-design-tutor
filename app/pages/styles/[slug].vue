@@ -25,8 +25,8 @@ onMounted(() => {
     />
 
     <!-- Design 02 (Your New Fake Project) -->
-    <!-- <MovementsDesign02Design02Landing
-      v-else-if="route.params.slug === 'editorial-nail-studio'"
-    /> -->
+    <MovementsDesign02Design02Landing
+      v-else-if="route.params.slug === 'moes-nails'"
+    />
   </main>
 </template>

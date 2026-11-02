@@ -11,6 +11,7 @@ import type {
 } from "~/types/movement";
 
 import { editorialPizzaMovement } from "~/content/movements/editorial_pizza";
+import { moesNailsMovement } from "~/content/movements/design02_moes_nails";
 
 export interface MovementMetaCard {
   id: string;
@@ -27,6 +28,8 @@ export interface MovementMetaCard {
 // 1. Single source of truth registry for complete movement definitions
 const movementRegistry: Record<string, MovementDefinition> = {
   "editorial-pizza": editorialPizzaMovement,
+  // @ts-ignore
+  "moes-nails": moesNailsMovement,
 };
 
 // 2. Card catalog metadata for the homepage index
@@ -43,18 +46,18 @@ const catalogMeta: MovementMetaCard[] = [
     image: "/images/design01/design-01-screenshot.webp",
     icon: "lucide:disc",
   },
-  // {
-  //   id: "editorial-noir-foundry-02",
-  //   slug: "editorial-nail-studio",
-  //   vol: "Style 02",
-  //   edition: "November 2026",
-  //   category: "Editorial",
-  //   title: "Minimalist Studio & Precision Craft",
-  //   description:
-  //     "Monochrome framing, hairline borders, and high-fashion editorial typography applied to a boutique private studio.",
-  //   image: "/images/design02/placeholder.webp",
-  //   icon: "lucide:sparkles",
-  // },
+  {
+    id: "warm-organic-moes-nails",
+    slug: "moes-nails",
+    vol: "Style 02",
+    edition: "November 2026",
+    category: "Minimalism",
+    title: "Warm Organic Minimalism Moe's Nails",
+    description:
+      "Linen textures, soft rounded geometry, and calm Japanese editorial typography built for an intimate home nail studio in Hakusan.",
+    image: "/images/design02/design-02-cover.webp",
+    icon: "lucide:sparkles",
+  },
 ];
 
 export const useShowcaseStore = defineStore("showcase", () => {
