@@ -133,13 +133,121 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // LIVE MODE: Section 01 (Flat-rate service offerings & nail care)
     section01: {
-      id: "section-services",
+      id: "services",
       sectionNumber: "01",
-      eyebrow: "MENU & PRICE",
-      title: "明朗な定額メニュー",
-      subtitle:
-        "すべてのメニューに丁寧な甘皮ケアと保湿トリートメントを含みます。",
+      label: "Services & Pricing",
+      eyebrow: "MENU & PRICING",
+      title: "自爪をいたわる、明朗な定額コース",
+      titleItalic: "Simple Flat Rates",
+      subtitle: "追加料金のない、透明な施術メニュー",
+      description:
+        "すべてのメニューに甘皮ケア・整爪・指先保湿が含まれています。追加料金の不安なく、心からリラックスして手元時間をお楽しみいただけるよう、わかりやすい定額料金を設定しています。",
+      badge: "全メニュー甘皮ケア・税込",
+      body: "※表示価格はすべて税込です。お支払いは現金のほか、各種クレジットカード、PayPayに対応しています。",
+      primaryAction: {
+        label: "LINEで予約・相談する",
+        href: "https://line.me",
+      },
+      items: [
+        {
+          id: "care",
+          title: "自爪育成・美爪ケア",
+          subtitle: "Natural Nail Care & Conditioning",
+          eyebrow: "Basic Care",
+          price: 5500,
+          badge: "初回おすすめ",
+          status: "60分",
+          tags: ["green", "ケア重視"],
+          description:
+            "ジェルを塗布せず、自爪本来の健康と清潔感を育てるケア専門コース。お仕事柄ネイルができない方にも人気です。",
+          body: "※オフが必要な場合は別途オフメニューをお選びください。",
+          features: [
+            "丁寧なウォーター甘皮ケア",
+            "自爪の形・長さの調整（ファイリング）",
+            "表面の艶出し・強化トリートメント",
+            "オーガニックオイルによる指先保湿マッサージ",
+          ],
+          metadata: {
+            accent: "green",
+            duration: "60分",
+            currency: "¥",
+          },
+        },
+        {
+          id: "single",
+          title: "ワンカラー & グラデーション",
+          subtitle: "Single Tone & Sheer Nuance",
+          eyebrow: "Gel Color",
+          price: 7700,
+          badge: "オフィスネイル人気",
+          status: "75分",
+          tags: ["orange", "パラジェル"],
+          description:
+            "手肌が一番美しく見える絶妙な調色にこだわった単色コース。光の当たり方で表情が変わる透明感ある仕上がりです。",
+          body: "※カラーの調色（ミキシング）も無料で承ります。",
+          features: [
+            "自爪を削らないパラジェルベース使用",
+            "肌なじみの良い厳選50色以上のシアーカラー",
+            "爪先まで美しい艶を保つトップコーティング",
+            "ウォーター甘皮ケア・保湿仕上げ込み",
+          ],
+          metadata: {
+            accent: "orange",
+            duration: "75分",
+            currency: "¥",
+          },
+        },
+        {
+          id: "nuance",
+          title: "季節のニュアンスアート",
+          subtitle: "Signature Hand-Painted Art",
+          eyebrow: "Design Art",
+          price: 9900,
+          badge: "Moe's Signature",
+          status: "90分",
+          tags: ["pink", "シグネチャー"],
+          description:
+            "水彩のにじみや繊細な箔使いで仕上げるシグネチャーデザイン。日常の所作に溶け込む、主張しすぎないアートです。",
+          body: "※デザインの細かなご要望もLINEにて事前相談可能です。",
+          features: [
+            "天然石・水彩・金箔を重ねる奥行きアート",
+            "両手4〜6本のアート＋肌なじみベースカラー",
+            "お持ち込み画像やイメージからの完全パーソナル調色",
+            "自爪を傷めないパラジェル＋丁寧な甘皮ケア",
+          ],
+          metadata: {
+            accent: "pink",
+            duration: "90分",
+            currency: "¥",
+          },
+        },
+        {
+          id: "off-repair",
+          title: "丁寧なオフ & 亀裂補強",
+          subtitle: "Gentle Gel Removal & Repair",
+          eyebrow: "Maintenance",
+          price: 3300,
+          badge: "自爪保護重視",
+          status: "45分",
+          tags: ["yellow", "自爪保護"],
+          description:
+            "ジェルをお休みされる方や、他店ジェルの付け替えオフ。自爪の層を傷つけずに優しく丁寧に取り外します。",
+          body: "※付け替えとセットの場合、自店オフは無料となります。",
+          features: [
+            "自爪を薄く削らないアセトンレス対応",
+            "亀裂・割れ爪のシルク補強（1本 550円）",
+            "自店付け替え時はオフ代無料サービス",
+            "指先を乾燥から守るキューティクルリペア",
+          ],
+          metadata: {
+            accent: "yellow",
+            duration: "45分",
+            currency: "¥",
+          },
+        },
+      ],
     },
 
     section02: {
@@ -231,8 +339,8 @@ export const moesNailsMovement: DesignMovementPayload = {
       id: "hero",
       sectionNumber: "00",
       eyebrow: "DESIGN SPEC // WARM ORGANIC MINIMALISM",
-      title: "TACTILE SERENITY,",
-      titleItalic: "INTENTIONAL SPACE.",
+      title: "自然光が心地いい、",
+      titleItalic: "私だけの手元時間",
       subtitle:
         "Deconstructing warm minimalism: natural linen tones, pill-radius containers, and calm editorial serifs.",
       description:
@@ -279,13 +387,121 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // EDUCATIONAL MODE: Section 01 (Deconstruction of Warm Minimalism principles)
     section01: {
-      id: "section-services",
+      id: "services",
       sectionNumber: "01",
-      eyebrow: "01 // SYSTEM ANATOMY",
-      title: "All-Inclusive Flat Architecture",
-      subtitle:
-        "Eliminating cognitive friction and surprise pricing through transparent card containers.",
+      label: "Aesthetic Foundations",
+      eyebrow: "CORE CHARACTERISTICS",
+      title: "The 4 Pillars of Warm Minimalism",
+      titleItalic: "Design Architecture",
+      subtitle: "Deconstructing Tactile, Organic Digital Spaces",
+      description:
+        "A systematic deconstruction of Warm Organic Minimalism: how tactile linen surfaces, human-centered curvature, grounded chromatic accents, and intentional emptiness replace cold digital sterile boxes with welcoming domestic warmth[cite: 27].",
+      badge: "Editorial System Specs",
+      body: "All four design rules maintain exact optical parity between Japanese Live and English Educational toggles[cite: 25, 26].",
+      primaryAction: {
+        label: "Explore Curriculum Specs",
+        href: "#curriculum",
+      },
+      items: [
+        {
+          id: "canvas",
+          title: "Tactile Linen Canvas",
+          subtitle: "Ditching Clinical Whites",
+          eyebrow: "Surface Theory",
+          price: 1,
+          badge: "Visual Substrate",
+          status: "Base Layer",
+          tags: ["green", "Substrate"],
+          description:
+            "Clinical white boxes create cognitive strain and institutional coldness[cite: 27]. By grounding the canvas in natural linen pulp and warm wood values, the interface mirrors artisanal stationery[cite: 27].",
+          body: "References: Kenya Hara's 'White' and Scandinavian material design[cite: 27].",
+          features: [
+            "Warm linen base (#FBF8F4) replacing stark #FFFFFF[cite: 25, 27]",
+            "Deep roasted espresso (#2D2724) avoiding harsh #000000[cite: 25, 27]",
+            "Base-frequency 0.75 procedural SVG micro-noise texture[cite: 20, 23]",
+            "Subtle diffused halos eliminating clinical edge fatigue[cite: 25, 27]",
+          ],
+          metadata: {
+            accent: "green",
+            ruleNumber: "Rule 01",
+            principle: "Substrate Architecture",
+          },
+        },
+        {
+          id: "geometry",
+          title: "Pill Radii & Organic Flow",
+          subtitle: "Tactile Touch Comfort",
+          eyebrow: "Geometry Scale",
+          price: 2,
+          badge: "Humanist Curves",
+          status: "Shape System",
+          tags: ["orange", "Geometry"],
+          description:
+            "Sharp 90-degree corners trigger unconscious visual caution[cite: 27]. Humanist contours inspired by Alvar Aalto's bent birch soften interface boundaries, inviting physical touch[cite: 27].",
+          body: "Derived from Alvar Aalto's bent wood sanatorium philosophy[cite: 27].",
+          features: [
+            "Full 9999px pill geometry for buttons, chips, and meta badges[cite: 25, 27]",
+            "Relaxed 16px to 20px card corner curvature for visual softness[cite: 27]",
+            "Strict 44px+ touch-box boundary on mobile touch targets[cite: 26]",
+            "Asymmetric organic framing mimicking natural wood and ceramics[cite: 25, 27]",
+          ],
+          metadata: {
+            accent: "orange",
+            ruleNumber: "Rule 02",
+            principle: "Contour Softening",
+          },
+        },
+        {
+          id: "chroma",
+          title: "Balanced Mid-Tone Accents",
+          subtitle: "Personality Without Glare",
+          eyebrow: "Chromatic System",
+          price: 3,
+          badge: "4-Tone Palette",
+          status: "Color Harmony",
+          tags: ["pink", "Palette"],
+          description:
+            "Instead of washed-out pastels or screaming neons, four mid-tone earth pigments inject creative cheer and visual hierarchy while remaining anchored to the neutral paper base[cite: 25, 27].",
+          body: "Carefully calibrated to retain 4.5:1 contrast against warm linen[cite: 25, 26].",
+          features: [
+            "Terracotta Orange (#E08568) for warmth and prompt visibility[cite: 25, 27]",
+            "Botanical Sage (#7E9677) denoting organic safety and verified state[cite: 25, 27]",
+            "Rosy Blush Pink (#DE8698) guiding primary conversion CTAs[cite: 20, 25]",
+            "Honey Butter Yellow (#E5AC44) as playful typographic accents[cite: 20, 25]",
+          ],
+          metadata: {
+            accent: "pink",
+            ruleNumber: "Rule 03",
+            principle: "Chromatic Balance",
+          },
+        },
+        {
+          id: "ma-space",
+          title: "Intentional Ma (余白) & Craft",
+          subtitle: "Negative Space as Content",
+          eyebrow: "Spatial Cadence",
+          price: 4,
+          badge: "Mingei Philosophy",
+          status: "Layout Rhythm",
+          tags: ["yellow", "Rhythm"],
+          description:
+            "Rooted in the Japanese concept of Ma (間), emptiness is treated as an active structural element[cite: 27]. Eliminating aggressive banners and complex dashboards establishes an unhurried, reassuring pace[cite: 27].",
+          body: "Influenced by Sōetsu Yanagi's Mingei utilitarian folk-art movement[cite: 27].",
+          features: [
+            "Strict 1.5 line-height discipline preventing vertical sprawl[cite: 20, 27]",
+            "Uncluttered negative space allowing photography to breathe[cite: 27]",
+            "Predictable transparent flat pricing removing purchase anxiety[cite: 26]",
+            "Authentic macro daylight photography over glossy stock flash[cite: 25, 27]",
+          ],
+          metadata: {
+            accent: "yellow",
+            ruleNumber: "Rule 04",
+            principle: "Intentional Interval",
+          },
+        },
+      ],
     },
 
     section02: {

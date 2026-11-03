@@ -6,6 +6,7 @@ import { useShowcaseStore } from "~/stores/useShowcaseStore";
 
 import Design02Navbar from "./Design02Navbar.vue";
 import Design02Hero from "./Design02Hero.vue";
+import Design02SectionOne from "./Design02Section01.vue";
 
 const route = useRoute();
 const store = useShowcaseStore();
