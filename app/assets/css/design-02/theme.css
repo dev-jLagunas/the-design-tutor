@@ -1,19 +1,20 @@
 /* =============================================================================
    MOVEMENT 02 THEME SYSTEM: WARM ORGANIC MINIMALISM
    Client: Moe's Nails (Hakusan, Ishikawa)
+   Design System Baseline: Strict Typography, Reusable Utilities, Tactile Linen
    ============================================================================= */
 
 /* -----------------------------------------------------------------------------
    00. EXTERNAL FONT LOADERS
    ----------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
 
 .moes-landing-root {
   /* ===========================================================================
      01. DESIGN TOKENS (CSS VARIABLES)
      =========================================================================== */
 
-  /* --- 1.1 Typography: Strict 2-Font Limit --- */
+  /* --- 1.1 Typography: Strict 2-Family Limit --- */
   --font-display: "Shippori Mincho", "Cormorant Garamond", "Yu Mincho", serif;
   --font-body:
     "Zen Kaku Gothic New", "Plus Jakarta Sans", -apple-system, sans-serif;
@@ -50,29 +51,35 @@
   --color-text-secondary: #6e635c;
   --color-muted: #9c8f85;
 
-  /* --- 1.5 Playful Mid-Tone Accents --- */
+  /* --- 1.5 Mid-Tone Accents --- */
   --accent-orange: #e08568;
   --accent-green: #7e9677;
   --accent-pink: #de8698;
   --accent-yellow: #e5ac44;
 
-  /* --- 1.6 Geometry & Radius --- */
+  /* --- 1.6 Geometry & Radius Tokens --- */
+  --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
   --radius-pill: 9999px;
 
   /* --- 1.7 Layout Defaults & Motion --- */
-  --container-max: 1600px;
+  --container-max: 1400px;
   --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
 
   /* ===========================================================================
      02. ROOT CANVAS STYLES
      =========================================================================== */
   background-color: var(--color-bg);
+  /* Tactile Linen Noise: Injected via procedural SVG noise (2.5% opacity) */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
   color: var(--color-text);
   font-family: var(--font-body);
-  line-height: 1.7;
+  line-height: var(--line-height-normal);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
@@ -88,55 +95,208 @@
 }
 
 /* =============================================================================
-   04. TYPOGRAPHY UTILITY CLASSES
+   04. TYPOGRAPHY SYSTEM
+   Rule: Line-height capped at 1.5. Headers use Mincho, UI/Body uses Gothic.
    ============================================================================= */
-/* Font Families */
+/* Font Family Hooks */
 .moes-landing-root .font-display {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  line-height: var(--line-height-normal);
 }
 
 .moes-landing-root .font-body {
   font-family: var(--font-body);
+  line-height: var(--line-height-normal);
 }
 
 /* Text Colors */
-.moes-landing-root .text-muted {
-  color: var(--color-muted);
+.moes-landing-root .text-primary {
+  color: var(--color-text);
 }
-
 .moes-landing-root .text-secondary {
   color: var(--color-text-secondary);
 }
+.moes-landing-root .text-muted {
+  color: var(--color-muted);
+}
+.moes-landing-root .text-pink {
+  color: var(--accent-pink);
+}
+.moes-landing-root .text-yellow {
+  color: var(--accent-yellow);
+}
 
-/* Font Sizes */
+/* Standard Font Sizes */
 .moes-landing-root .text-xs {
   font-size: var(--text-xs);
+  line-height: var(--line-height-normal);
 }
 .moes-landing-root .text-sm {
   font-size: var(--text-sm);
+  line-height: var(--line-height-normal);
 }
 .moes-landing-root .text-base {
   font-size: var(--text-base);
+  line-height: var(--line-height-normal);
 }
 .moes-landing-root .text-lg {
   font-size: var(--text-lg);
+  line-height: var(--line-height-normal);
 }
 .moes-landing-root .text-xl {
   font-size: var(--text-xl);
+  line-height: var(--line-height-normal);
 }
 .moes-landing-root .text-2xl {
   font-size: var(--text-2xl);
+  line-height: var(--line-height-normal);
 }
 .moes-landing-root .text-3xl {
   font-size: var(--text-3xl);
+  line-height: var(--line-height-tight);
 }
 .moes-landing-root .text-4xl {
   font-size: var(--text-4xl);
+  line-height: var(--line-height-tight);
 }
 .moes-landing-root .text-5xl {
   font-size: var(--text-5xl);
+  line-height: var(--line-height-tight);
+}
+
+/* --- REUSABLE TYPOGRAPHIC PATTERNS --- */
+
+/* Eyebrows: Use above section headlines (all caps, wide tracking) */
+.moes-landing-root .eyebrow-text {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-muted);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+}
+
+/* Vertical Text: Use for magazine spine columns and Japanese editorial vertical accents */
+.moes-landing-root .vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.22em;
+  line-height: var(--line-height-normal);
+}
+
+/* Captions / Credits: Use below photos or inside artist cards */
+.moes-landing-root .caption-text {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+/* --- REUSABLE HERO & EDITORIAL TYPOGRAPHIC PATTERNS --- */
+
+/* 
+   Display Vertical Headline:
+   Use for main editorial Japanese headline titles (e.g., column 1 on desktop).
+   Applies large display Mincho, vertical typesetting, and 1.5 line spacing.
+*/
+.moes-landing-root .headline-vertical {
+  font-family: var(--font-display);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: var(--text-3xl);
+  letter-spacing: 0.22em;
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* 
+   Mobile Flank Title:
+   Use for vertical titles bracketing/sandwiching media on mobile & tablet viewports.
+   Responsive clamp ensures text scales gracefully beside compact carousels.
+*/
+.moes-landing-root .flank-title-vertical {
+  font-family: var(--font-display);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: clamp(1.6rem, 4vw, var(--text-3xl));
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* 
+   Editorial Subtitle / Lead Paragraph:
+   Use for primary lead-in summaries and section intro headers directly under brand credits.
+*/
+.moes-landing-root .editorial-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .moes-landing-root .editorial-subtitle {
+    font-size: var(--text-xl);
+  }
+}
+
+/* 
+   Editorial Body Copy:
+   Use for longform descriptive text blocks. Uses Gothic body font with high-contrast espresso.
+*/
+.moes-landing-root .editorial-description {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* 
+   Studio Kanji Signature:
+   Use for brand title marks and atelier signatures (e.g., "Nails by Moe", "モエズネイルズ").
+*/
+.moes-landing-root .studio-signature-kanji {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+}
+
+/* 
+   Feature Spec Word:
+   Use for vertical or floating bullet feature words flanking photographs and showcase plates.
+*/
+.moes-landing-root .feature-spec-tag {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  letter-spacing: 0.15em;
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* 
+   Colophon Studio Signature:
+   Use for bottom publisher/studio colophons (centered at section footers).
+*/
+.moes-landing-root .colophon-studio-text {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.28em;
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  text-align: center;
 }
 
 /* =============================================================================
@@ -154,66 +314,33 @@
   stroke-linecap: round;
 }
 
-.moes-landing-root .organic-squiggle--orange path {
-  stroke: var(--accent-orange);
-}
-
 .moes-landing-root .organic-squiggle--yellow path {
   stroke: var(--accent-yellow);
 }
 
-/* =============================================================================
-   06. LAYOUT PRIMITIVES & CONTAINERS
-   ============================================================================= */
-.moes-landing-root .container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--space-4);
+.moes-landing-root .organic-squiggle--orange path {
+  stroke: var(--accent-orange);
 }
 
-.moes-landing-root .card {
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  transition:
-    transform var(--transition-smooth),
-    box-shadow var(--transition-smooth);
+/* Accent Underline Bar: 2px wide line used below author/artist name */
+.moes-landing-root .accent-line-bar {
+  display: block;
+  width: 110px;
+  height: 2px;
+  background-color: var(--accent-pink);
+  margin-top: var(--space-1);
 }
 
-.moes-landing-root .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-xs);
-  font-family: var(--font-body);
-  font-weight: 600;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface);
-  color: var(--color-text-secondary);
-  letter-spacing: 0.04em;
-}
-
-.moes-landing-root .grid-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-6);
-}
-
-.moes-landing-root .divider {
-  width: 100%;
-  height: 1px;
-  background-color: var(--color-border);
-  margin-block: var(--space-8);
+.moes-landing-root .accent-line-bar--yellow {
+  background-color: var(--accent-yellow);
 }
 
 /* =============================================================================
-   07. BUTTONS & INTERACTION PRIMITIVES
+   06. BUTTONS & INTERACTIVE PRIMITIVES
+   Rule: Strict dimension parity. All buttons use 10px 20px padding and pill radius.
    ============================================================================= */
-/* Primary Restrained Pink Button (Navbar & Floating CTAs) */
+
+/* 1. Primary Action: Filled Accent-Pink with Soft Pink Glow Hover */
 .moes-landing-root .btn-pink-soft {
   display: inline-flex;
   align-items: center;
@@ -223,11 +350,12 @@
   background-color: var(--accent-pink);
   color: #ffffff;
   border: 1px solid var(--accent-pink);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
+  line-height: var(--line-height-normal);
   text-decoration: none;
   cursor: pointer;
   transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -237,59 +365,191 @@
   background-color: var(--color-bg);
   color: var(--accent-pink);
   border-color: var(--accent-pink);
-  box-shadow: 0 4px 18px rgba(222, 134, 152, 0.22);
+  box-shadow: 0 6px 22px rgba(222, 134, 152, 0.35);
   transform: translateY(-1px);
 }
 
-/* Base Theme Buttons (Holdovers from Movement Starter) */
-.moes-landing-root .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-6);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  border-radius: var(--radius-pill);
-  background-color: var(--accent-orange);
-  color: #ffffff;
-  border: 1px solid var(--accent-orange);
-  transition:
-    transform var(--transition-smooth),
-    opacity var(--transition-smooth),
-    background-color var(--transition-smooth);
-}
-
-.moes-landing-root .btn-primary:hover {
-  opacity: 0.92;
-  transform: translateY(-2px);
-}
-
+/* 2. Secondary Action: Transparent Outline with Subtle Border & Soft Glow on Hover */
 .moes-landing-root .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-6);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
+  padding: 10px 20px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  transition:
-    transform var(--transition-smooth),
-    opacity var(--transition-smooth),
-    background-color var(--transition-smooth);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: var(--line-height-normal);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .moes-landing-root .btn-secondary:hover {
-  background-color: var(--color-card);
+  background-color: transparent;
+  color: var(--accent-pink);
+  border-color: var(--accent-pink);
+  box-shadow: 0 4px 16px rgba(222, 134, 152, 0.18);
+  transform: translateY(-1px);
+}
+
+/* 3. Tertiary Action: Quiet inline link with slide micro-interaction */
+.moes-landing-root .btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  padding: var(--space-1) 0;
+  transition:
+    color var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+.moes-landing-root .btn-tertiary:hover {
+  color: var(--accent-pink);
+  transform: translateX(2px);
+}
+
+/* =============================================================================
+   07. INFORMATION PILLS, BADGES & ICONS
+   Use when displaying studio hours, location tags, live badges, and social triggers.
+   ============================================================================= */
+
+/* Outlined Pill: Used for hours, booking policy, and metadata (no filled background) */
+.moes-landing-root .pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: transparent;
+  border: none;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text);
+  font-weight: 500;
+  line-height: var(--line-height-normal);
+}
+
+/* Status Indicator Dot: Used inside pills to denote live status / open hours */
+.moes-landing-root .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  flex-shrink: 0;
+}
+
+.moes-landing-root .status-dot--pink {
+  background-color: var(--accent-pink);
+}
+.moes-landing-root .status-dot--yellow {
+  background-color: var(--accent-yellow);
+}
+
+/* Badge Chip: Used for categories and secondary tag labels */
+.moes-landing-root .badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 12px;
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+  line-height: var(--line-height-normal);
+}
+
+/* SNS Icon Button: 32x32 interactive touch target for social channels */
+.moes-landing-root .sns-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+.moes-landing-root .sns-icon-btn:hover {
+  color: var(--accent-pink);
+  transform: translateY(-1px);
+}
+
+/* Minimalist Hamburger / Drawer Toggle: Border with soft shadow on hover */
+.moes-landing-root .toggle-icon-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 8px;
+  transition:
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+}
+
+.moes-landing-root .toggle-icon-btn:hover {
   border-color: var(--color-border-strong);
+  box-shadow: 0 4px 14px rgba(45, 39, 36, 0.08);
+}
+
+/* =============================================================================
+   08. LAYOUT CONTAINERS & SURFACE CARDS
+   ============================================================================= */
+.moes-landing-root .container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* Card: Used for service blocks, modals, and drawers */
+.moes-landing-root .card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.moes-landing-root .card:hover {
+  box-shadow: 0 10px 30px rgba(45, 39, 36, 0.05);
+}
+
+/* Divider: Clean 1px separator using organic border token */
+.moes-landing-root .divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  margin-block: var(--space-8);
+  border: none;
 }

@@ -25,6 +25,7 @@ const heroImages = [
   "https://images.unsplash.com/photo-1612887390768-fb02affea7a6?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
 ];
 
+// Cutout portrait greeting
 const moePortraitUrl = "/images/design02/design02-moe-main-pic.jpg";
 
 const activeIndex = ref(0);
@@ -77,9 +78,14 @@ const initAnimations = async () => {
       { opacity: 1, scale: 1, duration: 1.2 },
     )
       .fromTo(
-        [".mag-vertical-title", ".mobile-hero-title"],
+        [
+          ".mag-vertical-title",
+          ".mobile-flank-title-left",
+          ".mobile-flank-title-right",
+          ".mobile-badge-row",
+        ],
         { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 },
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 },
         "-=0.9",
       )
       .fromTo(
@@ -89,9 +95,12 @@ const initAnimations = async () => {
           ".mag-ambient-wave",
           ".desktop-actions-bottom",
           ".moe-portrait-wrap",
+          ".mobile-text-card",
+          ".mobile-actions-stack",
+          ".mobile-artist-badge",
         ],
-        { opacity: 0 },
-        { opacity: 1, duration: 0.8, stagger: 0.08 },
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
         "-=0.6",
       )
       .fromTo(
@@ -141,13 +150,13 @@ const scrollToTarget = (href?: string) => {
     class="magazine-hero-stage"
   >
     <!-- =========================================================================
-         LAYOUT A: DESKTOP EDITORIAL GRID (Active on 768px and up)
+         LAYOUT A: DESKTOP EDITORIAL GRID (Active only on 1024px and up)
          ========================================================================= -->
     <div class="container desktop-editorial-layout d-desktop-only">
       <!-- 1. Left Editorial Column: Vertical Headline -->
       <div class="col-editorial-left">
         <div class="title-vertical-wrap">
-          <h1 class="mag-vertical-title font-display">
+          <h1 class="mag-vertical-title font-display vertical-text">
             <span class="vertical-line-1">{{ data.title }}</span>
             <span
               v-if="data.titleItalic"
@@ -168,7 +177,7 @@ const scrollToTarget = (href?: string) => {
               <path
                 d="M2 42C12 28 24 28 34 42C44 28 56 28 66 42C76 28 88 28 98 42C108 28 120 28 130 42C140 28 152 28 162 42C172 28 184 28 194 42C204 28 216 28 226 42C236 28 248 28 258 42C268 28 280 28 290 42C300 28 312 28 318 42"
                 stroke="var(--accent-yellow)"
-                stroke-width="2.1"
+                stroke-width="3"
                 stroke-linecap="round"
               />
             </svg>
@@ -236,7 +245,9 @@ const scrollToTarget = (href?: string) => {
       <div class="col-editorial-right">
         <!-- Atelier Signature -->
         <div class="mag-author-credit">
-          <span class="author-kanji font-display">Nails by Moe</span>
+          <span class="author-kanji font-display text-primary"
+            >Nails by Moe</span
+          >
           <div class="sidebar-squiggle-wrap" aria-hidden="true">
             <svg
               viewBox="0 0 160 14"
@@ -253,10 +264,16 @@ const scrollToTarget = (href?: string) => {
 
         <!-- Body & Subtitle Context: Clean 1.5 Line Height -->
         <div class="mag-copy-block">
-          <p v-if="data.subtitle" class="mag-subtitle font-display">
+          <p
+            v-if="data.subtitle"
+            class="mag-subtitle font-display text-primary"
+          >
             {{ data.subtitle }}
           </p>
-          <p v-if="data.description" class="mag-description font-body">
+          <p
+            v-if="data.description"
+            class="mag-description font-body text-primary"
+          >
             {{ data.description }}
           </p>
         </div>
@@ -276,7 +293,7 @@ const scrollToTarget = (href?: string) => {
           <a
             v-if="data.secondaryAction"
             :href="data.secondaryAction.href"
-            class="mag-secondary-link font-body text-sm"
+            class="btn-secondary editorial-cta-btn"
             @click.prevent="scrollToTarget(data.secondaryAction.href)"
           >
             <span>{{ data.secondaryAction.label }}</span>
@@ -299,11 +316,11 @@ const scrollToTarget = (href?: string) => {
           </div>
           <div class="moe-caption">
             <div class="moe-title-row">
-              <span class="moe-name font-display">Moe</span>
-              <span class="moe-role font-body">/ Atelier Owner</span>
+              <span class="moe-name font-display text-primary">Moe</span>
+              <span class="moe-role caption-text text-muted">| Owner</span>
               <Icon name="lucide:sparkles" class="moe-sparkle-icon" />
             </div>
-            <span class="moe-sub font-body text-xs"
+            <span class="moe-sub caption-text text-secondary"
               >自爪を育てる、心地よい時間を。</span
             >
           </div>
@@ -312,68 +329,78 @@ const scrollToTarget = (href?: string) => {
     </div>
 
     <!-- =========================================================================
-         LAYOUT B: BALANCED WARM MINIMALIST MOBILE LAYOUT (<= 767px)
+         LAYOUT B: BALANCED WARM MINIMALIST MOBILE & TABLET LAYOUT (< 1024px)
          ========================================================================= -->
     <div class="container mobile-stage-layout d-mobile-only">
       <!-- Top Eyebrow Tag -->
       <div class="mobile-badge-row">
-        <span class="mobile-pill-badge font-body">{{
+        <span class="pill-outline eyebrow-text">{{
           data.eyebrow || "HAKUSAN // PRIVATE ATELIER"
         }}</span>
       </div>
 
-      <!-- Large High-Contrast Headline -->
-      <h1 class="mobile-hero-title font-display">
-        <span class="title-line">{{ data.title }}</span>
-        <span v-if="data.titleItalic" class="mobile-title-accent title-line">
-          {{ data.titleItalic }}
-        </span>
-      </h1>
-
-      <!-- Balanced Visual Carousel -->
+      <!-- Sandwich Structure: Left & Right Vertical Titles Wrapping Image Carousel -->
       <div class="mobile-visual-wrap">
-        <div class="mobile-scallop-crest" aria-hidden="true">
-          <svg viewBox="0 0 240 38" fill="none">
-            <path
-              d="M2 28C10 18 20 18 28 28C36 18 46 18 54 28C62 18 72 18 80 28C88 18 98 18 106 28C114 18 124 18 132 28C140 18 150 18 158 28C166 18 176 18 184 28C192 18 202 18 210 28C218 18 228 18 236 28"
-              stroke="var(--accent-yellow)"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-          </svg>
-        </div>
-
-        <div class="mobile-card-carousel">
-          <div
-            v-for="(imgSrc, idx) in heroImages"
-            :key="'mob-' + imgSrc"
-            class="mobile-card"
-            :class="{
-              'is-center': idx === activeIndex,
-              'is-left': idx === prevIndex,
-              'is-right': idx === nextIndex,
-              'is-hidden':
-                idx !== activeIndex && idx !== prevIndex && idx !== nextIndex,
-            }"
-            @click="setSlide(idx)"
+        <div class="mobile-sandwich-stage">
+          <!-- Left Vertical Text -->
+          <span
+            class="mobile-flank-title-left font-display vertical-text text-primary"
           >
-            <img
-              :src="imgSrc"
-              :alt="data.title"
-              class="mobile-plate-img"
-              loading="lazy"
-            />
+            {{ data.title }}
+          </span>
+
+          <!-- Center Carousel Container -->
+          <div class="mobile-card-carousel">
+            <div class="mobile-scallop-crest" aria-hidden="true">
+              <svg viewBox="0 0 240 38" fill="none">
+                <path
+                  d="M2 28C10 18 20 18 28 28C36 18 46 18 54 28C62 18 72 18 80 28C88 18 98 18 106 28C114 18 124 18 132 28C140 18 150 18 158 28C166 18 176 18 184 28C192 18 202 18 210 28C218 18 228 18 236 28"
+                  stroke="var(--accent-yellow)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <div
+              v-for="(imgSrc, idx) in heroImages"
+              :key="'mob-' + imgSrc"
+              class="mobile-card"
+              :class="{
+                'is-center': idx === activeIndex,
+                'is-left': idx === prevIndex,
+                'is-right': idx === nextIndex,
+                'is-hidden':
+                  idx !== activeIndex && idx !== prevIndex && idx !== nextIndex,
+              }"
+              @click="setSlide(idx)"
+            >
+              <img
+                :src="imgSrc"
+                :alt="data.title"
+                class="mobile-plate-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="mobile-dots" aria-hidden="true">
+              <span
+                v-for="(_, dotIdx) in heroImages"
+                :key="'mobdot-' + dotIdx"
+                class="mobile-dot"
+                :class="{ 'is-active': activeIndex === dotIdx }"
+                @click.stop="setSlide(dotIdx)"
+              ></span>
+            </div>
           </div>
 
-          <div class="mobile-dots" aria-hidden="true">
-            <span
-              v-for="(_, dotIdx) in heroImages"
-              :key="'mobdot-' + dotIdx"
-              class="mobile-dot"
-              :class="{ 'is-active': activeIndex === dotIdx }"
-              @click.stop="setSlide(dotIdx)"
-            ></span>
-          </div>
+          <!-- Right Vertical Text -->
+          <span
+            v-if="data.titleItalic"
+            class="mobile-flank-title-right font-display vertical-text text-primary"
+          >
+            {{ data.titleItalic }}
+          </span>
         </div>
 
         <div class="mobile-wave-accent" aria-hidden="true">
@@ -381,7 +408,7 @@ const scrollToTarget = (href?: string) => {
             <path
               d="M2 10C24 2 46 18 68 10C90 2 112 18 134 10C156 2 178 18 198 10"
               stroke="var(--accent-yellow)"
-              stroke-width="1.4"
+              stroke-width="1.0"
               stroke-linecap="round"
             />
           </svg>
@@ -390,15 +417,21 @@ const scrollToTarget = (href?: string) => {
 
       <!-- High-Contrast Body Copy -->
       <div class="mobile-text-card">
-        <p v-if="data.subtitle" class="mobile-subtitle font-display">
+        <p
+          v-if="data.subtitle"
+          class="mobile-subtitle font-display text-primary"
+        >
           {{ data.subtitle }}
         </p>
-        <p v-if="data.description" class="mobile-description font-body">
+        <p
+          v-if="data.description"
+          class="mobile-description font-body text-primary"
+        >
           {{ data.description }}
         </p>
       </div>
 
-      <!-- Mobile Actions (Filled primary CTA + link) -->
+      <!-- Mobile Actions (Filled primary CTA + secondary outline button) -->
       <div class="mobile-actions-stack">
         <a
           v-if="data.primaryAction"
@@ -413,36 +446,13 @@ const scrollToTarget = (href?: string) => {
         <a
           v-if="data.secondaryAction"
           :href="data.secondaryAction.href"
-          class="mag-secondary-link font-body text-sm"
+          class="btn-secondary mobile-full-cta"
           @click.prevent="scrollToTarget(data.secondaryAction.href)"
         >
           <span>{{ data.secondaryAction.label }}</span>
           <Icon name="lucide:arrow-up-right" class="sub-arrow" />
         </a>
       </div>
-
-      <!-- Mobile Artist Accent (Clean Organic Profile, No Box/Border) -->
-      <div class="mobile-artist-badge">
-        <img
-          :src="moePortraitUrl"
-          alt="Moe"
-          class="mobile-avatar"
-          loading="lazy"
-        />
-        <div class="mobile-artist-info font-body text-xs">
-          <strong class="artist-name">Nails by Moe</strong>
-          <span class="artist-sub-loc font-body"
-            >自爪を育てる、心地よい時間を。</span
-          >
-        </div>
-      </div>
-    </div>
-
-    <!-- Colophon Footer Row -->
-    <div class="container mag-bottom-dock">
-      <span class="colophon-studio font-display"
-        >白山プライベートネイルアトリエ</span
-      >
     </div>
   </section>
 </template>
@@ -460,14 +470,28 @@ const scrollToTarget = (href?: string) => {
   justify-content: space-between;
   padding-block: var(--space-4) var(--space-6);
   overflow: hidden;
-  max-width: 1400px;
+  max-width: 1300px;
   margin-inline: auto;
 }
 
+/* Tactile Linen Layer */
+.magazine-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.90' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 1;
+}
+
 /* =============================================================================
-   LAYOUT A: DESKTOP EDITORIAL GRID (Strict 768px+ Breakpoint)
+   LAYOUT A: DESKTOP EDITORIAL GRID (Active only on 1024px+)
    ============================================================================= */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .d-mobile-only {
     display: none !important;
   }
@@ -475,23 +499,21 @@ const scrollToTarget = (href?: string) => {
   .desktop-editorial-layout {
     position: relative;
     display: grid;
-    grid-template-columns: 120px 1fr 280px;
+    grid-template-columns: 140px 1fr 340px;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-6);
     flex: 1;
-    max-width: 1400px;
     margin-inline: auto;
   }
 }
 
-@media (min-width: 1024px) {
-  .desktop-editorial-layout {
-    grid-template-columns: 140px 1fr 340px;
-    gap: var(--space-6);
+@media (min-width: 1280px) {
+  .editorial-triptych-stage {
+    max-width: 350px;
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .d-desktop-only {
     display: none !important;
   }
@@ -516,24 +538,15 @@ const scrollToTarget = (href?: string) => {
 }
 
 .mag-vertical-title {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-size: clamp(2.4rem, 2.8vw, 2.8rem);
-  letter-spacing: 0.22em;
-  line-height: 1.5;
-  color: var(--color-text);
+  font-size: var(--text-3xl);
   margin: 0;
   display: flex;
   gap: 0.75rem;
 }
 
-.vertical-line-1 {
-  display: inline-block;
-}
-
+.vertical-line-1,
 .vertical-line-2 {
   display: inline-block;
-  color: var(--color-text-secondary);
 }
 
 .title-sub-glyph {
@@ -554,24 +567,17 @@ const scrollToTarget = (href?: string) => {
 .editorial-triptych-stage {
   position: relative;
   width: 100%;
-  max-width: 500px;
   aspect-ratio: 3 / 4;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .editorial-triptych-stage {
-    max-width: 360px;
-  }
-}
-
 .mag-scallop-crest {
   position: absolute;
   top: -1px;
   left: -50px;
-  width: 170px;
+  width: 200px;
   z-index: 8;
   pointer-events: none;
 }
@@ -619,14 +625,14 @@ const scrollToTarget = (href?: string) => {
   z-index: 2;
   transform: translateX(-38%) scale(0.6);
   filter: blur(10px);
-  opacity: 0.1;
+  opacity: 0.5;
 }
 
 .triptych-card.is-right {
   z-index: 2;
   transform: translateX(38%) scale(0.6);
   filter: blur(10px);
-  opacity: 0.1;
+  opacity: 0.5;
 }
 
 .triptych-card.is-hidden {
@@ -647,8 +653,8 @@ const scrollToTarget = (href?: string) => {
 }
 
 .plate-dot {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: rgba(251, 248, 244, 0.6);
   cursor: pointer;
@@ -690,7 +696,7 @@ const scrollToTarget = (href?: string) => {
 
 .mag-feature-stack {
   position: absolute;
-  top: 36%;
+  top: 56%;
   left: -65px;
   list-style: none;
   margin: 0;
@@ -701,15 +707,15 @@ const scrollToTarget = (href?: string) => {
 }
 
 .feature-item {
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   letter-spacing: 0.15em;
   color: var(--color-text);
   white-space: nowrap;
   display: inline-block;
-  line-height: 1.5;
+  line-height: var(--line-height-normal);
 }
 
-/* 3. Desktop Right Column (Signature -> Scaled-Up Copy -> CTAs -> Moe Card) */
+/* 3. Desktop Right Column */
 .col-editorial-right {
   display: flex;
   flex-direction: column;
@@ -718,13 +724,12 @@ const scrollToTarget = (href?: string) => {
   height: 100%;
   max-height: 600px;
   z-index: 10;
-  padding-left: var(--space-2);
+  padding-inline: var(--space-2);
   margin-left: -8rem;
 }
 
 .sidebar-squiggle-wrap {
   width: 130px;
-  margin-top: var(--space-2);
 }
 
 .mag-author-credit {
@@ -735,43 +740,35 @@ const scrollToTarget = (href?: string) => {
 }
 
 .author-kanji {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   letter-spacing: 0.28em;
-  color: var(--color-text);
   font-weight: 600;
-  line-height: 1.5;
 }
 
 .mag-copy-block {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  font-weight: 500;
+  margin-top: -0.5rem;
 }
 
 .mag-subtitle {
   font-size: var(--text-lg);
-  line-height: 1.5;
-  color: var(--color-text);
   margin: 0;
+  font-weight: 600;
 }
 
 .mag-description {
   font-size: var(--text-base);
-  line-height: 1.5;
-  color: var(--color-text);
-  font-family: var(--font-body);
   margin: 0;
 }
 
 @media (min-width: 1024px) {
   .mag-subtitle {
     font-size: var(--text-xl);
-    line-height: 1.5;
   }
   .mag-description {
     font-size: var(--text-base);
-    line-height: 1.5;
   }
 }
 
@@ -789,7 +786,6 @@ const scrollToTarget = (href?: string) => {
   width: 100%;
   padding-block: 14px;
   font-size: var(--text-sm);
-  line-height: 1.5;
 }
 
 .cta-icon,
@@ -798,36 +794,19 @@ const scrollToTarget = (href?: string) => {
   height: 15px;
 }
 
-.mag-secondary-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  padding: 4px 0;
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  transition: color var(--transition-smooth);
-}
-
-.mag-secondary-link:hover {
-  color: var(--accent-pink);
-}
-
-/* Moe Greeting: Refined Nature Cutout Style (No Boxy Border) */
+/* Moe Greeting */
 .moe-portrait-wrap {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin-top: auto;
-  padding-block: var(--space-2);
   background: transparent;
   border: none;
 }
 
 .moe-avatar-frame {
-  width: 48px;
-  height: 48px;
+  width: 100px;
+  height: 100px;
   flex-shrink: 0;
   border-radius: 14px 4px 14px 4px;
   overflow: hidden;
@@ -850,18 +829,12 @@ const scrollToTarget = (href?: string) => {
   display: flex;
   align-items: center;
   gap: 6px;
-  line-height: 1.5;
+  line-height: var(--line-height-normal);
 }
 
 .moe-name {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-text);
-}
-
-.moe-role {
-  font-size: var(--text-xs);
-  color: var(--color-muted);
 }
 
 .moe-sparkle-icon {
@@ -870,59 +843,22 @@ const scrollToTarget = (href?: string) => {
   color: var(--accent-yellow);
 }
 
-.moe-sub {
-  color: var(--color-text-secondary);
-  font-size: var(--text-xs);
-  line-height: 1.5;
-}
-
 /* =============================================================================
-   LAYOUT B: BALANCED WARM MINIMALIST MOBILE LAYOUT (<= 767px)
+   LAYOUT B: BALANCED WARM MINIMALIST MOBILE & TABLET LAYOUT (< 1024px)
    ============================================================================= */
 .mobile-stage-layout {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-4);
-  padding-inline: var(--space-4);
-  padding-bottom: var(--space-4);
+  gap: var(--space-2);
+  margin-block: auto;
 }
 
 .mobile-badge-row {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.mobile-pill-badge {
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  color: var(--color-text-secondary);
-  background: transparent;
-  border: 1px solid var(--color-muted);
-  padding: 4px 14px;
-  border-radius: var(--radius-pill);
-  line-height: 1.5;
-}
-
-.mobile-hero-title {
-  font-size: clamp(1.85rem, 6.8vw, 2.5rem);
-  line-height: 1.32;
-  color: var(--color-text);
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  margin-top: -0.5rem;
-}
-
-.title-line {
-  display: block;
-}
-
-.mobile-title-accent {
-  color: var(--color-text);
-  font-size: 0.95em;
 }
 
 .mobile-visual-wrap {
@@ -934,18 +870,35 @@ const scrollToTarget = (href?: string) => {
   width: 100%;
 }
 
-.mobile-scallop-crest {
-  position: absolute;
-  top: -14px;
-  right: calc(50% - 130px);
-  width: 200px;
-  z-index: 6;
-  pointer-events: none;
+/* Sandwich Layout: Vertical Titles Anchoring Carousel */
+.mobile-sandwich-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 550px;
+  padding-inline: var(--space-6);
 }
 
-.mobile-scallop-crest svg {
-  width: 100%;
-  height: auto;
+.mobile-flank-title-left {
+  position: absolute;
+  left: 0;
+  top: 25%;
+  transform: translateY(-50%);
+  font-size: clamp(1.6rem, 4vw, 1.6rem);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.mobile-flank-title-right {
+  position: absolute;
+  right: 8px;
+  top: 25%;
+  transform: translateY(-50%);
+  font-size: clamp(1.6rem, 3.6vw, 1.6rem);
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .mobile-card-carousel {
@@ -955,6 +908,20 @@ const scrollToTarget = (href?: string) => {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.mobile-scallop-crest {
+  position: absolute;
+  top: 5px;
+  right: -55px;
+  width: 150px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.mobile-scallop-crest svg {
+  width: 100%;
+  height: auto;
 }
 
 .mobile-card {
@@ -989,16 +956,16 @@ const scrollToTarget = (href?: string) => {
 
 .mobile-card.is-left {
   z-index: 2;
-  transform: translateX(-34%) scale(0.72);
-  filter: blur(8px);
-  opacity: 0.35;
+  transform: translateX(-34%) scale(0.7);
+  filter: blur(5px);
+  opacity: 0.2;
 }
 
 .mobile-card.is-right {
   z-index: 2;
-  transform: translateX(34%) scale(0.72);
-  filter: blur(8px);
-  opacity: 0.35;
+  transform: translateX(34%) scale(0.7);
+  filter: blur(5px);
+  opacity: 0.2;
 }
 
 .mobile-card.is-hidden {
@@ -1033,7 +1000,7 @@ const scrollToTarget = (href?: string) => {
 }
 
 .mobile-wave-accent {
-  width: 170px;
+  width: 250px;
   margin-top: var(--space-2);
 }
 
@@ -1043,21 +1010,17 @@ const scrollToTarget = (href?: string) => {
 }
 
 .mobile-text-card {
-  max-width: 440px;
+  max-width: 450px;
 }
 
 .mobile-subtitle {
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  line-height: 1.5;
-  margin-top: -1rem;
+  font-size: var(--text-xl);
+  margin-top: 0;
   text-align: start;
 }
 
 .mobile-description {
   font-size: var(--text-base);
-  color: var(--color-text);
-  line-height: 1.5;
   text-align: start;
 }
 
@@ -1068,48 +1031,13 @@ const scrollToTarget = (href?: string) => {
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
+  margin-top: 1rem;
 }
 
 .mobile-full-cta {
   width: 100%;
   padding-block: 14px;
   font-size: var(--text-sm);
-  line-height: 1.5;
-}
-
-/* Mobile Artist: Pure Minimalist Attribution, Zero Box/Fill */
-.mobile-artist-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-
-.mobile-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px 2px 8px 2px;
-  object-fit: cover;
-}
-
-.mobile-artist-info {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  line-height: 1.4;
-}
-
-.artist-name {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-.artist-sub-loc {
-  color: var(--color-text-secondary);
-  font-size: 0.7rem;
 }
 
 /* Bottom Colophon */
@@ -1118,10 +1046,23 @@ const scrollToTarget = (href?: string) => {
   padding-top: var(--space-4);
 }
 
-.colophon-studio {
-  font-size: var(--text-sm);
-  letter-spacing: 0.28em;
-  color: var(--color-text-secondary);
-  line-height: 1.5;
+/* =============================================================================
+   SPECIAL MEDIA QUERIES
+   ============================================================================= */
+@media (min-width: 425px) and (max-width: 1023px) {
+  .mobile-flank-title-left,
+  .mobile-flank-title-right {
+    font-size: var(--text-3xl);
+  }
+
+  .mobile-card-carousel {
+    width: 240px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .editorial-triptych-stage {
+    max-width: 290px;
+  }
 }
 </style>

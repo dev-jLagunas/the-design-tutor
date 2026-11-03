@@ -67,18 +67,17 @@ const scrollToSection = (href?: string) => {
 
       <!-- 2. Mid-Nav Context: Border-Only Hours & Maps Link (1024px+) -->
       <div class="nav-middle-info show-1024">
-        <div class="info-pill-outline">
-          <span class="info-dot"></span>
-          <span class="info-hours">{{
-            data.statusBadge || "土日祝 & 平日夜 (18:00〜)"
-          }}</span>
+        <!-- Reusable Theme Outlined Info Pill & Live Dot -->
+        <div class="pill-outline">
+          <span class="status-dot"></span>
+          <span>{{ data.statusBadge || "土日祝 & 平日夜 (18:00〜)" }}</span>
         </div>
         <span class="info-sep" aria-hidden="true">|</span>
         <a
           href="https://maps.google.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="info-map-link"
+          class="info-map-link btn-tertiary"
         >
           <span>白山市徳丸町 (松任駅 車2分)</span>
           <Icon name="lucide:arrow-up-right" class="external-icon" />
@@ -87,6 +86,7 @@ const scrollToSection = (href?: string) => {
 
       <!-- 3. Social Media Icon Links (1280px+) -->
       <div class="nav-socials show-1280">
+        <!-- Reusable Theme SNS Icon Buttons -->
         <a
           href="https://instagram.com"
           target="_blank"
@@ -120,10 +120,10 @@ const scrollToSection = (href?: string) => {
           </a>
         </div>
 
-        <!-- Hamburger Toggle (Soft Shadow Hover) -->
+        <!-- Reusable Theme Toggle Icon Button Frame -->
         <button
           type="button"
-          class="nav-toggle-btn"
+          class="toggle-icon-btn"
           :aria-expanded="isMobileOpen"
           aria-label="Toggle navigation drawer"
           @click="toggleMobile"
@@ -184,7 +184,7 @@ const scrollToSection = (href?: string) => {
             <div class="sidebar-meta-block">
               <div class="meta-item">
                 <span class="meta-label text-xs">営業時間</span>
-                <span class="meta-value">{{
+                <span class="meta-value caption-text">{{
                   data.statusBadge || "土日祝 9:00〜18:00 / 平日夜 18:00〜21:00"
                 }}</span>
               </div>
@@ -194,7 +194,7 @@ const scrollToSection = (href?: string) => {
                   href="https://maps.google.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="meta-link"
+                  class="meta-link caption-text"
                 >
                   <span>石川県白山市徳丸町 (敷地内専用駐車場あり)</span>
                   <Icon name="lucide:arrow-up-right" class="external-icon" />
@@ -265,7 +265,7 @@ const scrollToSection = (href?: string) => {
                 opacity="0.65"
               />
             </svg>
-            <span class="art-caption text-xs"
+            <span class="art-caption eyebrow-text"
               >NUANCE ATELIER &middot; HAKUSAN</span
             >
           </div>
@@ -287,7 +287,7 @@ const scrollToSection = (href?: string) => {
   z-index: 90;
   background-color: var(--color-bg);
   border: none;
-  max-width: 1400px;
+  max-width: 1300px;
   margin-inline: auto;
 }
 
@@ -305,7 +305,7 @@ const scrollToSection = (href?: string) => {
   flex-direction: column;
   text-decoration: none;
   color: var(--color-text);
-  line-height: 1.15;
+  line-height: var(--line-height-tight);
 }
 
 .brand-image {
@@ -321,39 +321,12 @@ const scrollToSection = (href?: string) => {
   color: var(--color-text);
 }
 
-.brand-sub {
-  font-family: var(--font-body);
-  color: var(--color-muted);
-  letter-spacing: 0.1em;
-  font-size: 0.65rem;
-  margin-top: 2px;
-}
-
 /* Mid-Nav Info (1024px+) */
 .nav-middle-info {
   display: none;
   align-items: center;
   gap: var(--space-3);
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
   font-family: var(--font-body);
-}
-
-/* Border-Only Hours Pill */
-.info-pill-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: transparent;
-  color: var(--color-text);
-  font-weight: 500;
-}
-
-.info-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent-green);
 }
 
 .info-sep {
@@ -361,16 +334,8 @@ const scrollToSection = (href?: string) => {
 }
 
 .info-map-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  text-decoration: none;
-  color: var(--color-text-secondary);
-  transition: color var(--transition-smooth);
-}
-
-.info-map-link:hover {
-  color: var(--accent-pink);
+  font-size: var(--text-xs);
+  padding: 0;
 }
 
 .external-icon {
@@ -378,35 +343,16 @@ const scrollToSection = (href?: string) => {
   height: 14px;
 }
 
-/* Social Media (1280px+) */
+/* Social Media Cluster (1280px+) */
 .nav-socials {
   display: none;
   align-items: center;
   gap: var(--space-2);
 }
 
-.sns-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  color: var(--color-muted);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  transition:
-    color var(--transition-smooth),
-    transform var(--transition-smooth);
-}
-
 .sns-icon {
   width: 17px;
   height: 17px;
-}
-
-.sns-icon-btn:hover {
-  color: var(--accent-pink);
-  transform: translateY(-1px);
 }
 
 /* Controls Cluster */
@@ -431,30 +377,7 @@ const scrollToSection = (href?: string) => {
   transform: translateX(3px);
 }
 
-/* Restrained Hamburger (Shadow on Hover, No Harsh Color Changes) */
-.nav-toggle-btn {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  padding: 8px;
-  transition:
-    box-shadow var(--transition-smooth),
-    transform var(--transition-smooth);
-}
-
-.nav-toggle-btn:hover {
-  box-shadow: 0 4px 14px rgba(45, 39, 36, 0.08);
-  transform: translateY(-1px);
-}
-
+/* Hamburger Bars Inner Lines (Frame provided by .toggle-icon-btn from theme.css) */
 .toggle-bar {
   width: 20px;
   height: 1.5px;
@@ -616,14 +539,7 @@ const scrollToSection = (href?: string) => {
   letter-spacing: 0.04em;
 }
 
-.meta-value {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
 .meta-link {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -676,7 +592,7 @@ const scrollToSection = (href?: string) => {
   width: 100%;
 }
 
-/* Art Column (Empty Space Filling) */
+/* Art Column (Abstract Nail Silhouette Illustration) */
 .sidebar-art-col {
   display: none;
   flex-direction: column;
@@ -700,8 +616,6 @@ const scrollToSection = (href?: string) => {
 
 .art-caption {
   margin-top: var(--space-4);
-  color: var(--color-muted);
-  letter-spacing: 0.12em;
   font-weight: 600;
 }
 
