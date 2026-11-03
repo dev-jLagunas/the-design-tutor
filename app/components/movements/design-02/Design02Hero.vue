@@ -417,15 +417,12 @@ const scrollToTarget = (href?: string) => {
 
       <!-- High-Contrast Body Copy -->
       <div class="mobile-text-card">
-        <p
-          v-if="data.subtitle"
-          class="mobile-subtitle font-display text-primary"
-        >
+        <p v-if="data.subtitle" class="mobile-subtitle">
           {{ data.subtitle }}
         </p>
         <p
           v-if="data.description"
-          class="mobile-description font-body text-primary"
+          class="section-description font-body text-secondary mobile-description"
         >
           {{ data.description }}
         </p>
@@ -884,7 +881,7 @@ const scrollToTarget = (href?: string) => {
 .mobile-flank-title-left {
   position: absolute;
   left: 0;
-  top: 25%;
+  top: 50%;
   transform: translateY(-50%);
   font-size: clamp(1.6rem, 4vw, 1.6rem);
   line-height: 1.4;
@@ -894,7 +891,7 @@ const scrollToTarget = (href?: string) => {
 .mobile-flank-title-right {
   position: absolute;
   right: 8px;
-  top: 25%;
+  top: 50%;
   transform: translateY(-50%);
   font-size: clamp(1.6rem, 3.6vw, 1.6rem);
   line-height: 1.4;
@@ -1014,9 +1011,18 @@ const scrollToTarget = (href?: string) => {
 }
 
 .mobile-subtitle {
-  font-size: var(--text-xl);
   margin-top: 0;
   text-align: start;
+  font-weight: 500;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
 }
 
 .mobile-description {

@@ -54,7 +54,7 @@
   /* --- 1.5 Mid-Tone Accents --- */
   --accent-orange: #e08568;
   --accent-green: #7e9677;
-  --accent-pink: #de8698;
+  --accent-pink: rgb(222, 134, 152);
   --accent-yellow: #e5ac44;
 
   /* --- 1.6 Geometry & Radius Tokens --- */
@@ -168,11 +168,26 @@
 
 /* --- REUSABLE TYPOGRAPHIC PATTERNS --- */
 
+/* section eyebrows: Use above section headlines */
+.moes-landing-root .section-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+  background-color: var(--accent-yellow);
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  padding: 4px 12px;
+  color: var(--color-card);
+  border-radius: var(--radius-pill);
+}
+
 /* Eyebrows: Use above section headlines (all caps, wide tracking) */
 .moes-landing-root .eyebrow-text {
   font-family: var(--font-body);
   font-size: var(--text-xs);
-  font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--color-muted);
   line-height: var(--line-height-normal);

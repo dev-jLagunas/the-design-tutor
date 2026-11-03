@@ -30,16 +30,8 @@ const isEdu = computed(() => store.isEduMode);
     <Design02Navbar :data="sections.navbar" :is-edu="isEdu" />
     <!-- Section Zero: Hero -->
     <Design02Hero :data="sections.hero" :is-edu="isEdu" />
-
-    <!-- Remaining sections -->
-    <!-- <Design02SectionOne :data="sections.section01" :is-edu="isEdu" />
-    <Design02SectionTwo :data="sections.section02" :is-edu="isEdu" />
-    <Design02SectionThree :data="sections.section03" :is-edu="isEdu" />
-    <Design02SectionFour :data="sections.section04" :is-edu="isEdu" />
-    <Design02SectionFive :data="sections.section05" :is-edu="isEdu" />
-    <Design02Footer :data="sections.footer" :is-edu="isEdu" />
-
-    <Design02BackToTop /> -->
+    <!-- Section One: Services -->
+    <Design02SectionOne :data="sections.section01" :is-edu="isEdu" />
   </div>
 </template>
 
