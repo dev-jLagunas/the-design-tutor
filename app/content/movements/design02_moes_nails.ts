@@ -62,15 +62,11 @@ export const moesNailsMovement: DesignMovementPayload = {
       statusBadge: "土日祝 & 平日夜 (18:00〜) 営業中",
       menuLabel: "メニュー",
       links: [
-        { label: "施術メニュー", href: "#section-services", indexNumber: "01" },
-        {
-          label: "初めての方へ",
-          href: "#section-guide",
-          indexNumber: "02",
-        },
-        { label: "アトリエと想い", href: "#section-about", indexNumber: "03" },
-        { label: "デザイン帖", href: "#section-gallery", indexNumber: "04" },
-        { label: "ご予約", href: "#section-booking", indexNumber: "05" },
+        { label: "施術メニュー", href: "#services", indexNumber: "01" },
+        { label: "初めての方へ", href: "#guide", indexNumber: "02" },
+        { label: "アトリエと想い", href: "#about", indexNumber: "03" },
+        { label: "デザイン帖", href: "#gallery", indexNumber: "04" },
+        { label: "ご予約", href: "#booking", indexNumber: "05" },
       ],
       primaryAction: {
         label: "LINEで予約する",
@@ -339,14 +335,66 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
       ],
     },
-
+    // =============================================================================
+    // 02. LIVE COMMERCIAL SITE (JAPANESE) -> SECTION 03: ABOUT MOE
+    // ==============================================================
     section03: {
-      id: "section-about",
+      id: "about",
       sectionNumber: "03",
-      eyebrow: "ATELIER & PHILOSOPHY",
-      title: "爪をいたわり、日々に寄り添う",
-      subtitle:
-        "JNECネイリスト検定保持。丁寧なカウンセリングと衛生管理を徹底しています。",
+      label: "About Moe",
+      eyebrow: "ATELIER & NAILIST",
+      title: "手元を整え、日々に小さな彩りを",
+      titleItalic: "Moe / Private Nailist",
+      subtitle: "ネイリスト Moe について",
+      description:
+        "白山市の自宅の一室で、1対1の手元時間を大切にしています。お仕事や日常の所作に自然となじむ、やわらかな色味と自爪をいたわるケアをお届けします。",
+      badge: "JNEC1級資格保持",
+      body: "「サロンの慌ただしさが苦手な方にも、お茶を飲みながらのんびり過ごしていただけたら嬉しいです。」",
+      primaryAction: {
+        label: "LINEでお問い合わせ",
+        href: "https://line.me",
+      },
+      items: [
+        {
+          id: "trust-license",
+          title: "JNECネイリスト技能検定 1級",
+          subtitle: "JNEC 1st Grade",
+          eyebrow: "01",
+          badge: "検定保持",
+          description:
+            "自爪への負担を抑えながら、健やかで美しい形を保つ丁寧な技術を大切にしています。",
+          metadata: {
+            accent: "pink",
+            badgeNumber: "01",
+          },
+        },
+        {
+          id: "trust-hygiene",
+          title: "ネイルサロン衛生管理士",
+          subtitle: "Hygiene Standard",
+          eyebrow: "02",
+          badge: "衛生管理",
+          description:
+            "お一人ごとに器具の消毒と換気を徹底し、清潔な環境でお迎えいたします。",
+          metadata: {
+            accent: "green",
+            badgeNumber: "02",
+          },
+        },
+        {
+          id: "trust-paragel",
+          title: "自爪を削らないパラジェルベース",
+          subtitle: "ParaGel Base",
+          eyebrow: "03",
+          badge: "自爪ケア",
+          description:
+            "爪の表面を削らずに密着させるジェルを使用し、爪の健康を守りながら彩りを添えます。",
+          metadata: {
+            accent: "yellow",
+            badgeNumber: "03",
+          },
+        },
+      ],
     },
 
     section04: {
@@ -388,23 +436,11 @@ export const moesNailsMovement: DesignMovementPayload = {
       statusBadge: "CALM 1-ON-1 SYSTEM",
       menuLabel: "CURRICULUM",
       links: [
-        {
-          label: "FLAT-RATE MENU",
-          href: "#section-services",
-          indexNumber: "01",
-        },
-        {
-          label: "PARKING & ACCESS",
-          href: "#section-guide",
-          indexNumber: "02",
-        },
-        { label: "THE ATELIER", href: "#section-about", indexNumber: "03" },
-        {
-          label: "NUANCE GALLERY",
-          href: "#section-gallery",
-          indexNumber: "04",
-        },
-        { label: "LINE CALENDAR", href: "#section-booking", indexNumber: "05" },
+        { label: "FLAT-RATE MENU", href: "#services", indexNumber: "01" },
+        { label: "PARKING & ACCESS", href: "#guide", indexNumber: "02" },
+        { label: "THE ATELIER", href: "#about", indexNumber: "03" },
+        { label: "NUANCE GALLERY", href: "#gallery", indexNumber: "04" },
+        { label: "LINE CALENDAR", href: "#booking", indexNumber: "05" },
       ],
       primaryAction: {
         label: "INSPECT BOOKING",
@@ -679,13 +715,66 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // =============================================================================
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 03: ARTISAN TRUST
+    // =============================================================================
     section03: {
-      id: "section-about",
+      id: "about",
       sectionNumber: "03",
-      eyebrow: "03 // CREDENTIALS & TRUST",
+      label: "Artisan Profile & Trust",
+      eyebrow: "03 // ARTISAN PROFILE",
       title: "The Solo Artisan Atelier",
-      subtitle:
-        "Balancing personal approachability with rigorous professional licensing and hygiene badges.",
+      titleItalic: "Humanizing Digital Trust",
+      subtitle: "Introducing the Maker Behind the Screen",
+      description:
+        "For independent home studios, visitors look for the face and philosophy behind the work[cite: 16]. This section introduces Moe personally while highlighting essential certifications to eliminate hesitation[cite: 8, 16].",
+      badge: "Trust Architecture",
+      body: "Principle: Genuine approachability backed by baseline licensing builds faster psychological safety than corporate branding[cite: 16].",
+      primaryAction: {
+        label: "Inspect Trust Mechanics",
+        href: "#curriculum",
+      },
+      items: [
+        {
+          id: "trust-license",
+          title: "JNEC Grade 1 Certified",
+          subtitle: "Technical Precision",
+          eyebrow: "01",
+          badge: "Credential",
+          description:
+            "Establishes foundational anatomical care and shaping expertise[cite: 16].",
+          metadata: {
+            accent: "pink",
+            badgeNumber: "01",
+          },
+        },
+        {
+          id: "trust-hygiene",
+          title: "Certified Hygiene Officer",
+          subtitle: "Clean Environment",
+          eyebrow: "02",
+          badge: "Sanitation",
+          description:
+            "Reassures first-time guests of dedicated implement sanitation between sessions[cite: 16].",
+          metadata: {
+            accent: "green",
+            badgeNumber: "02",
+          },
+        },
+        {
+          id: "trust-paragel",
+          title: "Non-Sanding ParaGel",
+          subtitle: "Nail Health First",
+          eyebrow: "03",
+          badge: "Material",
+          description:
+            "Protects the natural nail plate without abrasive buffing[cite: 8, 16].",
+          metadata: {
+            accent: "yellow",
+            badgeNumber: "03",
+          },
+        },
+      ],
     },
 
     section04: {

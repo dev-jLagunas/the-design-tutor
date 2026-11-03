@@ -17,7 +17,6 @@ interface Props {
 
 const props = defineProps<Props>();
 
-// Editorial imagery aligned with the 3 steps / roots
 const guideImages: Record<string, string> = {
   // Live mode keys
   "step-booking": "/images/design02/design02-sect02-img01.png",
@@ -48,6 +47,97 @@ const itemImage = (id?: string) =>
 let gsap: any;
 let gsapCtx: any;
 
+// ---------------------------------------------------------------------------
+// Auto-Rotation Timer (5-second cycle with pause on user interaction)
+// ---------------------------------------------------------------------------
+let autoTimer: any = null;
+const isUserInteracting = ref(false);
+
+const startAutoRotate = () => {
+  stopAutoRotate();
+  autoTimer = setInterval(() => {
+    if (isUserInteracting.value || !props.data.items?.length) return;
+    const total = props.data.items.length;
+    const nextIndex = (activeIndex.value + 1) % total;
+    transitionToPanel(nextIndex, false);
+  }, 8000);
+};
+
+const stopAutoRotate = () => {
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+  }
+};
+
+const pauseRotation = () => {
+  isUserInteracting.value = true;
+};
+
+const resumeRotation = () => {
+  isUserInteracting.value = false;
+};
+
+// ---------------------------------------------------------------------------
+// Transition Choreography
+// ---------------------------------------------------------------------------
+const transitionToPanel = (index: number, isManual = true) => {
+  if (isManual) pauseRotation();
+  if (activeIndex.value === index) return;
+
+  const previous = activeIndex.value;
+  activeIndex.value = index;
+
+  nextTick(() => {
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+    const activePanelEl = panelRefs.value[index];
+    if (!activePanelEl) return;
+
+    if (isMobile && isManual) {
+      activePanelEl.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+
+    if (!gsap) return;
+
+    const contentInside = activePanelEl.querySelector(".panel-inner-expanded");
+    if (contentInside) {
+      const direction = index > previous ? 1 : -1;
+      gsap.fromTo(
+        contentInside,
+        {
+          x: isMobile ? 0 : direction * 28,
+          y: isMobile ? 18 : 0,
+          opacity: 0,
+          scale: 0.98,
+        },
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.6,
+          ease: "power3.out",
+        },
+      );
+    }
+  });
+};
+
+const handlePanelClick = (index: number) => {
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+
+  if (isMobile && activeIndex.value === index) {
+    activeIndex.value = -1;
+    pauseRotation();
+    return;
+  }
+
+  transitionToPanel(index, true);
+};
+
 const initAnimations = async () => {
   if (import.meta.server || !sectionRef.value) return;
   const gsapModule = await import("gsap");
@@ -58,11 +148,12 @@ const initAnimations = async () => {
   await nextTick();
   gsapCtx?.revert();
   gsapCtx = gsap.context(() => {
-    // 1. Reusable Section Header: Re-triggers both scrolling down and up
+    // 1. Header Elements
     gsap.fromTo(
       [
         ".section-eyebrow",
         ".section-title",
+        ".header-squiggle-wrap",
         ".section-description",
         ".vertical-eyebrow-text",
       ],
@@ -81,75 +172,30 @@ const initAnimations = async () => {
       },
     );
 
-    // 2. Accordion Stage Entrance: Re-triggers on scroll
+    // 2. Dynamic Expanding Accordion Panels
     gsap.fromTo(
-      ".accordion-track",
-      { y: 28, opacity: 0 },
+      ".accordion-panel",
+      {
+        y: 44,
+        opacity: 0,
+        scale: 0.96,
+      },
       {
         y: 0,
         opacity: 1,
-        duration: 0.85,
+        scale: 1,
+        duration: 0.9,
+        stagger: 0.12,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".accordion-track",
           start: "top 82%",
           toggleActions: "play reverse play reverse",
+          onEnter: () => startAutoRotate(),
         },
       },
     );
   }, sectionRef.value);
-};
-
-// Panel selection with desktop smooth choreography + mobile centering and fluid ease
-const handlePanelClick = (index: number) => {
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
-
-  // On mobile/tablet, clicking the open card collapses it
-  if (isMobile && activeIndex.value === index) {
-    activeIndex.value = -1;
-    return;
-  }
-
-  if (activeIndex.value === index) return;
-
-  const previous = activeIndex.value;
-  activeIndex.value = index;
-
-  nextTick(() => {
-    const activePanelEl = panelRefs.value[index];
-    if (!activePanelEl) return;
-
-    // Mobile: Center active card in viewport smoothly
-    if (isMobile) {
-      activePanelEl.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
-
-    if (!gsap) return;
-
-    // Smooth content reveal matching desktop velocity
-    const contentInside = activePanelEl.querySelector(".panel-inner-expanded");
-    if (contentInside) {
-      const direction = index > previous ? 1 : -1;
-      gsap.fromTo(
-        contentInside,
-        {
-          x: isMobile ? 0 : direction * 28,
-          y: isMobile ? 18 : 0,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          ease: "power3.out",
-        },
-      );
-    }
-  });
 };
 
 watch(
@@ -167,8 +213,14 @@ watch(
   { deep: true },
 );
 
-onMounted(initAnimations);
-onBeforeUnmount(() => gsapCtx?.revert());
+onMounted(() => {
+  initAnimations();
+});
+
+onBeforeUnmount(() => {
+  stopAutoRotate();
+  gsapCtx?.revert();
+});
 
 const scrollToBooking = (href?: string) => {
   if (!href || typeof window === "undefined") return;
@@ -188,7 +240,7 @@ const scrollToBooking = (href?: string) => {
   >
     <div class="editorial-shell">
       <!-- =====================================================================
-           1. STANDARDIZED SECTION HEADER (Matches Section 01 System Pattern)
+           1. SECTION HEADING (Standard Header Alignment)
            ===================================================================== -->
       <header class="editorial-heading">
         <div class="heading-main">
@@ -240,7 +292,12 @@ const scrollToBooking = (href?: string) => {
       <!-- =====================================================================
            2. TWO-WAY EXPANDING ACCORDION PANELS
            ===================================================================== -->
-      <div v-if="data.items?.length" class="accordion-experience">
+      <div
+        v-if="data.items?.length"
+        class="accordion-experience"
+        @mouseenter="pauseRotation"
+        @mouseleave="resumeRotation"
+      >
         <div class="accordion-track">
           <article
             v-for="(item, idx) in data.items"
@@ -253,17 +310,22 @@ const scrollToBooking = (href?: string) => {
             ]"
             @click="handlePanelClick(idx)"
           >
-            <!-- 2.1 Collapsed State Strip (Clean & Minimal: Number + Title Only) -->
+            <!-- 2.1 Collapsed State Strip (With Dynamic Affordance Icon) -->
             <div v-show="activeIndex !== idx" class="panel-collapsed-strip">
               <span class="strip-index font-body">0{{ idx + 1 }}</span>
               <span class="strip-title-text font-display">
                 {{ item.title }}
               </span>
+
+              <!-- UX Click Indicator -->
+              <div class="toggle-affordance-btn" aria-hidden="true">
+                <Icon name="lucide:plus" class="affordance-icon" />
+              </div>
             </div>
 
-            <!-- 2.2 Expanded State (Simplified, Focused Content) -->
+            <!-- 2.2 Expanded State (Rich Content) -->
             <div v-show="activeIndex === idx" class="panel-inner-expanded">
-              <!-- Left Visual Frame with Signature Crest Motif -->
+              <!-- Left Visual Frame with Crest Motif -->
               <div class="panel-visual-frame">
                 <div class="mag-scallop-crest" aria-hidden="true">
                   <svg viewBox="0 0 320 54" fill="none" class="mag-scallop">
@@ -288,7 +350,7 @@ const scrollToBooking = (href?: string) => {
                 </span>
               </div>
 
-              <!-- Right Essential Detail Column -->
+              <!-- Right Detail Column -->
               <div class="panel-text-block">
                 <div class="panel-heading-row">
                   <div class="heading-meta">
@@ -297,6 +359,14 @@ const scrollToBooking = (href?: string) => {
                       {{ item.title }}
                     </h3>
                   </div>
+                  <!-- Collapse Indicator on Mobile -->
+                  <button
+                    type="button"
+                    class="mobile-close-icon d-mobile-only"
+                    aria-label="Collapse panel"
+                  >
+                    <Icon name="lucide:minus" class="affordance-icon" />
+                  </button>
                 </div>
 
                 <p
@@ -306,7 +376,7 @@ const scrollToBooking = (href?: string) => {
                   {{ item.description }}
                 </p>
 
-                <!-- Concise Inclusions / Key Points Checklist -->
+                <!-- Features Checklist -->
                 <div v-if="item.features?.length" class="panel-features-wrap">
                   <ul class="features-list font-body caption-text">
                     <li v-for="(feat, fIdx) in item.features" :key="fIdx">
@@ -362,7 +432,7 @@ const scrollToBooking = (href?: string) => {
 }
 
 /* =============================================================================
-   1. SECTION HEADING (Theme Baseline Pattern)
+   1. SECTION HEADING
    ============================================================================= */
 .editorial-heading {
   display: flex;
@@ -461,18 +531,20 @@ const scrollToBooking = (href?: string) => {
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(45, 39, 36, 0.02);
   transition:
-    flex 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    flex 560ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color var(--transition-smooth),
-    background-color var(--transition-smooth);
+    background-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
 }
 
 .accordion-panel:not(.is-active) {
-  flex: 0 0 84px;
+  flex: 0 0 88px;
 }
 
 .accordion-panel:not(.is-active):hover {
   background-color: rgba(222, 134, 152, 0.08);
   border-color: var(--color-border-strong);
+  box-shadow: 0 6px 24px rgba(45, 39, 36, 0.05);
 }
 
 .accordion-panel.is-active {
@@ -482,15 +554,14 @@ const scrollToBooking = (href?: string) => {
   background-color: rgba(251, 248, 244, 0.4);
 }
 
-/* 2.1 Collapsed Strip (Minimal: Number + Title Only) */
+/* 2.1 Collapsed Strip (Minimal with Plus Icon Indicator) */
 .panel-collapsed-strip {
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-6);
+  justify-content: space-between;
   padding: var(--space-6) var(--space-2);
   user-select: none;
 }
@@ -509,7 +580,33 @@ const scrollToBooking = (href?: string) => {
   color: var(--color-text);
   line-height: var(--line-height-normal);
   white-space: nowrap;
-  margin-top: var(--space-2);
+  margin-block: auto;
+}
+
+/* Affordance Indicator Button */
+.toggle-affordance-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 248, 244, 0.9);
+  border: 1px solid var(--color-border);
+  color: var(--accent-pink);
+  transition: all var(--transition-smooth);
+}
+
+.accordion-panel:not(.is-active):hover .toggle-affordance-btn {
+  background: var(--accent-pink);
+  color: #ffffff;
+  border-color: var(--accent-pink);
+  transform: rotate(90deg);
+}
+
+.affordance-icon {
+  width: 14px;
+  height: 14px;
 }
 
 /* 2.2 Expanded Panel Inner Canvas */
@@ -583,7 +680,8 @@ const scrollToBooking = (href?: string) => {
 
 .panel-heading-row {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--color-border);
 }
@@ -663,6 +761,13 @@ const scrollToBooking = (href?: string) => {
    3. RESPONSIVE BREAKPOINTS
    ============================================================================= */
 @media (min-width: 1024px) {
+  .d-desktop-only {
+    display: flex !important;
+  }
+  .d-mobile-only {
+    display: none !important;
+  }
+
   .mag-scallop-crest {
     left: 280px;
     top: -65px;
@@ -673,6 +778,9 @@ const scrollToBooking = (href?: string) => {
 @media (max-width: 1023px) {
   .d-desktop-only {
     display: none !important;
+  }
+  .d-mobile-only {
+    display: flex !important;
   }
 
   .accordion-track {
@@ -689,19 +797,32 @@ const scrollToBooking = (href?: string) => {
 
   .panel-collapsed-strip {
     flex-direction: row;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
   }
 
-  /* Strictly horizontal typography on smaller screens */
   .strip-title-text {
     writing-mode: horizontal-tb !important;
     text-orientation: mixed !important;
     font-size: var(--text-base);
     white-space: normal;
-    margin-top: 0;
+    margin-block: 0;
+    margin-right: auto;
+  }
+
+  .mobile-close-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--accent-pink);
+    cursor: pointer;
   }
 
   /* Expanded Panel */

@@ -8,6 +8,7 @@ import Design02Navbar from "./Design02Navbar.vue";
 import Design02Hero from "./Design02Hero.vue";
 import Design02SectionOne from "./Design02Section01.vue";
 import Design02SectionTwo from "./Design02Section02.vue";
+import Design02SectionThree from "./Design02Section03.vue";
 
 const route = useRoute();
 const store = useShowcaseStore();
@@ -35,6 +36,8 @@ const isEdu = computed(() => store.isEduMode);
     <Design02SectionOne :data="sections.section01" :is-edu="isEdu" />
     <!-- Section Two: First Time Visitors -->
     <Design02SectionTwo :data="sections.section02" :is-edu="isEdu" />
+    <!-- Section Three: About Moe -->
+    <Design02SectionThree :data="sections.section03" :is-edu="isEdu" />
   </div>
 </template>
 
@@ -50,6 +53,13 @@ const isEdu = computed(() => store.isEduMode);
   position: relative;
   box-sizing: border-box;
   padding-inline: 0.5rem;
+}
+
+/* Adds 4rem spacing between every section following the hero/navbar */
+.moes-landing-root :deep(section + section),
+.moes-landing-root :deep(.pin-spacer + section),
+.moes-landing-root :deep(section + .pin-spacer) {
+  margin-top: 1rem; /* or var(--space-16) from theme.css */
 }
 
 .moes-landing-root :deep(*),
