@@ -881,7 +881,7 @@ const scrollToTarget = (href?: string) => {
 .mobile-flank-title-left {
   position: absolute;
   left: 0;
-  top: 50%;
+  top: 10px;
   transform: translateY(-50%);
   font-size: clamp(1.6rem, 4vw, 1.6rem);
   line-height: 1.4;
@@ -891,11 +891,12 @@ const scrollToTarget = (href?: string) => {
 .mobile-flank-title-right {
   position: absolute;
   right: 8px;
-  top: 50%;
+  top: 10px;
   transform: translateY(-50%);
   font-size: clamp(1.6rem, 3.6vw, 1.6rem);
   line-height: 1.4;
   white-space: nowrap;
+  z-index: 10;
 }
 
 .mobile-card-carousel {

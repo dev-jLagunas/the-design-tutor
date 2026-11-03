@@ -18,13 +18,10 @@ interface Props {
 const props = defineProps<Props>();
 
 const serviceImages: Record<string, string> = {
-  care: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=800&auto=format&fit=crop",
-  single:
-    "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=800&auto=format&fit=crop",
-  nuance:
-    "https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=800&auto=format&fit=crop",
-  "off-repair":
-    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop",
+  care: "/images/design02/design02-sect01-img01.png",
+  single: "/images/design02/design02-sect01-img02.png",
+  nuance: "/images/design02/design02-sect01-img03.png",
+  "off-repair": "/images/design02/design02-sect01-img04.png",
   canvas:
     "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop",
   geometry:
@@ -392,12 +389,13 @@ const scrollToBooking = (href?: string) => {
   background-color: var(--color-bg);
   min-height: auto;
   padding-block: var(--space-12) var(--space-16);
-  overflow: hidden;
+  overflow: hidden; /* Hard safety against child overflow */
 }
 
 .editorial-shell {
-  width: min(1300px, calc(100% - var(--space-8)));
+  width: min(1300px, calc(100% - var(--space-6)));
   margin-inline: auto;
+  box-sizing: border-box;
 }
 
 /* =============================================================================
@@ -441,9 +439,10 @@ const scrollToBooking = (href?: string) => {
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
   line-height: var(--line-height-normal);
   color: var(--color-text);
+  word-break: break-word;
 }
 
 .section-description {
@@ -481,6 +480,7 @@ const scrollToBooking = (href?: string) => {
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
   padding-block: var(--space-6);
+  width: 100%;
 }
 
 /* Selector Tabs */
@@ -488,6 +488,8 @@ const scrollToBooking = (href?: string) => {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .selector-header {
@@ -499,16 +501,17 @@ const scrollToBooking = (href?: string) => {
 
 .selector-item {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 18px;
+  grid-template-columns: 24px minmax(0, 1fr) 16px;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: 100%;
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-3) var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   background: transparent;
   text-align: left;
   cursor: pointer;
+  box-sizing: border-box;
   transition: all var(--transition-smooth);
 }
 
@@ -516,7 +519,13 @@ const scrollToBooking = (href?: string) => {
 .selector-item.is-active {
   background-color: rgba(222, 134, 152, 0.14);
   border-color: var(--color-border);
-  transform: translateX(4px);
+}
+
+@media (min-width: 1024px) {
+  .selector-item:hover,
+  .selector-item.is-active {
+    transform: translateX(4px);
+  }
 }
 
 .selector-number {
@@ -529,11 +538,15 @@ const scrollToBooking = (href?: string) => {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0; /* Prevents text overflow in CSS Grid */
 }
 
 .selector-title {
   font-size: var(--text-base);
   line-height: var(--line-height-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .selector-category {
@@ -556,7 +569,7 @@ const scrollToBooking = (href?: string) => {
 }
 
 /* =============================================================================
-   3. SERVICE FEATURE CARD (PURE LINEN MINIMALISM)
+   3. SERVICE FEATURE CARD
    ============================================================================= */
 .service-feature {
   display: grid;
@@ -568,23 +581,25 @@ const scrollToBooking = (href?: string) => {
   border-radius: var(--radius-lg);
   box-shadow: 0 8px 24px rgba(45, 39, 36, 0.02);
   scroll-margin-top: 100px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
-/* Strict Height & Aspect Ratio Containment with Scallop Crest */
+/* Image container with strict boundary containment */
 .feature-image-wrap {
   position: relative;
   width: 100%;
   height: 380px;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
-  overflow: visible;
+  overflow: hidden; /* Clips the crest inside the card on narrow viewports */
 }
 
 .mag-scallop-crest {
   position: absolute;
   top: 5px;
-  right: -20px;
-  width: 170px;
+  right: 0; /* Never bleed outside card bounds */
+  width: 140px;
   z-index: 6;
   pointer-events: none;
 }
@@ -633,26 +648,34 @@ const scrollToBooking = (href?: string) => {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .feature-topline {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .feature-title-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding-bottom: var(--space-2);
+}
+
+.title-meta-wrap {
+  min-width: 0;
 }
 
 .feature-title {
   margin: 0;
   font-size: var(--text-2xl);
   line-height: var(--line-height-normal);
+  word-break: break-word;
 }
 
 .feature-subtitle {
@@ -705,6 +728,7 @@ const scrollToBooking = (href?: string) => {
   align-items: center;
   gap: 8px;
   color: var(--color-text);
+  font-size: var(--text-sm);
 }
 
 .check-icon {
@@ -736,6 +760,10 @@ const scrollToBooking = (href?: string) => {
    RESPONSIVE DESIGN SYSTEM
    ============================================================================= */
 @media (min-width: 1024px) {
+  .feature-image-wrap {
+    overflow: visible;
+  }
+
   .mag-scallop-crest {
     left: 310px;
     top: -70px;
@@ -746,7 +774,7 @@ const scrollToBooking = (href?: string) => {
 @media (max-width: 1023px) {
   .service-experience {
     grid-template-columns: 1fr;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .service-selector {
@@ -764,10 +792,9 @@ const scrollToBooking = (href?: string) => {
     padding: var(--space-4);
   }
 
-  /* Structural Image Height strictly constrained on Mobile/Tablet */
   .feature-image-wrap {
-    height: 240px;
-    max-height: 240px;
+    height: 220px;
+    max-height: 220px;
   }
 
   .full-width-mobile {
@@ -792,6 +819,10 @@ const scrollToBooking = (href?: string) => {
 
   .feature-price-wrap {
     align-items: flex-start;
+  }
+
+  .service-feature {
+    padding: var(--space-3);
   }
 }
 </style>

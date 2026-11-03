@@ -250,13 +250,94 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // LIVE MODE: Section 02 (First-Time Visit Protocol, Parking & Arrival Guide)
     section02: {
-      id: "section-guide",
+      id: "guide",
       sectionNumber: "02",
+      label: "First Visit Guide",
       eyebrow: "FIRST VISIT GUIDE",
       title: "初めてお越しいただく方へ",
-      subtitle:
-        "専用駐車場完備。プライベートな空間で安心してお過ごしいただけます。",
+      titleItalic: "Step by Step Guide",
+      subtitle: "迷わず安心してお越しいただくための3つの流れ",
+      description:
+        "白山市の閑静な住宅街にあるプライベートサロンです。松任駅から車で2分、目の前には大きな公園があり、専用駐車場も完備。初めての場所へ行く不安がないよう、到着時はMoeが外までお出迎えいたします。",
+      badge: "専用駐車場完備・お出迎えあり",
+      body: "※当日の道順に迷われた際やお時間に遅れそうな場合も、公式LINEよりすぐにご連絡いただけます。",
+      primaryAction: {
+        label: "公式LINEで予約・相談する",
+        href: "https://line.me",
+      },
+      items: [
+        {
+          id: "step-booking",
+          title: "公式LINEで簡単メッセージ予約",
+          subtitle: "Step 01 // Simple Chat Booking",
+          eyebrow: "STEP 01",
+          badge: "24時間受付",
+          status: "LINE予約",
+          tags: ["pink", "予約"],
+          description:
+            "友だち追加後、希望日時やお好みのデザイン写真を送信するだけのシンプルなやり取り。自動応答で空き枠の確認もスムーズに行え、事前のご質問にも丁寧にお答えします。",
+          body: "※オフの有無や爪のお悩みも事前にチャットでお気軽にご相談いただけます。",
+          features: [
+            "ご希望の日時と希望メニューを送信",
+            "持ち込みたいネイルデザイン写真の事前共有も可能",
+            "空き状況や料金の確認をチャットで事前回答",
+            "予約確定後に詳しい道順と駐車位置をご案内",
+          ],
+          metadata: {
+            accent: "pink",
+            stepNumber: "01",
+            channel: "LINE Official",
+          },
+        },
+        {
+          id: "step-arrival",
+          title: "専用駐車場 & 外でのお出迎え",
+          subtitle: "Step 02 // Easy Parking & Greeting",
+          eyebrow: "STEP 02",
+          badge: "松任駅 車2分",
+          status: "専用駐車場あり",
+          tags: ["green", "駐車場"],
+          description:
+            "サロンの目の前には広々とした公園があり、敷地内にはわかりやすい専用駐車スペースをご用意。到着時はMoeが外までお出迎えしますので、インターホンを迷う心配もありません。",
+          body: "※松任駅より車で2分。お車でお越しの方も安心してお停めいただけます。",
+          features: [
+            "敷地内にわかりやすい専用駐車スペース完備",
+            "目印となる大きな公園のすぐ正面",
+            "到着時はネイリストMoeが外でお出迎え",
+            "住宅街でも迷わずそのままサロン内へご案内",
+          ],
+          metadata: {
+            accent: "green",
+            stepNumber: "02",
+            transit: "松任駅 車2分 / 敷地内駐車場",
+          },
+        },
+        {
+          id: "step-sanctuary",
+          title: "心地よいプライベート空間と施術",
+          subtitle: "Step 03 // Relaxed Private Session",
+          eyebrow: "STEP 03",
+          badge: "完全個室制",
+          status: "施術時間 60〜90分",
+          tags: ["orange", "空間"],
+          description:
+            "自然光が差し込む木の温もりあるアトリエ。お好みの温かいお茶や音楽、アメニティを取り揃え、周りを気にせずゆったりとくつろげる1対1の心地よい施術時間をお届けします。",
+          body: "※施術中のお過ごし方は自由です。お話を楽しみたい方も、静かに休まれたい方も心地よくお過ごしいただけます。",
+          features: [
+            "他のお客様と重ならない1対1の完全プライベート空間",
+            "季節のハーブティーや温かいお飲み物サービス",
+            "スマホ充電器やひざ掛けなど充実のアメニティ完備",
+            "自爪をいたわる丁寧なカウンセリングと施術",
+          ],
+          metadata: {
+            accent: "orange",
+            stepNumber: "03",
+            environment: "完全個室・アメニティ完備",
+          },
+        },
+      ],
     },
 
     section03: {
@@ -504,13 +585,98 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // EDUCATIONAL MODE: Section 02 (Lineage & Historical Roots of Warm Minimalism)
     section02: {
-      id: "section-guide",
+      id: "guide",
       sectionNumber: "02",
-      eyebrow: "02 // AUTOMOTIVE LOGISTICS",
-      title: "First-Time Arrival Protocol",
+      label: "Lineage & Roots",
+      eyebrow: "HISTORICAL ARCHAEOLOGY",
+      title: "The Origins of Warm Minimalism",
+      titleItalic: "From Folk Craft to Digital Calm",
       subtitle:
-        "Removing residential visit anxiety through explicit parking confirmation and entry steps.",
+        "Three design traditions that replaced sterile tech boxes with human warmth.",
+      description:
+        "Warm Organic Minimalism emerged from the convergence of Japanese folk craft, Scandinavian organic functionalism, and independent print publishing. It rejects clinical gray dashboards in favor of tactile surfaces, intentional negative space, and domestic comfort[cite: 35].",
+      badge: "3-Beat Historical Breakdown",
+      body: "References: Kenya Hara's 'White', Sōetsu Yanagi's 'The Unknown Craftsman', and Alvar Aalto Foundation archives[cite: 35].",
+      primaryAction: {
+        label: "Explore Research Sources",
+        href: "#curriculum",
+      },
+      items: [
+        {
+          id: "root-mingei",
+          title: "Japanese Ma (間) & Mingei (民藝)",
+          subtitle: "1920s // Intentional Emptiness & Everyday Craft",
+          eyebrow: "ROOT 01",
+          badge: "Japan 1920s",
+          status: "Craft Philosophy",
+          tags: ["pink", "Folk Craft"],
+          description:
+            "Founded by thinker Sōetsu Yanagi, the Mingei movement celebrated the unpretentious beauty of everyday handmade utilitarian objects[cite: 35]. Paired with the concept of Ma (intentional emptiness), space is treated as an active emotional element rather than a void to fill with UI clutter[cite: 35].",
+          body: "Principle: Restraint honors the visitor's attention by eliminating aggressive visual noise[cite: 35].",
+          features: [
+            "Uncluttered negative space allowing typography to breathe[cite: 35]",
+            "Reverence for natural textures, washi paper, and ceramics[cite: 35]",
+            "Absence of urgent promotional badges and flashing banners[cite: 35]",
+            "Vertical Japanese typographic rhythms honoring classical layout[cite: 35]",
+          ],
+          metadata: {
+            accent: "pink",
+            stepNumber: "01",
+            era: "1920s Japan",
+            source: "Sōetsu Yanagi & Kenya Hara[cite: 35]",
+          },
+        },
+        {
+          id: "root-scandinavian",
+          title: "Scandinavian Organic Modernism",
+          subtitle: "1930s–1950s // Humanist Bent Wood & Soft Radii",
+          eyebrow: "ROOT 02",
+          badge: "Nordic 1930s",
+          status: "Material Modernism",
+          tags: ["green", "Humanist Form"],
+          description:
+            "Architect Alvar Aalto rejected cold industrial tubular steel because it made sanatorium patients feel institutionalized[cite: 35]. By bending birch wood using steam, he proved that warm natural materials and soft radii make humans feel welcomed into a home sanctuary[cite: 35].",
+          body: "Principle: Interfaces should invite gentle touch rather than impose sharp mechanical edges[cite: 35].",
+          features: [
+            "Replacing sharp 90-degree corners with relaxed curves and pill radii[cite: 35]",
+            "Natural wood, linen, and clay color tokens over cold tech grays[cite: 35]",
+            "Ergonomic, touch-friendly interactive targets designed for human hands[cite: 35]",
+            "Soft organic accents and hand-drawn curves that humanize digital space[cite: 35]",
+          ],
+          metadata: {
+            accent: "green",
+            stepNumber: "02",
+            era: "1930s–1950s Scandinavia",
+            source: "Alvar Aalto Foundation Archives[cite: 35]",
+          },
+        },
+        {
+          id: "root-kinfolk",
+          title: "The Indie Print Editorial Shift",
+          subtitle: "2010s // The Pushback Against Flat Tech UI",
+          eyebrow: "ROOT 03",
+          badge: "Print 2010s",
+          status: "Editorial Modernism",
+          tags: ["orange", "Editorial Shift"],
+          description:
+            "In the 2010s, independent periodicals like Kinfolk rebelled against slick, glossy Silicon Valley flat design[cite: 35]. They reintroduced matte paper textures, natural window daylight, botanical ceramics, and calm serif type pairings into modern visual culture[cite: 32, 35].",
+          body: "Principle: A digital layout can evoke the physical intimacy of reading a book by a sunny window[cite: 35].",
+          features: [
+            "Tactile SVG procedural paper noise applied to neutral canvas backgrounds[cite: 35]",
+            "Classical Mincho and Garamond serifs scaled with generous line-height[cite: 35]",
+            "Diffuse natural sunlight photography without harsh studio flashes[cite: 35]",
+            "Quiet, confident pacing that builds trust through understated elegance[cite: 35]",
+          ],
+          metadata: {
+            accent: "orange",
+            stepNumber: "03",
+            era: "2010s Independent Print",
+            source: "Editorial Specimen Archives[cite: 35]",
+          },
+        },
+      ],
     },
 
     section03: {
