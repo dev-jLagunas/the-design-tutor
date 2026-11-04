@@ -105,8 +105,9 @@ const initAnimations = async () => {
     mm.add("(min-width: 1024px)", () => {
       if (!desktopPinStageRef.value || !desktopRailRef.value) return;
 
-      const totalShift = (itemsCount - 1) * 38;
-      const pinDistance = itemsCount * 550;
+      const totalShift = (itemsCount - 1) * 75;
+      const pinDistance = itemsCount * 700;
+      const animPortion = 0.75; // Matches the duration of the track translation
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -114,12 +115,17 @@ const initAnimations = async () => {
           start: "top top+=60",
           end: `+=${pinDistance}`,
           pin: true,
-          scrub: 0.6,
+          scrub: 0.35,
           onUpdate: (self: any) => {
+            // Normalize progress to the 0.0 - 0.75 window where movement happens
+            const animProgress = Math.min(self.progress / animPortion, 1);
+
+            // Step changes slightly earlier so the title highlights as it enters focus
             const step = Math.min(
-              Math.floor(self.progress * itemsCount),
+              Math.floor(animProgress * (itemsCount - 1) + 0.35),
               itemsCount - 1,
             );
+
             if (step !== activeIndex.value && step >= 0) {
               activeIndex.value = step;
             }
@@ -130,7 +136,8 @@ const initAnimations = async () => {
       tl.to(desktopRailRef.value, {
         xPercent: -totalShift,
         ease: "none",
-      });
+        duration: animPortion,
+      }).to({}, { duration: 1 - animPortion });
     });
 
     // 3. Mobile & Tablet (< 1024px): Pinned Track without End-Gap Glitches
