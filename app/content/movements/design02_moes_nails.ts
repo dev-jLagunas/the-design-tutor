@@ -397,21 +397,253 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // =============================================================================
+    // 02. LIVE COMMERCIAL SITE (JAPANESE) -> SECTION 04: DESIGN ARCHIVE (8 LOOKS)
+    // =============================================================================
     section04: {
-      id: "section-gallery",
+      id: "gallery",
       sectionNumber: "04",
+      label: "Design Archive",
       eyebrow: "DESIGN ARCHIVE",
       title: "手肌に馴染むニュアンスネイル",
+      titleItalic: "Natural Light Lookbook",
       subtitle: "日常にすっと溶け込む、飾らない美しさを提案します。",
+      description:
+        "自然光のもとで美しく映える、透明感と奥行きにこだわったデザイン帖。お持ち込み画像からのパーソナル調色や、自爪をいたわるケア仕上げまで幅広くお仕立てします。",
+      badge: "8 Selected Works",
+      body: "※すべてのデザインはお客様のお手元の色味や生活スタイルに合わせて微調整いたします。",
+      primaryAction: {
+        label: "LINEでデザインを相談する",
+        href: "https://line.me",
+      },
+      items: [
+        {
+          id: "look-01",
+          title: "水彩ペールピンク & 極細金箔",
+          subtitle: "Watercolor Pale Pink & Gold Leaf",
+          eyebrow: "01",
+          badge: "人気 No.1",
+          status: "90分",
+          tags: ["pink", "ニュアンス"],
+          metadata: {
+            accent: "pink",
+            course: "季節のニュアンスアート",
+            image:
+              "https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-02",
+          title: "素肌感シアーベージュ & 艶トップ",
+          subtitle: "Clean Skin-Tone Blush",
+          eyebrow: "02",
+          badge: "オフィス定番",
+          status: "75分",
+          tags: ["orange", "シアー"],
+          metadata: {
+            accent: "orange",
+            course: "ワンカラー & グラデーション",
+            image:
+              "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-03",
+          title: "くすみセージ & テラコッタマーブル",
+          subtitle: "Muted Sage & Terracotta Marble",
+          eyebrow: "03",
+          badge: "アースカラー",
+          status: "90分",
+          tags: ["green", "ニュアンス"],
+          metadata: {
+            accent: "green",
+            course: "季節のニュアンスアート",
+            image:
+              "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-04",
+          title: "自爪育成 ウォーターケア仕上げ",
+          subtitle: "Natural High-Shine Buffing",
+          eyebrow: "04",
+          badge: "美爪ケア",
+          status: "60分",
+          tags: ["yellow", "自爪ケア"],
+          metadata: {
+            accent: "yellow",
+            course: "自爪育成・美爪ケア",
+            image:
+              "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-05",
+          title: "乳白シロップ & シェルグラデーション",
+          subtitle: "Milky Syrup & Crushed Shells",
+          eyebrow: "05",
+          badge: "透け感",
+          status: "90分",
+          tags: ["pink", "シグネチャー"],
+          metadata: {
+            accent: "pink",
+            course: "季節のニュアンスアート",
+            image:
+              "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-06",
+          title: "モカベージュ & ニュアンスマグネット",
+          subtitle: "Soft Mocha & Fine Magnet Shimmer",
+          eyebrow: "06",
+          badge: "微粒子ラメ",
+          status: "80分",
+          tags: ["orange", "マグネット"],
+          metadata: {
+            accent: "orange",
+            course: "ワンカラー & グラデーション",
+            image:
+              "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-07",
+          title: "淡色オリーブ & 天然石インクアート",
+          subtitle: "Pale Olive & Mineral Ink Layer",
+          eyebrow: "07",
+          badge: "インク調色",
+          status: "90分",
+          tags: ["green", "天然石"],
+          metadata: {
+            accent: "green",
+            course: "季節のニュアンスアート",
+            image:
+              "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "look-08",
+          title: "ハニーアンバー & 凹凸クリアライン",
+          subtitle: "Honey Amber & 3D Clear Contour",
+          eyebrow: "08",
+          badge: "立体アート",
+          status: "90分",
+          tags: ["yellow", "立体アート"],
+          metadata: {
+            accent: "yellow",
+            course: "季節のニュアンスアート",
+            image:
+              "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+      ],
     },
 
+    // =============================================================================
+    // 02. LIVE COMMERCIAL SITE (JAPANESE) -> SECTION 05: RESERVATION & CONTACT
+    // =============================================================================
     section05: {
-      id: "section-booking",
+      id: "booking",
       sectionNumber: "05",
-      eyebrow: "RESERVATION & SCHEDULE",
+      label: "Reservation & Contact",
+      eyebrow: "RESERVATION & CONTACT",
       title: "空き状況のご確認・ご予約",
-      subtitle:
-        "土日祝と平日夜（18:00〜）を中心に営業。公式LINEよりお気軽にお問い合わせください。",
+      titleItalic: "Direct LINE & Atelier Access",
+      subtitle: "土日祝と平日夜（18:00〜）を中心に完全個室にて営業中",
+      description:
+        "お仕事帰りや休日のゆったりとした時間に。公式LINEよりお好みのデザイン写真やご希望日時をお送りいただくだけで、スムーズにご案内いたします。お電話やメールでのお問い合わせも受け付けております。",
+      badge: "完全予約制・即日LINE受付",
+      body: "※施術中はお電話に出られない場合がございます。LINEメッセージをいただけますと確認次第折り返しご連絡いたします。",
+      primaryAction: {
+        label: "公式LINEで予約・相談する",
+        href: "https://line.me/R/ti/p/@moesnails",
+      },
+      // Template pre-fill message for quick copy
+      prefillMessage:
+        "【予約・相談希望】\n氏名：\n希望メニュー：\n希望日時：第1希望 (月/日 時〜) / 第2希望 (月/日 時〜)\nオフの有無：あり / なし\n備考・爪のお悩み：",
+      contactInfo: {
+        lineId: "@moesnails",
+        phone: "076-200-XXXX",
+        email: "contact@moes-nails.jp",
+        address: "石川県白山市徳丸町 (松任駅 車2分 / 敷地内専用駐車場あり)",
+        googleMapsUrl: "https://maps.google.com/?q=Hakusan+Ishikawa+Japan",
+        hours: "土日祝 9:00〜18:00 / 平日夜 18:00〜21:00 (水曜定休)",
+      },
+      items: [
+        {
+          id: "contact-line",
+          title: "公式LINEで直通メッセージ",
+          subtitle: "Recommended Booking Method",
+          eyebrow: "BEST & FASTEST",
+          badge: "推奨",
+          status: "24時間受付",
+          tags: ["pink", "LINE公式"],
+          description:
+            "友だち追加後、定型テンプレートをそのまま送信いただけます。持ち込みデザインの写真共有や、事前のお悩み相談も1対1で気軽に行えます。",
+          metadata: {
+            accent: "pink",
+            channel: "LINE",
+            actionType: "link",
+            value: "https://line.me/R/ti/p/@moesnails",
+            displayValue: "@moesnails",
+          },
+        },
+        {
+          id: "contact-phone",
+          title: "お電話でのお問い合わせ",
+          subtitle: "Direct Phone Call",
+          eyebrow: "PHONE INQUIRY",
+          badge: "当日相談",
+          status: "受付時間内",
+          tags: ["orange", "電話"],
+          description:
+            "当日の道順案内や緊急のご連絡はこちらへ。ワンタップで発信、または番号のコピーが可能です。",
+          metadata: {
+            accent: "orange",
+            channel: "Phone",
+            actionType: "tel",
+            value: "076-200-XXXX",
+            displayValue: "076-200-XXXX",
+          },
+        },
+        {
+          id: "contact-email",
+          title: "メールでのお問い合わせ",
+          subtitle: "Direct Email Address",
+          eyebrow: "EMAIL INQUIRY",
+          badge: "アドレスコピー",
+          status: "24時間受付",
+          tags: ["yellow", "メール"],
+          description:
+            "取材・協業・その他お問い合わせ用アドレスです。ワンタップでアドレスをクリップボードにコピーできます。",
+          metadata: {
+            accent: "yellow",
+            channel: "Email",
+            actionType: "copy",
+            value: "contact@moes-nails.jp",
+            displayValue: "contact@moes-nails.jp",
+          },
+        },
+        {
+          id: "contact-location",
+          title: "アトリエ所在地 & 専用駐車場",
+          subtitle: "Studio Access & Parking",
+          eyebrow: "ACCESS & MAP",
+          badge: "敷地内駐車場",
+          status: "松任駅 車2分",
+          tags: ["green", "マップ"],
+          description:
+            "白山市徳丸町の閑静な住宅街。目印となる公園正面に位置し、敷地内に専用駐車場を完備。到着時はMoeが外までお出迎えいたします。",
+          metadata: {
+            accent: "green",
+            channel: "Maps",
+            actionType: "map",
+            value: "https://maps.google.com/?q=Hakusan+Ishikawa+Japan",
+            displayValue: "石川県白山市徳丸町",
+          },
+        },
+      ],
     },
 
     footer: {
@@ -777,24 +1009,266 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // =============================================================================
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 04: APPLICATION BOUNDARIES
+    // =============================================================================
     section04: {
-      id: "section-gallery",
+      id: "gallery",
       sectionNumber: "04",
-      eyebrow: "04 // OPTICAL CRAFT",
-      title: "Natural Light Nuance Reel",
+      label: "Application Boundaries",
+      eyebrow: "04 // APPLICATION RULES",
+      title: "When to Use vs. When to Avoid",
+      titleItalic: "Contextual Design Viability",
       subtitle:
-        "Macro photography under diffuse daylight without artificial studio wash or aggressive flash.",
+        "Analyzing where warm organic minimalism succeeds and where it fails[cite: 19].",
+      description:
+        "Aesthetic systems must align with functional constraints and cognitive task goals. Warm Organic Minimalism prioritizes domestic intimacy, low optical fatigue, and interpersonal trust over high-density data parsing[cite: 19].",
+      badge: "8 Viability Criteria",
+      body: "Principle: Restraint and tactile surfaces comfort the visitor, but dense transactional utilities require higher border structure[cite: 19].",
+      primaryAction: {
+        label: "Explore Research Matrix",
+        href: "#curriculum",
+      },
+      items: [
+        {
+          id: "edu-app-01",
+          title: "Private Studios & Solo Artisans",
+          subtitle: "Independent Creators & Ateliers",
+          eyebrow: "01",
+          badge: "High Fit",
+          status: "Recommended[cite: 19]",
+          tags: ["green", "Best Fit"],
+          metadata: {
+            accent: "green",
+            course: "Artisan Trust Architecture",
+            image:
+              "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-02",
+          title: "Mindful Hospitality & Tea Salons",
+          subtitle: "Day Spas, Cafes & Bathhouses",
+          eyebrow: "02",
+          badge: "High Fit",
+          status: "Recommended[cite: 19]",
+          tags: ["orange", "Best Fit"],
+          metadata: {
+            accent: "orange",
+            course: "Tactile Hospitality Spec",
+            image:
+              "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-03",
+          title: "Sustainable & Small-Batch Goods",
+          subtitle: "Clean Skincare & Organic Ceramics",
+          eyebrow: "03",
+          badge: "High Fit",
+          status: "Recommended[cite: 19]",
+          tags: ["pink", "Best Fit"],
+          metadata: {
+            accent: "pink",
+            course: "Artisanal Retail Model",
+            image:
+              "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-04",
+          title: "Holistic Health & Movement Studios",
+          subtitle: "Yoga Ateliers & Breathwork",
+          eyebrow: "04",
+          badge: "High Fit",
+          status: "Recommended[cite: 19]",
+          tags: ["yellow", "Best Fit"],
+          metadata: {
+            accent: "yellow",
+            course: "Sensory Calming Architecture",
+            image:
+              "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-05",
+          title: "High-Density Data Dashboards",
+          subtitle: "Fintech, Dev Consoles & Analytics",
+          eyebrow: "05",
+          badge: "Poor Fit",
+          status: "Avoid[cite: 19]",
+          tags: ["pink", "Avoid"],
+          metadata: {
+            accent: "pink",
+            course: "Grid Density Conflict",
+            image:
+              "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-06",
+          title: "High-Volume Discount E-Commerce",
+          subtitle: "Flash Sales & Bargain Marketplaces",
+          eyebrow: "06",
+          badge: "Poor Fit",
+          status: "Avoid[cite: 19]",
+          tags: ["orange", "Avoid"],
+          metadata: {
+            accent: "orange",
+            course: "Urgency Incompatibility",
+            image:
+              "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-07",
+          title: "Fast-Paced Action & Competitive Gaming",
+          subtitle: "Esports, FPS Hubs & Neon Arenas",
+          eyebrow: "07",
+          badge: "Poor Fit",
+          status: "Avoid[cite: 19]",
+          tags: ["green", "Avoid"],
+          metadata: {
+            accent: "green",
+            course: "Pacing & Contrast Friction",
+            image:
+              "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+        {
+          id: "edu-app-08",
+          title: "Enterprise ERP & Logistics Suites",
+          subtitle: "Multi-Tier Tabular Workspaces",
+          eyebrow: "08",
+          badge: "Poor Fit",
+          status: "Avoid[cite: 19]",
+          tags: ["yellow", "Avoid"],
+          metadata: {
+            accent: "yellow",
+            course: "Information Density Limits",
+            image:
+              "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=900&auto=format&fit=crop",
+          },
+        },
+      ],
     },
 
+    // =============================================================================
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 05: FRONT-END CHEAT SHEET
+    // =============================================================================
     section05: {
-      id: "section-booking",
+      id: "booking",
       sectionNumber: "05",
-      eyebrow: "05 // LOW-FRICTION CONVERSION",
-      title: "Zero-Friction LINE Integration",
+      label: "Implementation Cheat Sheet",
+      eyebrow: "05 // FRONT-END CHEAT SHEET",
+      title: "Front-End Implementation & Tokens",
+      titleItalic: "Technical Architecture Reference",
       subtitle:
-        "Replacing cumbersome multi-step booking forms with an 80%+ adoption messaging funnel.",
+        "Production tokens, font metrics, and interaction curves ready for copy-paste[cite: 31].",
+      description:
+        "A complete reference manual of CSS custom properties, optical typography pairings, and micro-interaction curves establishing Warm Organic Minimalism[cite: 31]. All tokens can be copied directly into modern front-end design systems[cite: 31].",
+      badge: "Design Token Reference",
+      body: "Reference: Derived from Scandinavian bent-wood ergonomics and Japanese Ma spacing disciplines[cite: 31].",
+      primaryAction: {
+        label: "Copy Design System Tokens",
+        href: "#booking",
+      },
+      items: [
+        {
+          id: "tokens-palette",
+          title: "Color Palette & Canvas Tokens",
+          subtitle: "Warm Linen Substrate & 4 Mid-Tone Accents[cite: 31, 32]",
+          eyebrow: "TOKEN GROUP 01",
+          badge: "CSS Variables",
+          status: "Production Ready",
+          tags: ["pink", "Color Tokens"],
+          description:
+            "Substitutes harsh digital white (#FFF) with natural warm linen (#FBF8F4) and pure black (#000) with roasted espresso (#2D2724)[cite: 31, 32].",
+          features: [
+            "--color-bg: #FBF8F4 (Warm Linen Base)[cite: 31, 32]",
+            "--color-surface: #F4ECE1 (Soft Clay / Wood)[cite: 31, 32]",
+            "--color-text: #2D2724 (Roasted Espresso)[cite: 31, 32]",
+            "--accent-pink: #DE8698 | --accent-yellow: #E5AC44[cite: 31, 32]",
+            "--accent-orange: #E08568 | --accent-green: #7E9677[cite: 31, 32]",
+          ],
+          metadata: {
+            accent: "pink",
+            tokenType: "color",
+            copyPayload:
+              ":root {\n  --color-bg: #fbf8f4;\n  --color-surface: #f4ece1;\n  --color-card: #ffffff;\n  --color-border: #e8ded1;\n  --color-border-strong: #d8c7b5;\n  --color-text: #2d2724;\n  --color-text-secondary: #6e635c;\n  --color-muted: #9c8f85;\n  --accent-orange: #e08568;\n  --accent-green: #7e9677;\n  --accent-pink: rgb(222, 134, 152);\n  --accent-yellow: #e5ac44;\n}",
+          },
+        },
+        {
+          id: "tokens-typography",
+          title: "Typography Scale & Lineage",
+          subtitle: "Strict 2-Family Editorial System[cite: 31, 32]",
+          eyebrow: "TOKEN GROUP 02",
+          badge: "Font Pairings",
+          status: "Dual-Locale Matched",
+          tags: ["orange", "Typography"],
+          description:
+            "Optical line-height capping at 1.5 to eliminate vertical sprawl while maintaining relaxed editorial Mincho pacing[cite: 31, 32].",
+          features: [
+            "Display EN: Cormorant Garamond / Display JA: Shippori Mincho[cite: 31, 32]",
+            "Body EN: Plus Jakarta Sans / Body JA: Zen Kaku Gothic New[cite: 31, 32]",
+            "Line-Height Disciplines: Tight (1.25) / Normal (1.50)[cite: 31]",
+            "Letter-Spacing: Display (-0.01em) / Vertical Editorial (0.22em)[cite: 32]",
+          ],
+          metadata: {
+            accent: "orange",
+            tokenType: "typography",
+            copyPayload:
+              ":root {\n  --font-display: 'Shippori Mincho', 'Cormorant Garamond', serif;\n  --font-body: 'Zen Kaku Gothic New', 'Plus Jakarta Sans', sans-serif;\n  --line-height-tight: 1.25;\n  --line-height-normal: 1.5;\n}",
+          },
+        },
+        {
+          id: "tokens-geometry",
+          title: "Pill Geometry & Organic Radii",
+          subtitle: "Soft Humanist Contours[cite: 31, 32]",
+          eyebrow: "TOKEN GROUP 03",
+          badge: "Radius Scale",
+          status: "Touch Friendly",
+          tags: ["yellow", "Geometry"],
+          description:
+            "Replaces sharp mechanical 90-degree corners with tactile curves derived from Alvar Aalto's bent wood principles[cite: 31].",
+          features: [
+            "--radius-pill: 9999px (Interactive buttons, chips, tags)[cite: 31, 32]",
+            "--radius-lg: 18px (Structural containers and modal shells)[cite: 31, 32]",
+            "--radius-md: 12px (Nested preview media & image cards)[cite: 32]",
+            "--radius-sm: 8px (Inner chips, controls, touch targets)[cite: 32]",
+          ],
+          metadata: {
+            accent: "yellow",
+            tokenType: "geometry",
+            copyPayload:
+              ":root {\n  --radius-xs: 4px;\n  --radius-sm: 8px;\n  --radius-md: 12px;\n  --radius-lg: 18px;\n  --radius-pill: 9999px;\n}",
+          },
+        },
+        {
+          id: "tokens-motion",
+          title: "Easing Curves & Tactile Shadows",
+          subtitle: "Unhurried Physics Pacing[cite: 31]",
+          eyebrow: "TOKEN GROUP 04",
+          badge: "Motion Physics",
+          status: "Low Fatigue",
+          tags: ["green", "Transitions"],
+          description:
+            "Gentle ease-out deceleration curves avoiding aggressive spring bounce or disorienting digital snap[cite: 31].",
+          features: [
+            "--transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1)[cite: 31]",
+            "Hover Lift: translateY(-2px) to translateY(-4px)[cite: 31]",
+            "Warm Shadow: 0 4px 20px rgba(45, 39, 36, 0.03)[cite: 31]",
+            "Active Scrim: rgba(45, 39, 36, 0.55) with 6px-8px backdrop blur",
+          ],
+          metadata: {
+            accent: "green",
+            tokenType: "motion",
+            copyPayload:
+              ":root {\n  --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);\n  --warm-shadow: 0 4px 20px rgba(45, 39, 36, 0.03);\n}",
+          },
+        },
+      ],
     },
-
     footer: {
       colophonText: "The Design Tutor // Movement Specification 02",
       copyright: "© 2026 The Design Tutor. Academic Architecture Teardown.",

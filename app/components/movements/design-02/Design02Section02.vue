@@ -53,22 +53,22 @@ let gsapCtx: any;
 let autoTimer: any = null;
 const isUserInteracting = ref(false);
 
-const startAutoRotate = () => {
-  stopAutoRotate();
-  autoTimer = setInterval(() => {
-    if (isUserInteracting.value || !props.data.items?.length) return;
-    const total = props.data.items.length;
-    const nextIndex = (activeIndex.value + 1) % total;
-    transitionToPanel(nextIndex, false);
-  }, 8000);
-};
+// const startAutoRotate = () => {
+//   stopAutoRotate();
+//   autoTimer = setInterval(() => {
+//     if (isUserInteracting.value || !props.data.items?.length) return;
+//     const total = props.data.items.length;
+//     const nextIndex = (activeIndex.value + 1) % total;
+//     transitionToPanel(nextIndex, false);
+//   }, 8000);
+// };
 
-const stopAutoRotate = () => {
-  if (autoTimer) {
-    clearInterval(autoTimer);
-    autoTimer = null;
-  }
-};
+// const stopAutoRotate = () => {
+//   if (autoTimer) {
+//     clearInterval(autoTimer);
+//     autoTimer = null;
+//   }
+// };
 
 const pauseRotation = () => {
   isUserInteracting.value = true;
