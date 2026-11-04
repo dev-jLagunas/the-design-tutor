@@ -17,14 +17,6 @@ import Design02BackTopBtn from "./Design02BackTopBtn.vue";
 const route = useRoute();
 const store = useShowcaseStore();
 
-watch(
-  () => route.query.view,
-  (view) => {
-    store.setMode(view === "live" ? "live" : "edu");
-  },
-  { immediate: true },
-);
-
 // Type assertion prevents the ComponentPublicInstance ts-plugin error
 const sections = computed(() => store.activeSections as any);
 const isEdu = computed(() => store.isEduMode);

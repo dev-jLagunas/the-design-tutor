@@ -12,24 +12,25 @@ const route = useRoute();
 const store = useShowcaseStore();
 const slug = computed(() => route.params.slug as string);
 
-// Hydrates store during SSR / page navigation without waiting for onMounted
-await useAsyncData(`movement-${route.params.slug}`, () => {
-  store.loadMovement(
-    route.params.slug as string,
-    route.query.view as "live" | "edu",
-  );
-  return Promise.resolve(true);
-});
+// Call immediately in setup BEFORE any template or child renders:
+store.loadMovement(
+  route.params.slug as string,
+  route.query.view as "live" | "edu",
+);
 </script>
 
 <template>
-  <main v-if="store.currentMovement" class="showcase-canvas-root">
-    <!-- Lazy prefix code-splits Movement 01 into an independent async chunk -->
-    <LazyMovementsDesign01EditorialPizzaLanding
-      v-if="slug === 'editorial-pizza'"
-    />
+  <!-- Guard with store.currentMovement?.id (or slug) so children NEVER mount with stale data -->
+  <main
+    v-if="
+      store.currentMovement &&
+      (store.currentMovement.id === slug || store.currentMovement.slug === slug)
+    "
+    :key="route.fullPath"
+    class="showcase-canvas-root"
+  >
+    <MovementsDesign01EditorialPizzaLanding v-if="slug === 'editorial-pizza'" />
 
-    <!-- Lazy prefix code-splits Movement 02 into an independent async chunk -->
-    <LazyMovementsDesign02Design02Landing v-else-if="slug === 'moes-nails'" />
+    <MovementsDesign02Design02Landing v-else-if="slug === 'moes-nails'" />
   </main>
 </template>

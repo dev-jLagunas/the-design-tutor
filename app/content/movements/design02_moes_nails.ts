@@ -1,6 +1,9 @@
 import type { DesignMovementPayload } from "~/types/schema";
 
 export const moesNailsMovement: DesignMovementPayload = {
+  // Add these two fields at the root level:
+  id: "warm-organic-moes-nails",
+  slug: "moes-nails",
   // ===========================================================================
   // 00. ROOT CATALOG IDENTITY & ROUTING
   // ===========================================================================

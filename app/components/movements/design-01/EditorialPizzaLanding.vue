@@ -15,14 +15,6 @@ import PizzaFooter from "./PizzaFooter.vue";
 const route = useRoute();
 const store = useShowcaseStore();
 
-watch(
-  () => route.query.view,
-  (view) => {
-    store.setMode(view === "live" ? "live" : "edu");
-  },
-  { immediate: true },
-);
-
 const sections = computed(() => store.activeSections);
 const isEdu = computed(() => store.isEduMode);
 </script>

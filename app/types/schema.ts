@@ -206,6 +206,8 @@ export interface CaseStudyRationale {
 
 // 11. Root Movement Contract
 export interface DesignMovementPayload {
+  id?: string;
+  slug?: string;
   meta: MovementMeta;
   brief: ClientBrief;
   live: MovementSections;
@@ -213,4 +215,5 @@ export interface DesignMovementPayload {
   caseStudy: CaseStudyRationale;
   tokens?: Record<string, any>;
   curriculum?: Record<string, any>;
+  [key: string]: any;
 }
