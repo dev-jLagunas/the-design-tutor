@@ -1,4 +1,3 @@
-// stores/useShowcaseStore.ts
 import { defineStore } from "pinia";
 import { ref, computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -63,7 +62,7 @@ const catalogMeta: MovementMetaCard[] = [
 export const useShowcaseStore = defineStore("showcase", () => {
   const route = useRoute();
   const router = useRouter();
-
+  const isLoading = ref<boolean>(false);
   const currentMovement = ref<MovementDefinition | null>(null);
   const activeMode = ref<ViewMode>("edu");
   const isBriefOpen = ref<boolean>(false);
@@ -160,10 +159,15 @@ export const useShowcaseStore = defineStore("showcase", () => {
   function toggleCaseStudy() {
     isCaseStudyOpen.value = !isCaseStudyOpen.value;
   }
+  function startLoading() {
+    isLoading.value = true;
+  }
 
+  function stopLoading() {
+    isLoading.value = false;
+  }
   // Random Style Navigator
   function navigateToRandomMovement() {
-    // 1. Get all available slugs from catalogMeta (or allMovements)
     const availableSlugs = catalogMeta.map((item) => item.slug);
 
     if (availableSlugs.length === 0) {
@@ -171,11 +175,12 @@ export const useShowcaseStore = defineStore("showcase", () => {
       return;
     }
 
-    // 2. Pick a random index
+    // Trigger instant loading UI on click
+    startLoading();
+
     const randomIndex = Math.floor(Math.random() * availableSlugs.length);
     const chosenSlug = availableSlugs[randomIndex];
 
-    // 3. Navigate directly to the live UI
     router.push(`/styles/${chosenSlug}?view=live`);
   }
   return {
@@ -198,6 +203,9 @@ export const useShowcaseStore = defineStore("showcase", () => {
     openCaseStudy,
     closeCaseStudy,
     toggleCaseStudy,
+    isLoading,
+    startLoading,
+    stopLoading,
     navigateToRandomMovement,
   };
 });

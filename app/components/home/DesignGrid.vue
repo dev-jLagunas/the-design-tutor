@@ -9,14 +9,7 @@ const { isDark, toggleTheme } = useTheme();
 const searchQuery = ref("");
 const activeCategory = ref("All");
 
-const categories = [
-  "All",
-  "Minimalist",
-  "Brutalism",
-  "Swiss / Grid",
-  "Retro Digital",
-  "Editorial",
-];
+const categories = ["All", "Minimalism", "Editorial"];
 
 // Dynamically fed from the Pinia Store
 const filteredDesigns = computed(() => {

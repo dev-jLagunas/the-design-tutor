@@ -13,4 +13,6 @@ useHead({
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <!-- Global Loading Screen overlay -->
+  <ReusableLoadingScreen />
 </template>
