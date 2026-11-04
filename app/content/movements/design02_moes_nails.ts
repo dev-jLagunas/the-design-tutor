@@ -201,7 +201,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           subtitle: "Signature Hand-Painted Art",
           eyebrow: "Design Art",
           price: 9900,
-          badge: "Moe's Signature",
+          badge: "萌のピック",
           status: "90分",
           tags: ["pink", "シグネチャー"],
           description:

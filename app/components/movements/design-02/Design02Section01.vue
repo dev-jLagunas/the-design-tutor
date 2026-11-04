@@ -33,8 +33,10 @@ const serviceImages: Record<string, string> = {
 };
 
 const sectionRef = ref<HTMLElement | null>(null);
+const selectorNavRef = ref<HTMLElement | null>(null);
 const cardTargetRef = ref<HTMLElement | null>(null);
 const activeIndex = ref(0);
+const isCardInFocus = ref(false);
 
 const activeItem = computed(
   () => props.data.items?.[activeIndex.value] ?? props.data.items?.[0],
@@ -56,7 +58,7 @@ const initAnimations = async () => {
   await nextTick();
   gsapCtx?.revert();
   gsapCtx = gsap.context(() => {
-    // 1. Header elements sequence: Re-triggers on scroll down and scroll back up
+    // 1. Header Entrance: Clean vertical float-in that re-triggers on every scroll pass
     gsap.fromTo(
       [
         ".section-eyebrow",
@@ -64,13 +66,13 @@ const initAnimations = async () => {
         ".section-description",
         ".vertical-eyebrow-text",
       ],
-      { y: 22, opacity: 0 },
+      { y: 24, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
+        duration: 0.75,
+        stagger: 0.08,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: ".editorial-heading",
           start: "top 85%",
@@ -79,36 +81,37 @@ const initAnimations = async () => {
       },
     );
 
-    // 2. Interactive Selector and Active Card: Re-triggers anytime user scrolls past
+    // 2. Interactive Selector Tabs: Soft stagger slide from left
     gsap.fromTo(
-      [".service-selector", ".service-feature"],
-      { y: 26, opacity: 0 },
+      ".selector-item",
+      { x: -16, opacity: 0 },
       {
-        y: 0,
+        x: 0,
         opacity: 1,
-        duration: 0.85,
-        stagger: 0.14,
+        duration: 0.65,
+        stagger: 0.06,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: ".service-experience",
-          start: "top 80%",
+          trigger: ".service-selector",
+          start: "top 85%",
           toggleActions: "play reverse play reverse",
         },
       },
     );
 
-    // 3. Subtle ambient wave accent entrance
+    // 3. Service Feature Card: Subtle scale-up with upward lift
     gsap.fromTo(
-      ".mag-scallop",
-      { opacity: 0, scale: 0.95 },
+      ".service-feature",
+      { y: 30, scale: 0.98, opacity: 0 },
       {
-        opacity: 1,
+        y: 0,
         scale: 1,
-        duration: 0.7,
-        ease: "power2.out",
+        opacity: 1,
+        duration: 0.85,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: ".service-feature",
-          start: "top 78%",
+          start: "top 82%",
           toggleActions: "play reverse play reverse",
         },
       },
@@ -121,19 +124,43 @@ const selectItem = (index: number) => {
   activeIndex.value = index;
 };
 
-// Explicit Click triggers the selection AND smoothly scrolls into view on screens < 1024px
+// Explicit Click triggers selection AND smoothly scrolls into view on screens < 1024px
 const handleItemClick = (index: number) => {
   activeIndex.value = index;
 
   if (typeof window !== "undefined" && window.innerWidth < 1024) {
     nextTick(() => {
       if (cardTargetRef.value) {
+        isCardInFocus.value = true;
         cardTargetRef.value.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
       }
     });
+  }
+};
+
+// Back to options button for mobile/tablet (< 1024px)
+const returnToOptions = () => {
+  isCardInFocus.value = false;
+  if (typeof window !== "undefined" && selectorNavRef.value) {
+    selectorNavRef.value.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+};
+
+// Scroll to Booking Section
+const scrollToBooking = (href?: string) => {
+  if (typeof window === "undefined") return;
+  const targetId = href?.startsWith("#") ? href : "#booking";
+  const el =
+    document.querySelector(targetId) || document.querySelector("#booking");
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", "#booking");
   }
 };
 
@@ -154,15 +181,6 @@ watch(
 
 onMounted(initAnimations);
 onBeforeUnmount(() => gsapCtx?.revert());
-
-const scrollToBooking = (href?: string) => {
-  if (!href || typeof window === "undefined") return;
-  if (href.startsWith("#")) {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-  window.location.href = href;
-};
 </script>
 
 <template>
@@ -212,10 +230,14 @@ const scrollToBooking = (href?: string) => {
            ===================================================================== -->
       <div v-if="data.items?.length" class="service-experience">
         <!-- Interactive Vertical Selector Tabs -->
-        <nav class="service-selector" aria-label="Choose a service">
+        <nav
+          ref="selectorNavRef"
+          class="service-selector"
+          aria-label="Choose a service"
+        >
           <div class="selector-header">
             <span class="eyebrow-text text-muted">{{
-              isEdu ? "PILLARS" : "メニュー一覧"
+              isEdu ? "PILLARS" : "メニュー"
             }}</span>
             <span class="caption-text text-muted">
               0{{ activeIndex + 1 }} / 0{{ data.items.length }}
@@ -238,12 +260,6 @@ const scrollToBooking = (href?: string) => {
               <span class="selector-title font-display text-primary">
                 {{ item.title }}
               </span>
-              <span
-                v-if="item.eyebrow || item.category"
-                class="selector-category eyebrow-text text-muted"
-              >
-                {{ item.eyebrow || item.category }}
-              </span>
             </div>
             <Icon name="lucide:arrow-right" class="selector-arrow" />
           </button>
@@ -258,58 +274,37 @@ const scrollToBooking = (href?: string) => {
         >
           <!-- Structured Image Container with Crest Motif -->
           <div class="feature-image-wrap">
-            <!-- Scallop Crest Accent -->
-            <div class="mag-scallop-crest" aria-hidden="true">
-              <svg viewBox="0 0 320 54" fill="none" class="mag-scallop">
-                <path
-                  d="M2 42C12 28 24 28 34 42C44 28 56 28 66 42C76 28 88 28 98 42C108 28 120 28 130 42C140 28 152 28 162 42C172 28 184 28 194 42C204 28 216 28 226 42C236 28 248 28 258 42C268 28 280 28 290 42C300 28 312 28 318 42"
-                  stroke="var(--accent-yellow)"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-
             <img
               :src="itemImage(activeItem.id)"
               :alt="activeItem.title"
               class="feature-image"
               loading="lazy"
             />
-            <span class="image-index eyebrow-text">
-              0{{ activeIndex + 1 }} / 0{{ data.items.length }}
-            </span>
-            <span v-if="activeItem.badge" class="image-badge-tag eyebrow-text">
+
+            <span v-if="activeItem.badge" class="image-badge-tag font-body">
               {{ activeItem.badge }}
             </span>
+
+            <!-- Floating Return Button: < 1024px Viewports Only -->
+            <button
+              v-if="isCardInFocus"
+              type="button"
+              class="mobile-back-chip font-body caption-text"
+              aria-label="Return to menu options"
+              @click.stop="returnToOptions"
+            >
+              <Icon name="lucide:arrow-left" class="back-icon" />
+              <span>一覧に戻る</span>
+            </button>
           </div>
 
           <!-- Feature Content Body -->
           <div class="feature-content">
-            <div class="feature-topline">
-              <span class="pill-outline eyebrow-text">
-                <span
-                  class="status-dot"
-                  :class="`status-dot--${activeItem.metadata?.accent || 'pink'}`"
-                ></span>
-                {{ activeItem.eyebrow || activeItem.category || "SERVICE" }}
-              </span>
-              <span class="feature-duration font-body caption-text text-muted">
-                {{ activeItem.status || activeItem.metadata?.duration }}
-              </span>
-            </div>
-
             <div class="feature-title-row">
               <div class="title-meta-wrap">
                 <h3 class="feature-title font-display text-primary">
                   {{ activeItem.title }}
                 </h3>
-                <p
-                  v-if="activeItem.subtitle"
-                  class="feature-subtitle font-body caption-text text-muted"
-                >
-                  {{ activeItem.subtitle }}
-                </p>
               </div>
 
               <div class="feature-price-wrap">
@@ -335,14 +330,14 @@ const scrollToBooking = (href?: string) => {
               {{ activeItem.description }}
             </p>
 
-            <!-- Checklist -->
+            <!-- Checklist with Minimalist Bullets/Dots -->
             <div v-if="activeItem.features?.length" class="feature-includes">
               <span class="includes-label eyebrow-text text-muted">
                 コースに含まれるケア内容
               </span>
               <ul class="includes-list font-body caption-text">
                 <li v-for="(feat, fIdx) in activeItem.features" :key="fIdx">
-                  <Icon name="lucide:check" class="check-icon" />
+                  <span class="feature-dot" aria-hidden="true"></span>
                   <span>{{ feat }}</span>
                 </li>
               </ul>
@@ -351,10 +346,9 @@ const scrollToBooking = (href?: string) => {
             <!-- Action Prompt -->
             <div class="feature-bottom">
               <a
-                v-if="data.primaryAction"
-                :href="data.primaryAction.href"
+                :href="'#booking'"
                 class="btn-pink-soft full-width-mobile"
-                @click.prevent="scrollToBooking(data.primaryAction.href)"
+                @click.prevent="scrollToBooking('#booking')"
               >
                 <span>{{ activeItem.title }} を予約</span>
                 <Icon name="lucide:arrow-right" class="cta-arrow" />
@@ -389,7 +383,7 @@ const scrollToBooking = (href?: string) => {
   background-color: var(--color-bg);
   min-height: auto;
   padding-block: var(--space-12) var(--space-16);
-  overflow: hidden; /* Hard safety against child overflow */
+  overflow: hidden;
 }
 
 .editorial-shell {
@@ -465,7 +459,7 @@ const scrollToBooking = (href?: string) => {
 }
 
 .vertical-eyebrow-text {
-  font-size: var(--text-base);
+  font-size: var(--text-xl);
   letter-spacing: 0.26em;
   color: var(--accent-pink);
   line-height: var(--line-height-normal);
@@ -538,7 +532,7 @@ const scrollToBooking = (href?: string) => {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0; /* Prevents text overflow in CSS Grid */
+  min-width: 0;
 }
 
 .selector-title {
@@ -547,10 +541,6 @@ const scrollToBooking = (href?: string) => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.selector-category {
-  font-size: var(--text-xs);
 }
 
 .selector-arrow {
@@ -585,29 +575,14 @@ const scrollToBooking = (href?: string) => {
   width: 100%;
 }
 
-/* Image container with strict boundary containment */
+/* Image Container */
 .feature-image-wrap {
   position: relative;
   width: 100%;
   height: 380px;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
-  overflow: hidden; /* Clips the crest inside the card on narrow viewports */
-}
-
-.mag-scallop-crest {
-  position: absolute;
-  top: 5px;
-  right: 0; /* Never bleed outside card bounds */
-  width: 140px;
-  z-index: 6;
-  pointer-events: none;
-}
-
-.mag-scallop {
-  width: 100%;
-  height: auto;
-  display: block;
+  overflow: hidden;
 }
 
 .feature-image {
@@ -616,30 +591,50 @@ const scrollToBooking = (href?: string) => {
   object-fit: cover;
   object-position: center;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
   display: block;
-}
-
-.image-index {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 3px 8px;
-  background: rgba(251, 248, 244, 0.88);
-  backdrop-filter: blur(4px);
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border);
 }
 
 .image-badge-tag {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  top: 12px;
+  left: 12px;
   padding: 3px 8px;
-  background: rgba(251, 248, 244, 0.88);
   backdrop-filter: blur(4px);
+  background-color: var(--accent-yellow);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-surface);
+}
+
+/* Mobile Return-to-Options Floating Button (< 1024px) */
+.mobile-back-chip {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(251, 248, 244, 0.92);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  cursor: pointer;
+  z-index: 5;
+  transition: all var(--transition-smooth);
+}
+
+.mobile-back-chip:hover {
+  background: var(--accent-pink);
+  color: #ffffff;
+  border-color: var(--accent-pink);
+}
+
+.back-icon {
+  width: 13px;
+  height: 13px;
 }
 
 /* Feature Details Column */
@@ -649,14 +644,6 @@ const scrollToBooking = (href?: string) => {
   justify-content: space-between;
   gap: var(--space-4);
   min-width: 0;
-}
-
-.feature-topline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .feature-title-row {
@@ -676,10 +663,6 @@ const scrollToBooking = (href?: string) => {
   font-size: var(--text-2xl);
   line-height: var(--line-height-normal);
   word-break: break-word;
-}
-
-.feature-subtitle {
-  margin: 2px 0 0;
 }
 
 .feature-price-wrap {
@@ -731,10 +714,13 @@ const scrollToBooking = (href?: string) => {
   font-size: var(--text-sm);
 }
 
-.check-icon {
-  width: 14px;
-  height: 14px;
-  color: var(--accent-pink);
+/* Minimalist Dot/Bullet Point (replacing checkmark) */
+.feature-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-pink);
   flex-shrink: 0;
 }
 
@@ -763,15 +749,13 @@ const scrollToBooking = (href?: string) => {
   .feature-image-wrap {
     overflow: visible;
   }
-
-  .mag-scallop-crest {
-    left: 310px;
-    top: -70px;
-    width: 200px;
-  }
 }
 
 @media (max-width: 1023px) {
+  .mobile-back-chip {
+    display: inline-flex;
+  }
+
   .service-experience {
     grid-template-columns: 1fr;
     gap: var(--space-5);
@@ -803,6 +787,10 @@ const scrollToBooking = (href?: string) => {
 }
 
 @media (max-width: 639px) {
+  .editorial-shell {
+    padding-inline: 0.5rem;
+  }
+
   .heading-right-flank {
     display: none;
   }
@@ -823,6 +811,12 @@ const scrollToBooking = (href?: string) => {
 
   .service-feature {
     padding: var(--space-3);
+  }
+}
+
+@media (min-width: 640px) {
+  .editorial-shell {
+    padding-inline: 1.5rem;
   }
 }
 </style>
