@@ -48,41 +48,38 @@ let gsap: any;
 let gsapCtx: any;
 
 // ---------------------------------------------------------------------------
-// Auto-Rotation Timer (5-second cycle with pause on user interaction)
+// Scheduled Affordance Pulse: Highlights collapsed plus buttons every 5s
 // ---------------------------------------------------------------------------
-let autoTimer: any = null;
-const isUserInteracting = ref(false);
+let pulseTimer: ReturnType<typeof setInterval> | null = null;
+const isPulsing = ref(false);
 
-// const startAutoRotate = () => {
-//   stopAutoRotate();
-//   autoTimer = setInterval(() => {
-//     if (isUserInteracting.value || !props.data.items?.length) return;
-//     const total = props.data.items.length;
-//     const nextIndex = (activeIndex.value + 1) % total;
-//     transitionToPanel(nextIndex, false);
-//   }, 8000);
-// };
-
-// const stopAutoRotate = () => {
-//   if (autoTimer) {
-//     clearInterval(autoTimer);
-//     autoTimer = null;
-//   }
-// };
-
-const pauseRotation = () => {
-  isUserInteracting.value = true;
+const triggerAffordancePulse = () => {
+  if (isPulsing.value) return;
+  isPulsing.value = true;
+  setTimeout(() => {
+    isPulsing.value = false;
+  }, 1200);
 };
 
-const resumeRotation = () => {
-  isUserInteracting.value = false;
+const startPulseSchedule = () => {
+  stopPulseSchedule();
+  triggerAffordancePulse();
+  pulseTimer = setInterval(() => {
+    triggerAffordancePulse();
+  }, 5000);
+};
+
+const stopPulseSchedule = () => {
+  if (pulseTimer) {
+    clearInterval(pulseTimer);
+    pulseTimer = null;
+  }
 };
 
 // ---------------------------------------------------------------------------
 // Transition Choreography
 // ---------------------------------------------------------------------------
 const transitionToPanel = (index: number, isManual = true) => {
-  if (isManual) pauseRotation();
   if (activeIndex.value === index) return;
 
   const previous = activeIndex.value;
@@ -131,7 +128,6 @@ const handlePanelClick = (index: number) => {
 
   if (isMobile && activeIndex.value === index) {
     activeIndex.value = -1;
-    pauseRotation();
     return;
   }
 
@@ -148,12 +144,11 @@ const initAnimations = async () => {
   await nextTick();
   gsapCtx?.revert();
   gsapCtx = gsap.context(() => {
-    // 1. Header Elements
+    // 1. Header Elements (Removed nonexistent .header-squiggle-wrap)
     gsap.fromTo(
       [
         ".section-eyebrow",
         ".section-title",
-        ".header-squiggle-wrap",
         ".section-description",
         ".vertical-eyebrow-text",
       ],
@@ -172,7 +167,7 @@ const initAnimations = async () => {
       },
     );
 
-    // 2. Dynamic Expanding Accordion Panels
+    // 2. Accordion Panels Reveal + Start Periodic Affordance Pulse
     gsap.fromTo(
       ".accordion-panel",
       {
@@ -191,7 +186,10 @@ const initAnimations = async () => {
           trigger: ".accordion-track",
           start: "top 82%",
           toggleActions: "play reverse play reverse",
-          onEnter: () => startAutoRotate(),
+          onEnter: () => startPulseSchedule(),
+          onLeave: () => stopPulseSchedule(),
+          onEnterBack: () => startPulseSchedule(),
+          onLeaveBack: () => stopPulseSchedule(),
         },
       },
     );
@@ -218,17 +216,19 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  stopAutoRotate();
+  stopPulseSchedule();
   gsapCtx?.revert();
 });
 
 const scrollToBooking = (href?: string) => {
-  if (!href || typeof window === "undefined") return;
-  if (href.startsWith("#")) {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    return;
+  if (typeof window === "undefined") return;
+  const targetId = href?.startsWith("#") ? href : "#booking";
+  const el =
+    document.querySelector(targetId) || document.querySelector("#booking");
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", "#booking");
   }
-  window.location.href = href;
 };
 </script>
 
@@ -258,19 +258,6 @@ const scrollToBooking = (href?: string) => {
             <span>{{ data.title }}</span>
           </h2>
 
-          <div class="header-squiggle-wrap" aria-hidden="true">
-            <svg
-              viewBox="0 0 160 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="organic-squiggle"
-            >
-              <path
-                d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
-              />
-            </svg>
-          </div>
-
           <p
             v-if="data.description"
             class="section-description font-body text-secondary"
@@ -292,12 +279,7 @@ const scrollToBooking = (href?: string) => {
       <!-- =====================================================================
            2. TWO-WAY EXPANDING ACCORDION PANELS
            ===================================================================== -->
-      <div
-        v-if="data.items?.length"
-        class="accordion-experience"
-        @mouseenter="pauseRotation"
-        @mouseleave="resumeRotation"
-      >
+      <div v-if="data.items?.length" class="accordion-experience">
         <div class="accordion-track">
           <article
             v-for="(item, idx) in data.items"
@@ -317,8 +299,12 @@ const scrollToBooking = (href?: string) => {
                 {{ item.title }}
               </span>
 
-              <!-- UX Click Indicator -->
-              <div class="toggle-affordance-btn" aria-hidden="true">
+              <!-- UX Click Indicator (Pulsing every 5s & on view entrance) -->
+              <div
+                class="toggle-affordance-btn"
+                :class="{ 'is-pulsing': isPulsing }"
+                aria-hidden="true"
+              >
                 <Icon name="lucide:plus" class="affordance-icon" />
               </div>
             </div>
@@ -327,17 +313,6 @@ const scrollToBooking = (href?: string) => {
             <div v-show="activeIndex === idx" class="panel-inner-expanded">
               <!-- Left Visual Frame with Crest Motif -->
               <div class="panel-visual-frame">
-                <div class="mag-scallop-crest" aria-hidden="true">
-                  <svg viewBox="0 0 320 54" fill="none" class="mag-scallop">
-                    <path
-                      d="M2 42C12 28 24 28 34 42C44 28 56 28 66 42C76 28 88 28 98 42C108 28 120 28 130 42C140 28 152 28 162 42C172 28 184 28 194 42C204 28 216 28 226 42C236 28 248 28 258 42C268 28 280 28 290 42C300 28 312 28 318 42"
-                      stroke="var(--accent-yellow)"
-                      stroke-width="2.6"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                </div>
-
                 <img
                   :src="itemImage(item.id)"
                   :alt="item.title"
@@ -345,7 +320,7 @@ const scrollToBooking = (href?: string) => {
                   loading="lazy"
                 />
 
-                <span v-if="item.badge" class="visual-badge-pill eyebrow-text">
+                <span v-if="item.badge" class="visual-badge-pill">
                   {{ item.badge }}
                 </span>
               </div>
@@ -376,25 +351,26 @@ const scrollToBooking = (href?: string) => {
                   {{ item.description }}
                 </p>
 
-                <!-- Features Checklist -->
+                <!-- Features Checklist with Minimal Pink Dots -->
                 <div v-if="item.features?.length" class="panel-features-wrap">
                   <ul class="features-list font-body caption-text">
                     <li v-for="(feat, fIdx) in item.features" :key="fIdx">
-                      <Icon name="lucide:check" class="check-icon" />
+                      <span class="feature-dot" aria-hidden="true"></span>
                       <span>{{ feat }}</span>
                     </li>
                   </ul>
                 </div>
 
-                <!-- Primary CTA Action -->
+                <!-- Primary CTA Action (Explicitly Routes to Booking) -->
                 <div class="panel-action-bar">
                   <a
-                    v-if="data.primaryAction"
-                    :href="data.primaryAction.href"
+                    :href="'#booking'"
                     class="btn-pink-soft full-width-mobile"
-                    @click.stop="scrollToBooking(data.primaryAction.href)"
+                    @click.stop="scrollToBooking('#booking')"
                   >
-                    <span>{{ data.primaryAction.label }}</span>
+                    <span>{{
+                      data.primaryAction?.label || "空き状況を確認する"
+                    }}</span>
                     <Icon name="lucide:arrow-right" class="cta-arrow" />
                   </a>
                 </div>
@@ -423,11 +399,19 @@ const scrollToBooking = (href?: string) => {
   background-color: var(--color-bg);
   min-height: auto;
   padding-block: var(--space-12) var(--space-16);
+  padding-inline: 0.5rem;
   overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .editorial-guide-section {
+    padding-inline: 1.5rem;
+  }
 }
 
 .editorial-shell {
-  width: min(1300px, calc(100% - var(--space-8)));
+  width: min(1300px, 100%);
   margin-inline: auto;
 }
 
@@ -483,10 +467,6 @@ const scrollToBooking = (href?: string) => {
   line-height: var(--line-height-normal);
 }
 
-.header-squiggle-wrap {
-  width: 140px;
-}
-
 /* Desktop-Only Vertical Eyebrow Spine */
 .heading-right-flank {
   display: flex;
@@ -500,7 +480,7 @@ const scrollToBooking = (href?: string) => {
 }
 
 .vertical-eyebrow-text {
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   letter-spacing: 0.26em;
   color: var(--accent-pink);
   line-height: var(--line-height-normal);
@@ -583,7 +563,7 @@ const scrollToBooking = (href?: string) => {
   margin-block: auto;
 }
 
-/* Affordance Indicator Button */
+/* Affordance Indicator Button with Periodic Beacon Pulse */
 .toggle-affordance-btn {
   display: flex;
   align-items: center;
@@ -595,6 +575,14 @@ const scrollToBooking = (href?: string) => {
   border: 1px solid var(--color-border);
   color: var(--accent-pink);
   transition: all var(--transition-smooth);
+}
+
+.toggle-affordance-btn.is-pulsing {
+  background: var(--accent-pink);
+  color: #ffffff;
+  border-color: var(--accent-pink);
+  transform: scale(1.18);
+  box-shadow: 0 0 16px rgba(222, 134, 152, 0.45);
 }
 
 .accordion-panel:not(.is-active):hover .toggle-affordance-btn {
@@ -620,7 +608,7 @@ const scrollToBooking = (href?: string) => {
   box-sizing: border-box;
 }
 
-/* Structured Image Container */
+/* Structured Image Container (Border Removed) */
 .panel-visual-frame {
   position: relative;
   width: 100%;
@@ -631,42 +619,26 @@ const scrollToBooking = (href?: string) => {
   overflow: visible;
 }
 
-.mag-scallop-crest {
-  position: absolute;
-  top: 5px;
-  right: -20px;
-  width: 170px;
-  z-index: 6;
-  pointer-events: none;
-}
-
-.mag-scallop {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .panel-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
   display: block;
 }
 
 .visual-badge-pill {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  top: 12px;
+  left: 12px;
   padding: 4px 10px;
-  background: rgba(251, 248, 244, 0.9);
   backdrop-filter: blur(4px);
+  background-color: var(--accent-yellow);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
-  font-size: var(--text-xs);
-  color: var(--color-text);
+  font-size: var(--text-sm);
+  color: var(--color-surface);
 }
 
 /* Simplified Text Block */
@@ -732,10 +704,13 @@ const scrollToBooking = (href?: string) => {
   color: var(--color-text);
 }
 
-.check-icon {
-  width: 14px;
-  height: 14px;
-  color: var(--accent-pink);
+/* Minimal Pink Bullet Point Marker */
+.feature-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-pink);
   flex-shrink: 0;
 }
 
@@ -767,12 +742,6 @@ const scrollToBooking = (href?: string) => {
   .d-mobile-only {
     display: none !important;
   }
-
-  .mag-scallop-crest {
-    left: 280px;
-    top: -65px;
-    width: 200px;
-  }
 }
 
 @media (max-width: 1023px) {
@@ -789,7 +758,6 @@ const scrollToBooking = (href?: string) => {
     gap: var(--space-3);
   }
 
-  /* Collapsed Strip: Horizontal row layout */
   .accordion-panel:not(.is-active) {
     flex: 0 0 auto;
     min-height: 56px;
@@ -825,7 +793,6 @@ const scrollToBooking = (href?: string) => {
     cursor: pointer;
   }
 
-  /* Expanded Panel */
   .accordion-panel.is-active {
     cursor: pointer;
   }
