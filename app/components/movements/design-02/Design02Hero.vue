@@ -329,9 +329,7 @@ const scrollToTarget = (href?: string) => {
           </div>
           <div class="moe-caption">
             <div class="moe-title-row">
-              <span class="moe-name font-display text-primary">Moe</span>
-              <span class="moe-role caption-text text-muted">| Owner</span>
-              <Icon name="lucide:sparkles" class="moe-sparkle-icon" />
+              <span class="moe-name font-display text-primary">萌</span>
             </div>
             <span class="moe-sub caption-text text-secondary"
               >自爪を育てる、心地よい時間を。</span
@@ -804,8 +802,8 @@ const scrollToTarget = (href?: string) => {
 }
 
 .moe-avatar-frame {
-  width: 100px;
-  height: 100px;
+  width: 150px;
+  height: 150px;
   flex-shrink: 0;
   border-radius: 14px 4px 14px 4px;
   overflow: hidden;
@@ -832,7 +830,7 @@ const scrollToTarget = (href?: string) => {
 }
 
 .moe-name {
-  font-size: var(--text-sm);
+  font-size: var(--text-4xl);
   font-weight: 600;
 }
 

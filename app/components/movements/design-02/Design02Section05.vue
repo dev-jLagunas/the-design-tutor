@@ -32,7 +32,7 @@ const rawPrefill = computed(() => {
   if (props.isEdu) {
     return (
       (props.data as any)?.prefillMessage ||
-      ":root {\n  --color-bg: #fbf8f4;\n  --color-surface: #f4ece1;\n  --color-text: #2d2724;\n  --accent-pink: #de8698;\n  --accent-yellow: #e5ac44;\n  --accent-orange: #e08568;\n  --accent-green: #7e9677;\n  --radius-pill: 9999px;\n}"
+      ":root {\n  --color-bg: #fbf8f4;\n  --color-surface: #f4ece1;\n  --color-text: #2d2724;\n  --accent-pink: #de8698;\n  --accent-yellow: #e5ac44;\n  --radius-pill: 9999px;\n}"
     );
   }
   return (
@@ -102,49 +102,29 @@ const initAnimations = async () => {
   gsapCtx?.revert();
 
   gsapCtx = gsap.context(() => {
-    const headerNodes = sectionRef.value?.querySelectorAll(
-      ".scoped-eyebrow, .scoped-title, .scoped-squiggle, .scoped-description, .scoped-vertical",
-    );
+    gsap.from(".editorial-heading", {
+      y: 20,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".editorial-heading",
+        start: "top 85%",
+        toggleActions: "play none none none",
+      },
+    });
 
-    if (headerNodes && headerNodes.length > 0) {
-      gsap.fromTo(
-        headerNodes,
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.value?.querySelector(".editorial-heading"),
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        },
-      );
-    }
-
-    const stageBody = sectionRef.value?.querySelector(
-      ".section-terminal-stage",
-    );
-    if (stageBody) {
-      gsap.fromTo(
-        stageBody,
-        { y: 32, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: stageBody,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        },
-      );
-    }
+    gsap.from(".unified-terminal-layout", {
+      y: 24,
+      opacity: 0,
+      duration: 0.75,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".unified-terminal-layout",
+        start: "top 85%",
+        toggleActions: "play none none none",
+      },
+    });
   }, sectionRef.value);
 };
 
@@ -169,12 +149,12 @@ onBeforeUnmount(() => {
   >
     <div class="editorial-shell">
       <!-- =====================================================================
-           1. STANDARDIZED SECTION HEADER (Identical Scaffolding)
+           1. SECTION HEADING
            ===================================================================== -->
       <header class="editorial-heading">
         <div class="heading-main">
           <div class="badge-row">
-            <span class="section-eyebrow scoped-eyebrow">
+            <span class="section-eyebrow">
               <span>{{
                 isEdu
                   ? "05 // FRONT-END CHEAT SHEET"
@@ -183,26 +163,13 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <h2 class="section-title font-display scoped-title">
+          <h2 class="section-title font-display">
             <span>{{ data.title }}</span>
           </h2>
 
-          <div class="header-squiggle-wrap scoped-squiggle" aria-hidden="true">
-            <svg
-              viewBox="0 0 160 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="organic-squiggle"
-            >
-              <path
-                d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
-              />
-            </svg>
-          </div>
-
           <p
             v-if="data.description"
-            class="section-description font-body text-secondary scoped-description"
+            class="section-description font-body text-secondary"
           >
             {{ data.description }}
           </p>
@@ -210,9 +177,7 @@ onBeforeUnmount(() => {
 
         <div class="heading-right-flank d-desktop-only">
           <div class="vertical-eyebrow-spine">
-            <span
-              class="vertical-eyebrow-text font-display vertical-text scoped-vertical"
-            >
+            <span class="vertical-eyebrow-text font-display vertical-text">
               {{ isEdu ? "TECHNICAL TOKENS" : "予約帖・連絡所" }}
             </span>
           </div>
@@ -220,248 +185,181 @@ onBeforeUnmount(() => {
       </header>
 
       <!-- =====================================================================
-           2. SHARED UNIFIED 2-COLUMN TERMINAL STAGE (Identical DOM Structure)
-           Left: Primary Focus Card | Right: 4-Item Contextual Grid
+           2. 2-COLUMN MINIMALIST TERMINAL
+           Left: Primary Booking CTA & Template | Right: Contact Info List
            ===================================================================== -->
-      <div class="section-terminal-stage">
-        <div class="unified-terminal-layout">
-          <!-- Left Column: Primary Focus Sanctuary Card -->
-          <div class="terminal-focus-frame">
-            <div class="mag-scallop-crest" aria-hidden="true">
-              <svg viewBox="0 0 320 54" fill="none" class="mag-scallop">
-                <path
-                  d="M2 42C12 28 24 28 34 42C44 28 56 28 66 42C76 28 88 28 98 42C108 28 120 28 130 42C140 28 152 28 162 42C172 28 184 28 194 42C204 28 216 28 226 42C236 28 248 28 258 42C268 28 280 28 290 42C300 28 312 28 318 42"
-                  stroke="var(--accent-yellow)"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-
-            <div class="terminal-card-inner">
-              <div class="focus-hub-header">
-                <div class="hub-brand-cluster">
-                  <div class="hub-symbol-pill">
-                    <Icon
-                      :name="isEdu ? 'lucide:code-2' : 'lucide:message-circle'"
-                      class="hub-symbol-icon"
-                    />
-                  </div>
-                  <div>
-                    <h3 class="hub-title font-display text-primary">
-                      {{
-                        isEdu ? "System Token Manifest" : "公式LINEかんたん予約"
-                      }}
-                    </h3>
-                    <span
-                      class="hub-status-sub font-body caption-text text-secondary"
-                    >
-                      {{
-                        isEdu
-                          ? "CSS Variables & Architecture"
-                          : "LINE Official &middot; 24時間受付 / 1対1トーク"
-                      }}
-                    </span>
-                  </div>
-                </div>
-
-                <span class="pill-outline eyebrow-text text-pink">
-                  <span class="status-dot status-dot--pink"></span>
-                  {{ isEdu ? "PRODUCTION READY" : "即日応答受付中" }}
+      <div class="unified-terminal-layout">
+        <!-- Left: Direct Action Hub -->
+        <div class="terminal-focus-frame">
+          <div class="hub-header">
+            <div>
+              <!-- AFTER -->
+              <h3 class="hub-title font-display text-primary">
+                <span v-if="!isEdu" class="brand-line-tag">
+                  <Icon name="simple-icons:line" class="line-logo-icon" />
+                  <span class="text-line-brand">LINE</span>
                 </span>
-              </div>
-
-              <!-- Console Window -->
-              <div class="console-wrapper">
-                <div class="console-label-row">
-                  <span class="eyebrow-text text-muted">
-                    {{
-                      isEdu
-                        ? "ROOT DESIGN SYSTEM TOKENS"
-                        : "LINE送信テンプレート (ワンタップでコピー)"
-                    }}
-                  </span>
-                  <button
-                    type="button"
-                    class="console-copy-btn caption-text"
-                    @click="copyText(rawPrefill, 'console-main')"
-                  >
-                    <Icon
-                      :name="
-                        copiedKey === 'console-main'
-                          ? 'lucide:check'
-                          : 'lucide:copy'
-                      "
-                      class="copy-btn-icon"
-                    />
-                    <span>{{
-                      copiedKey === "console-main"
-                        ? isEdu
-                          ? "COPIED"
-                          : "コピー完了"
-                        : isEdu
-                          ? "COPY TOKENS"
-                          : "定型文をコピー"
-                    }}</span>
-                  </button>
-                </div>
-
-                <div class="console-text-window font-body">
-                  <pre class="template-pre">{{ rawPrefill }}</pre>
-                </div>
-              </div>
-
-              <!-- Terminal Primary Action -->
-              <div class="terminal-action-cluster">
-                <button
-                  type="button"
-                  class="btn-pink-soft full-width-mobile terminal-primary-btn"
-                  @click="handlePrimaryClick"
-                >
-                  <Icon
-                    :name="
-                      isEdu
-                        ? copiedKey === 'primary-action'
-                          ? 'lucide:check'
-                          : 'lucide:copy'
-                        : 'lucide:external-link'
-                    "
-                    class="action-btn-icon"
-                  />
-                  <span>{{
-                    isEdu
-                      ? copiedKey === "primary-action"
-                        ? "COPIED TO CLIPBOARD"
-                        : data.primaryAction?.label || "COPY DESIGN TOKENS"
-                      : data.primaryAction?.label || "公式LINEで予約・相談する"
-                  }}</span>
-                </button>
-
-                <p
-                  v-if="data.body"
-                  class="terminal-guidance-note font-body caption-text text-secondary"
-                >
-                  {{ data.body }}
-                </p>
-              </div>
+                <span>{{
+                  isEdu ? "Design System Tokens" : "公式ダイレクト予約"
+                }}</span>
+              </h3>
+              <p class="hub-sub font-body caption-text text-secondary">
+                {{
+                  isEdu
+                    ? "Production CSS Variables"
+                    : "1対1トークでデザイン画像のご相談も可能です"
+                }}
+              </p>
             </div>
           </div>
 
-          <!-- Right Column: 4-Item Contextual Cards Grid -->
-          <div class="terminal-items-column">
-            <div class="items-column-header">
+          <!-- Template Window -->
+          <div class="console-box">
+            <div class="console-topbar">
               <span class="eyebrow-text text-muted">
-                {{
-                  isEdu
-                    ? "SPECIFICATION MODULES // 4 CORE AREAS"
-                    : "DIRECT CONTACT CHANNELS // 各種お問い合わせ"
-                }}
+                {{ isEdu ? "CSS VARIABLES" : "予約メッセージ定型文" }}
               </span>
+              <button
+                type="button"
+                class="copy-chip font-body caption-text"
+                @click="copyText(rawPrefill, 'console-main')"
+              >
+                <Icon
+                  :name="
+                    copiedKey === 'console-main'
+                      ? 'lucide:check'
+                      : 'lucide:copy'
+                  "
+                  class="chip-icon"
+                />
+                <span>{{
+                  copiedKey === "console-main"
+                    ? isEdu
+                      ? "COPIED"
+                      : "コピー完了"
+                    : isEdu
+                      ? "COPY"
+                      : "文面をコピー"
+                }}</span>
+              </button>
             </div>
 
-            <div class="items-card-stack">
-              <article
-                v-for="(item, idx) in data.items"
-                :key="item.id || idx"
-                class="channel-card-tile"
-              >
-                <div
-                  class="channel-icon-avatar"
-                  :class="`text-${item.metadata?.accent || 'pink'}`"
+            <pre class="template-code font-body">{{ rawPrefill }}</pre>
+          </div>
+
+          <div class="terminal-bottom">
+            <button
+              type="button"
+              class="btn-pink-soft full-width"
+              @click="handlePrimaryClick"
+            >
+              <span>{{
+                isEdu
+                  ? copiedKey === "primary-action"
+                    ? "COPIED TO CLIPBOARD"
+                    : data.primaryAction?.label || "COPY DESIGN TOKENS"
+                  : data.primaryAction?.label || "公式LINEで予約・相談する"
+              }}</span>
+              <Icon
+                :name="
+                  isEdu
+                    ? copiedKey === 'primary-action'
+                      ? 'lucide:check'
+                      : 'lucide:copy'
+                    : 'lucide:arrow-right'
+                "
+                class="btn-icon"
+              />
+            </button>
+
+            <p
+              v-if="data.body"
+              class="guidance-note font-body caption-text text-muted"
+            >
+              {{ data.body }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Uniform Contact Rows -->
+        <div class="terminal-items-column">
+          <div
+            v-for="(item, idx) in data.items"
+            :key="item.id || idx"
+            class="channel-row"
+          >
+            <div class="channel-icon-box" aria-hidden="true">
+              <Icon
+                :name="
+                  isEdu
+                    ? idx === 0
+                      ? 'lucide:palette'
+                      : idx === 1
+                        ? 'lucide:type'
+                        : idx === 2
+                          ? 'lucide:shapes'
+                          : 'lucide:sparkles'
+                    : idx === 0
+                      ? 'lucide:message-circle'
+                      : idx === 1
+                        ? 'lucide:phone'
+                        : idx === 2
+                          ? 'lucide:mail'
+                          : 'lucide:map-pin'
+                "
+                class="channel-icon"
+              />
+            </div>
+
+            <div class="channel-info">
+              <div class="channel-header-row">
+                <span class="channel-title font-display text-primary">
+                  {{ item.title }}
+                </span>
+              </div>
+
+              <p class="channel-desc font-body caption-text text-secondary">
+                {{ item.description }}
+              </p>
+
+              <div class="channel-action-row">
+                <span
+                  v-if="item.metadata?.displayValue"
+                  class="channel-val font-body text-primary"
                 >
+                  {{ item.metadata.displayValue }}
+                </span>
+
+                <button
+                  type="button"
+                  class="action-link-btn font-body caption-text"
+                  @click="resolveItemAction(item)"
+                >
+                  <span>{{
+                    copiedKey === (item.id || String(idx))
+                      ? isEdu
+                        ? "COPIED"
+                        : "コピー完了"
+                      : isEdu
+                        ? "COPY SPEC"
+                        : item.metadata?.actionType === "tel"
+                          ? "電話をかける"
+                          : item.metadata?.actionType === "map"
+                            ? "地図を開く"
+                            : "アドレスをコピー"
+                  }}</span>
                   <Icon
                     :name="
-                      isEdu
-                        ? idx === 0
-                          ? 'lucide:palette'
-                          : idx === 1
-                            ? 'lucide:type'
-                            : idx === 2
-                              ? 'lucide:shapes'
-                              : 'lucide:sparkles'
-                        : idx === 0
-                          ? 'lucide:message-circle'
-                          : idx === 1
-                            ? 'lucide:phone'
-                            : idx === 2
-                              ? 'lucide:mail'
-                              : 'lucide:map-pin'
+                      copiedKey === (item.id || String(idx))
+                        ? 'lucide:check'
+                        : item.metadata?.actionType === 'map'
+                          ? 'lucide:external-link'
+                          : 'lucide:copy'
                     "
-                    class="channel-icon"
+                    class="link-icon"
                   />
-                </div>
-
-                <div class="channel-meta-body">
-                  <div class="channel-headline-row">
-                    <span class="channel-name font-display text-primary">
-                      {{ item.title }}
-                    </span>
-                    <span
-                      class="pill-outline eyebrow-text"
-                      :class="`text-${item.metadata?.accent || 'pink'}`"
-                    >
-                      {{ item.badge || item.status || "INFO" }}
-                    </span>
-                  </div>
-
-                  <p class="channel-desc font-body caption-text text-secondary">
-                    {{ item.description }}
-                  </p>
-
-                  <!-- Checklist features if present -->
-                  <ul
-                    v-if="item.features?.length"
-                    class="item-features-list font-body caption-text"
-                  >
-                    <li v-for="(feat, fIdx) in item.features" :key="fIdx">
-                      <Icon name="lucide:check" class="check-icon" />
-                      <span>{{ feat }}</span>
-                    </li>
-                  </ul>
-
-                  <!-- Bottom Interactive Trigger Row -->
-                  <div class="channel-interactive-row">
-                    <span
-                      v-if="item.metadata?.displayValue"
-                      class="interactive-val font-body text-primary"
-                    >
-                      {{ item.metadata.displayValue }}
-                    </span>
-
-                    <button
-                      type="button"
-                      class="channel-action-chip font-body caption-text"
-                      @click="resolveItemAction(item)"
-                    >
-                      <Icon
-                        :name="
-                          copiedKey === (item.id || String(idx))
-                            ? 'lucide:check'
-                            : isEdu || item.metadata?.actionType === 'copy'
-                              ? 'lucide:copy'
-                              : item.metadata?.actionType === 'tel'
-                                ? 'lucide:phone-call'
-                                : 'lucide:arrow-up-right'
-                        "
-                        class="chip-icon"
-                      />
-                      <span>{{
-                        copiedKey === (item.id || String(idx))
-                          ? isEdu
-                            ? "COPIED"
-                            : "コピー済"
-                          : isEdu
-                            ? "COPY SPEC"
-                            : item.metadata?.actionType === "tel"
-                              ? "発信 / コピー"
-                              : item.metadata?.actionType === "map"
-                                ? "マップを開く"
-                                : "コピー"
-                      }}</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -480,22 +378,28 @@ onBeforeUnmount(() => {
 <style scoped>
 @import "~/assets/css/design-02/theme.css";
 
-/* Section Base Canvas */
 .editorial-booking-section {
   position: relative;
   background-color: transparent;
   padding-block: var(--space-12) var(--space-16);
+  padding-inline: 0.5rem;
   box-sizing: border-box;
 }
 
+@media (min-width: 640px) {
+  .editorial-booking-section {
+    padding-inline: 1.5rem;
+  }
+}
+
 .editorial-shell {
-  width: min(1300px, calc(100% - var(--space-6)));
+  width: min(1300px, 100%);
   margin-inline: auto;
   box-sizing: border-box;
 }
 
 /* =============================================================================
-   1. SECTION HEADING (Standard Design System Pattern)
+   1. SECTION HEADING
    ============================================================================= */
 .editorial-heading {
   display: flex;
@@ -547,10 +451,6 @@ onBeforeUnmount(() => {
   line-height: var(--line-height-normal);
 }
 
-.header-squiggle-wrap {
-  width: 140px;
-}
-
 .heading-right-flank {
   display: flex;
   justify-content: flex-end;
@@ -570,83 +470,34 @@ onBeforeUnmount(() => {
 }
 
 /* =============================================================================
-   2. UNIFIED 2-COLUMN TERMINAL STAGE (Identical Across Live & Edu)
+   2. TERMINAL LAYOUT
    ============================================================================= */
-.section-terminal-stage {
-  position: relative;
-  width: 100%;
-}
-
 .unified-terminal-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: clamp(2rem, 4vw, 3.5rem);
   align-items: start;
 }
 
-/* Left Column: Primary Focus Frame */
+/* Left Card */
 .terminal-focus-frame {
-  position: relative;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: transparent;
   padding: var(--space-6);
-  box-shadow: 0 4px 24px rgba(45, 39, 36, 0.02);
-  box-sizing: border-box;
-}
-
-.mag-scallop-crest {
-  position: absolute;
-  top: -24px;
-  left: -20px;
-  width: 160px;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.mag-scallop {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.terminal-card-inner {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  box-sizing: border-box;
 }
 
-.focus-hub-header {
+.hub-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--space-3);
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--color-border);
-}
-
-.hub-brand-cluster {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.hub-symbol-pill {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background-color: var(--accent-green);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.hub-symbol-icon {
-  width: 22px;
-  height: 22px;
 }
 
 .hub-title {
@@ -655,125 +506,109 @@ onBeforeUnmount(() => {
   line-height: var(--line-height-tight);
 }
 
-/* Console Window */
-.console-wrapper {
+.hub-sub {
+  margin: 4px 0 0;
+}
+
+.console-box {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
-.console-label-row {
+.console-topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.console-copy-btn {
+.copy-chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   background: transparent;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  padding: 4px 12px;
-  color: var(--accent-pink);
-  font-weight: 600;
+  padding: 3px 10px;
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: all var(--transition-smooth);
 }
 
-.console-copy-btn:hover {
+.copy-chip:hover {
   background: var(--accent-pink);
   color: #ffffff;
   border-color: var(--accent-pink);
 }
 
-.copy-btn-icon {
-  width: 13px;
-  height: 13px;
+.chip-icon {
+  width: 12px;
+  height: 12px;
 }
 
-.console-text-window {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  padding: var(--space-4);
-  overflow-x: auto;
-}
-
-.template-pre {
+.template-code {
   margin: 0;
   font-family: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   line-height: 1.6;
   color: var(--color-text);
   white-space: pre-wrap;
   word-break: break-word;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
 }
 
-.terminal-action-cluster {
+.terminal-bottom {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding-top: var(--space-2);
 }
 
-.terminal-primary-btn {
-  padding: 14px 24px;
-  font-size: var(--text-sm);
+.full-width {
+  width: 100%;
 }
 
-.action-btn-icon {
-  width: 16px;
-  height: 16px;
+.btn-icon {
+  width: 14px;
+  height: 14px;
 }
 
-.terminal-guidance-note {
+.guidance-note {
   margin: 0;
   line-height: 1.6;
 }
 
-/* Right Column: 4-Item Contextual Grid */
+/* Right Column Contact Rows */
 .terminal-items-column {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-.items-column-header {
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.items-card-stack {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-3);
 }
 
-.channel-card-tile {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+.channel-row {
+  display: flex;
+  align-items: flex-start;
+  justify-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: transparent;
-  transition:
-    border-color var(--transition-smooth),
-    transform var(--transition-smooth);
+  transition: border-color var(--transition-smooth);
 }
 
-.channel-card-tile:hover {
+.channel-row:hover {
   border-color: var(--color-border-strong);
-  transform: translateY(-2px);
 }
 
-.channel-icon-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-pill);
+/* Icon strictly neutral espresso tone */
+.channel-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   border: 1px solid var(--color-border);
+  color: var(--color-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -781,26 +616,32 @@ onBeforeUnmount(() => {
 }
 
 .channel-icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
-.channel-meta-body {
+.channel-info {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 4px;
   min-width: 0;
+  flex: 1;
 }
 
-.channel-headline-row {
+.channel-header-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
-.channel-name {
+.channel-title {
   font-size: var(--text-base);
   line-height: var(--line-height-tight);
+}
+
+.channel-badge {
+  font-size: 11px;
 }
 
 .channel-desc {
@@ -808,62 +649,39 @@ onBeforeUnmount(() => {
   line-height: var(--line-height-normal);
 }
 
-.item-features-list {
-  list-style: none;
-  margin: var(--space-2) 0 0;
-  padding: 0;
+.channel-action-row {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.item-features-list li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--color-text-secondary);
-}
-
-.check-icon {
-  width: 13px;
-  height: 13px;
-  color: var(--accent-pink);
-  flex-shrink: 0;
-}
-
-.channel-interactive-row {
-  display: flex;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding-top: var(--space-2);
 }
 
-.interactive-val {
-  font-size: var(--text-sm);
+.channel-val {
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
-.channel-action-chip {
+.action-link-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   background: transparent;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  padding: 2px 10px;
+  padding: 3px 10px;
   color: var(--color-text-secondary);
   cursor: pointer;
   transition: all var(--transition-smooth);
 }
 
-.channel-action-chip:hover {
-  background: rgba(222, 134, 152, 0.1);
+.action-link-btn:hover {
   border-color: var(--accent-pink);
   color: var(--accent-pink);
 }
 
-.chip-icon {
+.link-icon {
   width: 12px;
   height: 12px;
 }
@@ -889,23 +707,41 @@ onBeforeUnmount(() => {
 
   .unified-terminal-layout {
     grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
-  .mag-scallop-crest {
-    width: 130px;
-    top: -16px;
-    left: -12px;
+    gap: var(--space-4);
   }
 }
 
-@media (max-width: 767px) {
-  .channel-card-tile {
-    grid-template-columns: 1fr;
-  }
+/* LINE Brand Accent (Official #06C755) */
+.brand-line-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
 
-  .full-width-mobile {
-    width: 100%;
-  }
+.text-line-brand {
+  color: #06c755;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.line-logo-icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: #06c755;
+}
+
+/* Primary Button Brand Icon */
+.btn-label-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-line-icon {
+  width: 15px;
+  height: 15px;
+  color: #ffffff;
 }
 </style>

@@ -11,6 +11,8 @@ import Design02SectionTwo from "./Design02Section02.vue";
 import Design02SectionThree from "./Design02Section03.vue";
 import Design02SectionFour from "./Design02Section04.vue";
 import Design02SectionFive from "./Design02Section05.vue";
+import Design02Footer from "./Design02Footer.vue";
+import Design02BackTopBtn from "./Design02BackTopBtn.vue";
 
 const route = useRoute();
 const store = useShowcaseStore();
@@ -44,6 +46,10 @@ const isEdu = computed(() => store.isEduMode);
     <Design02SectionFour :data="sections.section04" :is-edu="isEdu" />
     <!-- Section Three: Contact & Reservation Info -->
     <Design02SectionFive :data="sections.section05" :is-edu="isEdu" />
+    <!-- Section Four: Footer -->
+    <Design02Footer :data="sections.footer" :is-edu="isEdu" />
+    <!-- Persistent Floating Back to Top Button -->
+    <Design02BackTopBtn target-section-selector="#services" />
   </div>
 </template>
 

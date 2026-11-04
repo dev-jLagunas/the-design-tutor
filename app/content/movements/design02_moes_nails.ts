@@ -658,14 +658,40 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
     },
 
+    // =============================================================================
+    // 02. LIVE COMMERCIAL SITE (JAPANESE) -> FOOTER
+    // =============================================================================
     footer: {
-      colophonText: "Moe's Nails — Private Nail Atelier in Hakusan, Ishikawa",
-      copyright: "© 2026 Moe's Nails. All Rights Reserved.",
-      backToTopLabel: "ページの先頭へ戻る ↑",
-      socialLinks: [
-        { label: "Instagram", href: "https://instagram.com" },
-        { label: "LINE Official", href: "#section-booking" },
+      id: "footer",
+      brand: {
+        title: "Nails by Moe",
+        subtitle: "自爪育成・プライベートネイルサロン",
+        tagline: "手元を整え、日々に小さな彩りを。",
+      },
+      navigation: [
+        { label: "施術帖・料金", href: "#services" },
+        { label: "初訪案内", href: "#guide" },
+        { label: "技術・想い", href: "#about" },
+        { label: "意匠録", href: "#gallery" },
+        { label: "予約・相談", href: "#booking" },
       ],
+      salonInfo: {
+        location: "石川県白山市（完全予約制プライベートアトリエ）",
+        access: "専用駐車場完備 / 詳細な道順はご予約確定時にお伝えします",
+        hours: "9:30 - 18:00（不定休 / 完全予約制）",
+        credentials: "JNECネイリスト技能検定1級・ネイルサロン衛生管理士保持",
+      },
+      actions: {
+        primary: {
+          label: "公式LINEで予約・相談する",
+          href: "https://line.me/R/ti/p/@moesnails",
+        },
+        backToTop: {
+          label: "ページ上部へ戻る",
+          href: "#hero",
+        },
+      },
+      copyright: "© 2026 Nails By Moe. All rights reserved.",
     },
   },
 
@@ -1298,14 +1324,55 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
       ],
     },
+    // =============================================================================
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> FOOTER
+    // =============================================================================
     footer: {
-      colophonText: "The Design Tutor // Movement Specification 02",
-      copyright: "© 2026 The Design Tutor. Academic Architecture Teardown.",
-      backToTopLabel: "Back to top ↑",
-      socialLinks: [
-        { label: "Design System Specs", href: "#hero" },
-        { label: "Token Variables", href: "#section-guide" },
+      id: "footer",
+      brand: {
+        title: "Movement 02",
+        subtitle: "Warm Organic Minimalism Design System",
+        tagline: "Tactile Editorial Architecture for Boutique Service Brands",
+      },
+      navigation: [
+        { label: "01 Specs & Pillars", href: "#services" },
+        { label: "02 Interaction Guide", href: "#guide" },
+        { label: "03 Artisan Trust", href: "#about" },
+        { label: "04 Style Archive", href: "#gallery" },
+        { label: "05 System Manifest", href: "#booking" },
       ],
+      curriculumRecap: [
+        "Strict 2-font system: Shippori Mincho display alongside Zen Kaku Gothic body",
+        "Subtle tactile noise overlay and 60-30-10 palette anchored on #FBF8F4",
+        "Zero-overlap mobile slide cards replacing bloated full-screen overlays",
+        "Linear anchor jumps with smooth easing and touch targets exceeding 44px",
+      ],
+      citations: [
+        {
+          source: "JNEC (Japan Nailist Examination Center)",
+          note: "Technical skill certification guidelines & hygiene management standards",
+        },
+        {
+          source: "Kinfolk & Cereal Magazine Editorial Layouts",
+          note: "Whitespace ratios, vertical spine typesetting, and typography rhythm",
+        },
+        {
+          source: "ParaGel Japan Official Documentation",
+          note: "Non-sanding nail plate preservation and gentle water prep workflows",
+        },
+      ],
+      actions: {
+        primary: {
+          label: "Inspect Full Design System",
+          href: "#booking",
+        },
+        backToTop: {
+          label: "Return to Top",
+          href: "#hero",
+        },
+      },
+      copyright:
+        "Movement 02 Curriculum Spec. Built for personal study and reference.",
     },
   },
 

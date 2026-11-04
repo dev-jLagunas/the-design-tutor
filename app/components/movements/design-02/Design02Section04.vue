@@ -311,12 +311,6 @@ onBeforeUnmount(() => {
 
         <!-- Right Column: 8-Card Selection Matrix -->
         <div class="matrix-selection-column">
-          <div class="matrix-header">
-            <span class="eyebrow-text text-muted"
-              >ARCHIVE COLLECTION // 全8選</span
-            >
-          </div>
-
           <div class="matrix-grid">
             <button
               v-for="(item, idx) in data.items"
@@ -809,10 +803,10 @@ onBeforeUnmount(() => {
   position: absolute;
   top: 6px;
   left: 6px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 1px 6px;
-  background: rgba(251, 248, 244, 0.92);
+  background: rgba(251, 248, 244, 0.5);
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   color: var(--color-text);

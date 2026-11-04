@@ -281,19 +281,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
             <div class="desktop-desc-frame">
               <transition name="fade-slide" mode="out-in">
                 <div :key="activeItem?.id" class="desktop-desc-inner">
-                  <div class="desc-topline">
-                    <span
-                      class="pill-outline eyebrow-text"
-                      :class="`text-${activeItem?.metadata?.accent || 'pink'}`"
-                    >
-                      <span
-                        class="status-dot"
-                        :class="`status-dot--${activeItem?.metadata?.accent || 'pink'}`"
-                      ></span>
-                      {{ activeItem?.subtitle || "CREDENTIAL" }}
-                    </span>
-                  </div>
-
                   <h3 class="active-item-title font-display text-primary">
                     {{ activeItem?.title }}
                   </h3>
