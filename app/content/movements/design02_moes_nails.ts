@@ -96,11 +96,11 @@ export const moesNailsMovement: DesignMovementPayload = {
       },
       primaryAction: {
         label: "LINEで予約",
-        href: "#section-booking",
+        href: "#booking", // was "#section-booking"
       },
       secondaryAction: {
         label: "施術メニューと料金",
-        href: "#section-services",
+        href: "#guide", // was "#section-services"
       },
       // 3 Fast Metric Tidbits (Ideal for floating / pinned data points)
       metrics: [
@@ -702,12 +702,12 @@ export const moesNailsMovement: DesignMovementPayload = {
         caption: "Natural daylight macro capture under linen background",
       },
       primaryAction: {
-        label: "DECONSTRUCT THE SYSTEM",
-        href: "#section-services",
+        label: "LINEで予約",
+        href: "#booking", // was "#section-booking"
       },
       secondaryAction: {
-        label: "INSPECT CSS TOKENS",
-        href: "#section-guide",
+        label: "施術メニューと料金",
+        href: "#guide", // was "#section-services"
       },
       // 3 Fast Metric Tidbits
       metrics: [
