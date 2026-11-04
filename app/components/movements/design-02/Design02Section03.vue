@@ -107,7 +107,7 @@ const initAnimations = async () => {
 
       const totalShift = (itemsCount - 1) * 75;
       const pinDistance = itemsCount * 700;
-      const animPortion = 0.75; // Matches the duration of the track translation
+      const animPortion = 0.75; // Matches duration of track translation
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -117,10 +117,7 @@ const initAnimations = async () => {
           pin: true,
           scrub: 0.35,
           onUpdate: (self: any) => {
-            // Normalize progress to the 0.0 - 0.75 window where movement happens
             const animProgress = Math.min(self.progress / animPortion, 1);
-
-            // Step changes slightly earlier so the title highlights as it enters focus
             const step = Math.min(
               Math.floor(animProgress * (itemsCount - 1) + 0.35),
               itemsCount - 1,
@@ -138,6 +135,23 @@ const initAnimations = async () => {
         ease: "none",
         duration: animPortion,
       }).to({}, { duration: 1 - animPortion });
+
+      // Fade in the desktop scroll guide as the pin locks
+      gsap.fromTo(
+        ".desktop-scroll-hint",
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: desktopPinStageRef.value,
+            start: "top top+=70",
+            toggleActions: "play reverse play reverse",
+          },
+        },
+      );
     });
 
     // 3. Mobile & Tablet (< 1024px): Pinned Track without End-Gap Glitches
@@ -239,7 +253,7 @@ onBeforeUnmount(() => gsapCtx?.revert());
       </header>
 
       <!-- =====================================================================
-           2. DESKTOP EXPERIENCE (≥ 1024px) - Untouched & Preserved
+           2. DESKTOP EXPERIENCE (>= 1024px)
            ===================================================================== -->
       <div
         v-if="data.items?.length"
@@ -305,19 +319,29 @@ onBeforeUnmount(() => gsapCtx?.revert());
               </transition>
             </div>
           </div>
+
+          <!-- Desktop Center Bottom Scroll Indicator -->
+          <div class="desktop-scroll-guide-row">
+            <button
+              type="button"
+              class="desktop-scroll-hint font-body"
+              @click="skipToNextSection"
+            >
+              <span class="hint-text">下にスクロールして次へ</span>
+              <Icon name="lucide:chevron-down" class="hint-arrow" />
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- =====================================================================
            3. MOBILE & TABLET EXPERIENCE (< 1024px)
-           Constrained Card Frame (Max 520px) + Dynamic Height on iPad
            ===================================================================== -->
       <div
         v-if="data.items?.length"
         ref="mobilePinStageRef"
         class="mobile-horizontal-stage d-mobile-only"
       >
-        <!-- Top Toolbar: Step Counter & Skip Anchor -->
         <div class="mobile-slider-toolbar">
           <button
             type="button"
@@ -329,7 +353,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
           </button>
         </div>
 
-        <!-- Centered Viewport: Max-Width 520px locks cards neatly -->
         <div class="mobile-slider-viewport">
           <div ref="mobileTrackRef" class="mobile-slider-track">
             <article
@@ -337,7 +360,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
               :key="item.id || idx"
               class="mobile-slider-card"
             >
-              <!-- Card Header Row -->
               <div class="m-card-header">
                 <span
                   class="pill-outline eyebrow-text"
@@ -352,7 +374,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
                 <span class="m-card-idx font-body">0{{ idx + 1 }}</span>
               </div>
 
-              <!-- Uncropped Dedicated Image Frame -->
               <div class="m-card-media-box">
                 <img
                   :src="itemImage(item.id)"
@@ -362,7 +383,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
                 />
               </div>
 
-              <!-- Dedicated Content Section Below Photo -->
               <div class="m-card-content-box">
                 <span class="eyebrow-text text-muted m-card-sub">
                   {{ item.subtitle || "PHILOSOPHY" }}
@@ -380,7 +400,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
           </div>
         </div>
 
-        <!-- Pagination Pips Indicator -->
         <div class="mobile-slider-dots" aria-hidden="true">
           <span
             v-for="(_, dotIdx) in data.items"
@@ -420,7 +439,7 @@ onBeforeUnmount(() => gsapCtx?.revert());
 }
 
 /* =============================================================================
-   1. SECTION HEADING (Theme Baseline Pattern)
+   1. SECTION HEADING
    ============================================================================= */
 .editorial-heading {
   display: flex;
@@ -491,7 +510,7 @@ onBeforeUnmount(() => gsapCtx?.revert());
 }
 
 /* =============================================================================
-   2. DESKTOP EXPERIENCE (≥ 1024px)
+   2. DESKTOP EXPERIENCE (>= 1024px)
    ============================================================================= */
 .desktop-rail-stage {
   position: relative;
@@ -507,7 +526,7 @@ onBeforeUnmount(() => gsapCtx?.revert());
 .desktop-stage-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-6);
   width: 100%;
 }
 
@@ -522,7 +541,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   font-size: var(--text-sm);
   font-weight: 700;
   padding: 3px 12px;
-
   border-radius: var(--radius-pill);
 }
 
@@ -650,6 +668,55 @@ onBeforeUnmount(() => gsapCtx?.revert());
   color: var(--color-text-secondary);
 }
 
+/* Center Bottom Scroll Down Hint */
+.desktop-scroll-guide-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: var(--space-2);
+}
+
+.desktop-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-yellow);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-border);
+  color: var(--color-surface);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.desktop-scroll-hint:hover {
+  background-color: #ffffff;
+  color: var(--accent-pink);
+  border-color: var(--accent-pink);
+}
+
+.hint-text {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.hint-arrow {
+  width: 12px;
+  height: 12px;
+  animation: gentle-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
 /* =============================================================================
    3. MOBILE & TABLET HORIZONTAL EXPERIENCE (< 1024px)
    ============================================================================= */
@@ -663,7 +730,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   box-sizing: border-box;
 }
 
-/* Top Toolbar */
 .mobile-slider-toolbar {
   width: 100%;
   max-width: 600px;
@@ -698,7 +764,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   height: 12px;
 }
 
-/* Constrained Viewport: Locks card width up to 520px without end-gap stretch */
 .mobile-slider-viewport {
   width: 100%;
   max-width: 520px;
@@ -714,13 +779,11 @@ onBeforeUnmount(() => gsapCtx?.revert());
   will-change: transform;
 }
 
-/* Individual Full-Body Slide Card */
 .mobile-slider-card {
   flex: 0 0 100%;
   width: 100%;
   min-height: calc(82vh - 110px);
   max-height: calc(88dvh - 110px);
-
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -742,7 +805,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   color: var(--accent-pink);
 }
 
-/* Dedicated Image Container: Scales smoothly on phones, taller on tablets */
 .m-card-media-box {
   width: 100%;
   height: 220px;
@@ -761,7 +823,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   display: block;
 }
 
-/* Dedicated Content Section Below Photo */
 .m-card-content-box {
   display: flex;
   flex-direction: column;
@@ -789,7 +850,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   color: var(--color-text-secondary);
 }
 
-/* Dots Indicator */
 .mobile-slider-dots {
   display: flex;
   justify-content: center;
@@ -839,7 +899,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
   }
 }
 
-/* iPad / Tablet Specific Range (640px to 1023px): Makes photo taller and balances card height */
 @media (min-width: 640px) and (max-width: 1023px) {
   .m-card-media-box {
     height: 320px;
