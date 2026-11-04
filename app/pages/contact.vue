@@ -386,7 +386,7 @@ onBeforeUnmount(() => {
 
           <!-- Card 5: The Language Friends -->
           <a
-            href="https://www.amazon.co.jp/s?i=digital-text&rh=p_27%3AJoe%2BLapalo&s=relevancerank&language=en&text=Joe+Lapalo&ref=dp_byline_sr_ebooks_1"
+            href="https://the-language-friends.com/"
             target="_blank"
             rel="noopener noreferrer"
             class="matrix-box card-5 anim-mobile box-cyan flex-col"

@@ -102,12 +102,12 @@ const store = useShowcaseStore();
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 50px;
+  height: 50px;
   background: transparent;
   border: none;
-  color: var(--shell-text, #f5f4f0);
-  opacity: 0.35;
+  color: var(--shell-accent-coral);
+  opacity: 1;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -135,7 +135,7 @@ const store = useShowcaseStore();
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   gap: 1px;
-  opacity: 0.35;
+  opacity: 0.5;
   transition:
     opacity 0.3s ease,
     border-color 0.3s ease,
@@ -229,7 +229,7 @@ const store = useShowcaseStore();
   .hud-back-btn {
     width: 28px;
     height: 28px;
-    opacity: 0.3;
+    opacity: 1;
   }
 
   .hud-back-btn .hud-icon {

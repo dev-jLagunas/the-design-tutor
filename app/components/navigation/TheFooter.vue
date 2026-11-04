@@ -80,7 +80,9 @@ function getLetterColorClass(index: number, char: string) {
         <div class="footer-links-column flex-col">
           <span class="column-eyebrow text-micro-caps">Directory</span>
           <nav class="footer-nav flex-col" aria-label="Footer Main Navigation">
-            <NuxtLink to="/" class="nav-item font-body transition-smooth"
+            <NuxtLink
+              to="#styles-index"
+              class="nav-item font-body transition-smooth"
               >Designs</NuxtLink
             >
             <NuxtLink to="/about" class="nav-item font-body transition-smooth"
@@ -106,7 +108,7 @@ function getLetterColorClass(index: number, char: string) {
               <Icon name="lucide:arrow-up-right" class="external-icon" />
             </a>
             <a
-              href="https://medium.com"
+              href="https://medium.com/@dev.jlagunas"
               target="_blank"
               rel="noopener noreferrer"
               class="nav-item font-body transition-smooth flex-between"
@@ -150,6 +152,7 @@ function getLetterColorClass(index: number, char: string) {
   border-top: 1px solid var(--shell-border);
   color: var(--shell-text);
   overflow: hidden;
+  padding-bottom: 4rem;
 }
 
 /* ==========================================================================
