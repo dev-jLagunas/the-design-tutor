@@ -1,4 +1,3 @@
-<!-- components/movements/design-02/Design02Section04.vue -->
 <script setup lang="ts">
 import {
   computed,
@@ -51,19 +50,32 @@ const selectItem = (index: number) => {
     if (stageEl) {
       gsap.fromTo(
         stageEl,
-        { opacity: 0.5, y: 10 },
-        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        { opacity: 0.6, y: 8 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
       );
     }
   }
 };
 
-const openModal = (item: UniversalItem) => {
+const openModal = (item?: UniversalItem | null) => {
+  if (!item) return;
   modalItem.value = item;
 };
 
 const closeModal = () => {
   modalItem.value = null;
+};
+
+const scrollToBooking = (href?: string) => {
+  closeModal();
+  if (typeof window === "undefined") return;
+  const targetId = href?.startsWith("#") ? href : "#booking";
+  const el =
+    document.querySelector(targetId) || document.querySelector("#booking");
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", "#booking");
+  }
 };
 
 let gsap: any = null;
@@ -84,48 +96,48 @@ const initAnimations = async () => {
   gsapCtx?.revert();
 
   gsapCtx = gsap.context(() => {
-    // 1. Scoped Header Entrance
-    const headerItems = sectionRef.value?.querySelectorAll(
-      ".scoped-eyebrow, .scoped-title, .scoped-squiggle, .scoped-description, .scoped-vertical",
-    );
+    // 1. Header Animation (Simple fade up)
+    gsap.from(".editorial-heading", {
+      y: 20,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".editorial-heading",
+        start: "top 85%",
+        toggleActions: "play none none none",
+      },
+    });
 
-    if (headerItems && headerItems.length > 0) {
-      gsap.fromTo(
-        headerItems,
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.value?.querySelector(".editorial-heading"),
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
+    // 2. Desktop Grid (Animates only when screen is 768px+)
+    if (window.innerWidth >= 768) {
+      gsap.from(".archive-experience-grid", {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".archive-experience-grid",
+          start: "top 85%",
+          toggleActions: "play none none none",
         },
-      );
+      });
     }
 
-    // 2. Scoped Interactive Stage Entrance
-    const stage = sectionRef.value?.querySelector(".archive-experience-grid");
-    if (stage) {
-      gsap.fromTo(
-        stage,
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: stage,
-            start: "top 82%",
-            toggleActions: "play none none reverse",
-          },
+    // 3. Mobile Tiles (Gentle stagger on smaller screens)
+    if (window.innerWidth < 768) {
+      gsap.from(".mobile-look-tile", {
+        y: 18,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.05,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".mobile-compact-gallery",
+          start: "top 85%",
+          toggleActions: "play none none none",
         },
-      );
+      });
     }
   }, sectionRef.value);
 };
@@ -167,19 +179,6 @@ onBeforeUnmount(() => {
           <h2 class="section-title font-display scoped-title">
             <span>{{ data.title }}</span>
           </h2>
-
-          <div class="header-squiggle-wrap scoped-squiggle" aria-hidden="true">
-            <svg
-              viewBox="0 0 160 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="organic-squiggle"
-            >
-              <path
-                d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
-              />
-            </svg>
-          </div>
 
           <p
             v-if="data.description"
@@ -227,24 +226,13 @@ onBeforeUnmount(() => {
                 }}
               </span>
 
-              <span class="step-indicator font-body text-pink">
+              <span class="step-indicator font-body text-secondary">
                 0{{ activeIndex + 1 }} / 0{{ data.items.length }}
               </span>
             </div>
 
-            <!-- Spotlight Visual Frame -->
+            <!-- Spotlight Visual Frame (mag-scallop removed) -->
             <div class="focal-media-frame">
-              <div class="mag-scallop-crest" aria-hidden="true">
-                <svg viewBox="0 0 320 54" fill="none" class="mag-scallop">
-                  <path
-                    d="M2 42C12 28 24 28 34 42C44 28 56 28 66 42C76 28 88 28 98 42C108 28 120 28 130 42C140 28 152 28 162 42C172 28 184 28 194 42C204 28 216 28 226 42C236 28 248 28 258 42C268 28 280 28 290 42C300 28 312 28 318 42"
-                    stroke="var(--accent-yellow)"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-
               <img
                 :src="resolveItemImage(activeItem)"
                 :alt="activeItem?.title"
@@ -253,6 +241,7 @@ onBeforeUnmount(() => {
               />
 
               <button
+                v-if="activeItem"
                 type="button"
                 class="focal-inspect-btn"
                 aria-label="Expand image"
@@ -278,20 +267,6 @@ onBeforeUnmount(() => {
                 {{ activeItem?.title }}
               </h3>
 
-              <div class="accent-line-wrap" aria-hidden="true">
-                <svg
-                  viewBox="0 0 160 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="organic-squiggle"
-                  :class="`organic-squiggle--${activeItem?.metadata?.accent || 'pink'}`"
-                >
-                  <path
-                    d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
-                  />
-                </svg>
-              </div>
-
               <p
                 v-if="activeItem?.description"
                 class="focal-description font-body text-secondary"
@@ -305,7 +280,7 @@ onBeforeUnmount(() => {
                 class="focal-features-list font-body caption-text"
               >
                 <li v-for="(feat, fIdx) in activeItem.features" :key="fIdx">
-                  <Icon name="lucide:check" class="check-icon" />
+                  <span class="focal-feature-dot" aria-hidden="true"></span>
                   <span>{{ feat }}</span>
                 </li>
               </ul>
@@ -313,11 +288,13 @@ onBeforeUnmount(() => {
               <!-- LINE CTA Action -->
               <div class="focal-action-bar">
                 <a
-                  v-if="data.primaryAction"
-                  :href="data.primaryAction.href"
+                  :href="'#booking'"
                   class="btn-pink-soft"
+                  @click.prevent="scrollToBooking('#booking')"
                 >
-                  <span>{{ data.primaryAction.label }}</span>
+                  <span>{{
+                    data.primaryAction?.label || "このデザインで予約・相談"
+                  }}</span>
                   <Icon name="lucide:arrow-right" class="cta-arrow" />
                 </a>
 
@@ -375,7 +352,7 @@ onBeforeUnmount(() => {
 
       <!-- =====================================================================
            2B. MOBILE EXPERIENCE (< 768px)
-           Compact Multi-Column Grid (2-3 Cols) with Tap-to-Inspect
+           Compact Multi-Column Grid with GSAP Stagger Entrance
            ===================================================================== -->
       <div
         v-if="data.items?.length"
@@ -415,13 +392,13 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- =====================================================================
-           3. LIGHTBOX MODAL
+           3. LIGHTBOX MODAL (Pure White Canvas & Shared Scrim Style)
            ===================================================================== -->
       <Teleport to="body">
         <Transition name="modal-fade">
           <div
             v-if="modalItem"
-            class="archive-lightbox-scrim"
+            class="moes-landing-root archive-lightbox-scrim"
             role="dialog"
             aria-modal="true"
             @click.self="closeModal"
@@ -468,19 +445,6 @@ onBeforeUnmount(() => {
                     {{ modalItem.title }}
                   </h3>
 
-                  <div class="accent-line-wrap" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 160 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="organic-squiggle"
-                    >
-                      <path
-                        d="M2 7C22 1 42 12 62 6C82 1 102 12 122 6C142 1 152 9 158 6"
-                      />
-                    </svg>
-                  </div>
-
                   <p
                     v-if="modalItem.description"
                     class="modal-main-desc font-body text-secondary"
@@ -493,21 +457,22 @@ onBeforeUnmount(() => {
                     class="modal-features-list font-body caption-text"
                   >
                     <li v-for="(feat, fIdx) in modalItem.features" :key="fIdx">
-                      <Icon name="lucide:check" class="check-icon" />
+                      <span class="focal-feature-dot" aria-hidden="true"></span>
                       <span>{{ feat }}</span>
                     </li>
                   </ul>
 
                   <div class="modal-action-footer">
-                    <a
-                      v-if="data.primaryAction"
-                      :href="data.primaryAction.href"
+                    <button
+                      type="button"
                       class="btn-pink-soft full-width-mobile"
-                      @click="closeModal"
+                      @click="scrollToBooking('#booking')"
                     >
-                      <span>{{ data.primaryAction.label }}</span>
+                      <span>{{
+                        data.primaryAction?.label || "このデザインで予約・相談"
+                      }}</span>
                       <Icon name="lucide:arrow-right" class="modal-cta-icon" />
-                    </a>
+                    </button>
 
                     <span
                       v-if="modalItem.metadata?.course"
@@ -541,11 +506,18 @@ onBeforeUnmount(() => {
   position: relative;
   background-color: transparent;
   padding-block: var(--space-12) var(--space-16);
+  padding-inline: 0.5rem;
   box-sizing: border-box;
 }
 
+@media (min-width: 640px) {
+  .editorial-archive-section {
+    padding-inline: 1.5rem;
+  }
+}
+
 .editorial-shell {
-  width: min(1300px, calc(100% - var(--space-6)));
+  width: min(1300px, 100%);
   margin-inline: auto;
   box-sizing: border-box;
 }
@@ -601,10 +573,6 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: var(--text-base);
   line-height: var(--line-height-normal);
-}
-
-.header-squiggle-wrap {
-  width: 140px;
 }
 
 .heading-right-flank {
@@ -663,7 +631,6 @@ onBeforeUnmount(() => {
   font-weight: 700;
   padding: 3px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(222, 134, 152, 0.12);
 }
 
 .focal-media-frame {
@@ -673,22 +640,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
-  overflow: visible;
-}
-
-.mag-scallop-crest {
-  position: absolute;
-  top: -24px;
-  left: -20px;
-  width: 160px;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.mag-scallop {
-  width: 100%;
-  height: auto;
-  display: block;
+  overflow: hidden;
 }
 
 .focal-img {
@@ -747,11 +699,6 @@ onBeforeUnmount(() => {
   line-height: var(--line-height-normal);
 }
 
-.accent-line-wrap {
-  width: 120px;
-  margin-block: var(--space-1);
-}
-
 .focal-description {
   margin: var(--space-1) 0 0;
   font-size: var(--text-base);
@@ -774,10 +721,12 @@ onBeforeUnmount(() => {
   color: var(--color-text);
 }
 
-.check-icon {
-  width: 13px;
-  height: 13px;
-  color: var(--accent-pink);
+.focal-feature-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-pink);
   flex-shrink: 0;
 }
 
@@ -830,13 +779,13 @@ onBeforeUnmount(() => {
 
 .matrix-item-card:hover {
   border-color: var(--color-border-strong);
-  background-color: rgba(222, 134, 152, 0.05);
   transform: translateY(-2px);
 }
 
+/* Active card: Pink border only, background stays identical */
 .matrix-item-card.is-active {
   border-color: var(--accent-pink);
-  background-color: rgba(222, 134, 152, 0.08);
+  background-color: transparent;
 }
 
 .matrix-thumb-wrap {
@@ -909,6 +858,14 @@ onBeforeUnmount(() => {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth);
+}
+
+.mobile-look-tile:active {
+  transform: scale(0.98);
+  border-color: var(--accent-pink);
 }
 
 .mobile-tile-media {
@@ -980,15 +937,15 @@ onBeforeUnmount(() => {
 }
 
 /* =============================================================================
-   3. LIGHTBOX MODAL
+   3. LIGHTBOX MODAL (Pure White Card Background & Sidebar Scrim Style)
    ============================================================================= */
 .archive-lightbox-scrim {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(45, 39, 36, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(45, 39, 36, 0.28);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1002,8 +959,8 @@ onBeforeUnmount(() => {
   max-height: 90vh;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-bg);
-  box-shadow: 0 16px 40px rgba(45, 39, 36, 0.18);
+  background-color: var(--color-card);
+  box-shadow: 0 16px 40px rgba(45, 39, 36, 0.12);
   overflow-y: auto;
   padding: var(--space-6);
   box-sizing: border-box;
@@ -1017,7 +974,7 @@ onBeforeUnmount(() => {
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--color-border);
-  background: var(--color-bg);
+  background: var(--color-card);
   color: var(--color-text);
   cursor: pointer;
   display: flex;
@@ -1043,6 +1000,7 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--space-6);
   align-items: center;
+  background-color: var(--color-bg);
 }
 
 .lightbox-image-box {
@@ -1067,6 +1025,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  background-color: var(--color-bg);
 }
 
 .modal-meta-top {
@@ -1100,6 +1059,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 8px;
+  color: var(--color-text);
 }
 
 .modal-action-footer {

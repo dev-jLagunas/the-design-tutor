@@ -427,7 +427,7 @@ export const moesNailsMovement: DesignMovementPayload = {
       subtitle: "日常にすっと溶け込む、飾らない美しさを提案します。",
       description:
         "自然光のもとで美しく映える、透明感と奥行きにこだわったデザイン帖。お持ち込み画像からのパーソナル調色や、自爪をいたわるケア仕上げまで幅広くお仕立てします。",
-      badge: "8 Selected Works",
+      badge: "デザインアーカイブ",
       body: "※すべてのデザインはお客様のお手元の色味や生活スタイルに合わせて微調整いたします。",
       primaryAction: {
         label: "LINEでデザインを相談する",
@@ -445,8 +445,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "pink",
             course: "季節のニュアンスアート",
-            image:
-              "https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=900&auto=format&fit=crop",
+            image: "/images/design02/design02-sect04-img-1.jpg",
           },
         },
         {
@@ -460,8 +459,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "orange",
             course: "ワンカラー & グラデーション",
-            image:
-              "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=900&auto=format&fit=crop",
+            image: "/images/design02/design02-sect04-img-2.jpg",
           },
         },
         {
@@ -475,8 +473,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "green",
             course: "季節のニュアンスアート",
-            image:
-              "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=900&auto=format&fit=crop",
+            image: "/images/design02/design02-sect04-img-3.jpg",
           },
         },
         {
@@ -490,8 +487,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "yellow",
             course: "自爪育成・美爪ケア",
-            image:
-              "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=900&auto=format&fit=crop",
+            image: "/images/design02/design02-sect04-img-4.jpg",
           },
         },
         {
@@ -506,7 +502,7 @@ export const moesNailsMovement: DesignMovementPayload = {
             accent: "pink",
             course: "季節のニュアンスアート",
             image:
-              "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1754951661104-2a13d50d4741?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
           },
         },
         {
@@ -521,7 +517,7 @@ export const moesNailsMovement: DesignMovementPayload = {
             accent: "orange",
             course: "ワンカラー & グラデーション",
             image:
-              "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1754799670410-b282791342c3?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
           },
         },
         {
@@ -536,7 +532,7 @@ export const moesNailsMovement: DesignMovementPayload = {
             accent: "green",
             course: "季節のニュアンスアート",
             image:
-              "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1754799670312-8e7da8e40ad7?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
           },
         },
         {
@@ -550,8 +546,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "yellow",
             course: "季節のニュアンスアート",
-            image:
-              "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=900&auto=format&fit=crop",
+            image: "/images/design02/design02-sect04-img-2.jpg",
           },
         },
       ],
