@@ -13,6 +13,7 @@ import Design02SectionFour from "./Design02Section04.vue";
 import Design02SectionFive from "./Design02Section05.vue";
 import Design02Footer from "./Design02Footer.vue";
 import Design02BackTopBtn from "./Design02BackTopBtn.vue";
+import Design02MobileNavbar from "./Design02MobileNavbar.vue";
 
 const route = useRoute();
 const store = useShowcaseStore();
@@ -42,6 +43,7 @@ const isEdu = computed(() => store.isEduMode);
     <Design02Footer :data="sections.footer" :is-edu="isEdu" />
     <!-- Persistent Floating Back to Top Button -->
     <Design02BackTopBtn target-section-selector="#services" />
+    <Design02MobileNavbar :data="sections.navbar" :is-edu="isEdu" />
   </div>
 </template>
 
