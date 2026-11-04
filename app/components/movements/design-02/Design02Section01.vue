@@ -1,4 +1,3 @@
-<!-- components/movements/design-02/Design02Section01.vue -->
 <script setup lang="ts">
 import {
   computed,
@@ -18,10 +17,10 @@ interface Props {
 const props = defineProps<Props>();
 
 const serviceImages: Record<string, string> = {
-  care: "/images/design02/design02-sect01-img01.png",
-  single: "/images/design02/design02-sect01-img02.png",
-  nuance: "/images/design02/design02-sect01-img03.png",
-  "off-repair": "/images/design02/design02-sect01-img04.png",
+  care: "/images/design02/design02-sect01-img01.webp",
+  single: "/images/design02/design02-sect01-img02.webp",
+  nuance: "/images/design02/design02-sect01-img03.webp",
+  "off-repair": "/images/design02/design02-sect01-img04.webp",
   canvas:
     "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop",
   geometry:

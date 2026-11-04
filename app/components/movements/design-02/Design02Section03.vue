@@ -27,21 +27,21 @@ const props = withDefaults(defineProps<Props>(), {
 
 const trustImages: Record<string, string> = {
   // 1. Profile / Maker
-  "about-profile": "/images/design02/design02-moe-main-pic.jpg",
-  "trust-license": "/images/design02/design02-moe-main-pic.jpg",
+  "about-profile": "/images/design02/design02-moe-main-pic.webp",
+  "trust-license": "/images/design02/design02-moe-main-pic.webp",
 
   // 2. License / Certification Proof
-  "about-license": "/images/design02/design02-sect03-img-1.jpg",
+  "about-license": "/images/design02/design02-sect03-img-1.webp",
   "trust-hygiene":
     "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop",
 
   // 3. Sunny Room / Private Sanctuary
-  "about-sanctuary": "/images/design02/design02-sect03-img-2.jpg",
+  "about-sanctuary": "/images/design02/design02-sect03-img-2.webp",
   "trust-paragel":
     "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop",
 
   // 4. Artisan Kodawari / Nuance Pigments
-  "about-kodawari": "/images/design02/design02-sect03-img-3.jpg",
+  "about-kodawari": "/images/design02/design02-sect03-img-3.webp",
 };
 
 const sectionRef = ref<HTMLElement | null>(null);

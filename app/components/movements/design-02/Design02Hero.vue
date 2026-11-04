@@ -26,7 +26,7 @@ const heroImages = [
 ];
 
 // Cutout portrait greeting
-const moePortraitUrl = "/images/design02/design02-moe-main-pic.jpg";
+const moePortraitUrl = "/images/design02/design02-moe-main-pic.webp";
 
 const activeIndex = ref(0);
 let carouselTimer: ReturnType<typeof setInterval> | null = null;

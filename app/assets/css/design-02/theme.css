@@ -4,11 +4,6 @@
    Design System Baseline: Strict Typography, Reusable Utilities, Tactile Linen
    ============================================================================= */
 
-/* -----------------------------------------------------------------------------
-   00. EXTERNAL FONT LOADERS
-   ----------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
-
 /* =============================================================================
    00A. GLOBAL CANVAS UNDERLAY
    Prevents dark viewport flash during rapid smooth-scrolling or route navigation

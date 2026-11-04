@@ -55,7 +55,7 @@ const catalogMeta: MovementMetaCard[] = [
     title: "Warm Organic Minimalism Moe's Nails",
     description:
       "Linen textures, soft rounded geometry, and calm Japanese editorial typography built for an intimate home nail studio in Hakusan.",
-    image: "/images/design02/design02-screenshot.png",
+    image: "/images/design02/design02-screenshot.webp",
     icon: "lucide:sparkles",
   },
 ];

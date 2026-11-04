@@ -8,13 +8,18 @@ export default defineNuxtConfig({
   // Typography Engine: Locally downloaded & self-hosted
   googleFonts: {
     families: {
+      // Shell
       "Young+Serif": [400],
       "Plus+Jakarta+Sans": [400, 500, 600, 700],
-      "Bodoni+Moda": {
-        wght: [400, 600, 700, 900],
-        ital: [400, 700],
-      },
-      "Space+Grotesk": [400, 500, 600, 700],
+
+      // Movement 01: Editorial Pizza
+      "Bodoni+Moda": [400, 700],
+      "Space+Grotesk": [400, 600],
+
+      // Movement 02: Moe's Nails
+      "Shippori+Mincho": [500, 600],
+      "Zen+Kaku+Gothic+New": [400, 500, 700],
+      "Cormorant+Garamond": [500, 600],
     },
     display: "swap",
     prefetch: true,
@@ -58,7 +63,7 @@ export default defineNuxtConfig({
         },
         {
           property: "og:image",
-          content: "https://i.imgur.com/vPy3BGx.png",
+          content: "https://i.imgur.com/vPy3BGx.webp",
         },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -82,7 +87,7 @@ export default defineNuxtConfig({
         },
         {
           name: "twitter:image",
-          content: "https://i.imgur.com/vPy3BGx.png",
+          content: "https://i.imgur.com/vPy3BGx.webp",
         },
       ],
       link: [
@@ -90,7 +95,7 @@ export default defineNuxtConfig({
         {
           rel: "apple-touch-icon",
           sizes: "180x180",
-          href: "/images/brand/apple-touch-icon.png",
+          href: "/images/brand/apple-touch-icon.webp",
         },
       ],
     },

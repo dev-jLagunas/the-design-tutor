@@ -747,11 +747,6 @@ onBeforeUnmount(() => {
   gap: var(--space-4);
 }
 
-.matrix-header {
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
-}
-
 .matrix-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -933,6 +928,16 @@ onBeforeUnmount(() => {
 /* =============================================================================
    3. LIGHTBOX MODAL (Pure White Card Background & Sidebar Scrim Style)
    ============================================================================= */
+.archive-lightbox-scrim.moes-landing-root {
+  background-color: transparent !important;
+  background-image: none !important;
+  min-height: 100vh;
+}
+
+.archive-lightbox-scrim.moes-landing-root::before {
+  display: none !important;
+}
+
 .archive-lightbox-scrim {
   position: fixed;
   inset: 0;
@@ -953,7 +958,9 @@ onBeforeUnmount(() => {
   max-height: 90vh;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-card);
+  background: rgba(251, 248, 244, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 16px 40px rgba(45, 39, 36, 0.12);
   overflow-y: auto;
   padding: var(--space-6);
@@ -989,12 +996,11 @@ onBeforeUnmount(() => {
   height: 18px;
 }
 
-.lightbox-inner-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: var(--space-6);
-  align-items: center;
-  background-color: var(--color-bg);
+.lightbox-detail-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background-color: transparent;
 }
 
 .lightbox-image-box {
@@ -1013,13 +1019,6 @@ onBeforeUnmount(() => {
   object-fit: cover;
   object-position: center;
   display: block;
-}
-
-.lightbox-detail-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  background-color: var(--color-bg);
 }
 
 .modal-meta-top {

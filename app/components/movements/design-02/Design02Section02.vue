@@ -19,9 +19,9 @@ const props = defineProps<Props>();
 
 const guideImages: Record<string, string> = {
   // Live mode keys
-  "step-booking": "/images/design02/design02-sect02-img01.png",
-  "step-arrival": "/images/design02/design02-sect02-img02.png",
-  "step-sanctuary": "/images/design02/design02-sect02-img03.png",
+  "step-booking": "/images/design02/design02-sect02-img01.webp",
+  "step-arrival": "/images/design02/design02-sect02-img02.webp",
+  "step-sanctuary": "/images/design02/design02-sect02-img03.webp",
   // Edu mode keys
   "root-mingei":
     "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=900&auto=format&fit=crop",

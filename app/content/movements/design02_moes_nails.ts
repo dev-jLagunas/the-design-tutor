@@ -90,7 +90,7 @@ export const moesNailsMovement: DesignMovementPayload = {
       badge: "土日祝 & 平日夜 OPEN",
       status: "RESERVATION ONLY",
       heroImage: {
-        src: "/images/design02/design02-hero-img.jpg",
+        src: "/images/design02/design02-hero-img.webp",
         alt: "ナチュラルなニュアンスネイルが映える手元",
         caption: "自然光が差し込むアトリエでの施術例",
       },
@@ -445,7 +445,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "pink",
             course: "季節のニュアンスアート",
-            image: "/images/design02/design02-sect04-img-1.jpg",
+            image: "/images/design02/design02-sect04-img-1.webp",
           },
         },
         {
@@ -459,7 +459,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "orange",
             course: "ワンカラー & グラデーション",
-            image: "/images/design02/design02-sect04-img-2.jpg",
+            image: "/images/design02/design02-sect04-img-2.webp",
           },
         },
         {
@@ -473,7 +473,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "green",
             course: "季節のニュアンスアート",
-            image: "/images/design02/design02-sect04-img-3.jpg",
+            image: "/images/design02/design02-sect04-img-3.webp",
           },
         },
         {
@@ -487,7 +487,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "yellow",
             course: "自爪育成・美爪ケア",
-            image: "/images/design02/design02-sect04-img-4.jpg",
+            image: "/images/design02/design02-sect04-img-4.webp",
           },
         },
         {
@@ -546,7 +546,7 @@ export const moesNailsMovement: DesignMovementPayload = {
           metadata: {
             accent: "yellow",
             course: "季節のニュアンスアート",
-            image: "/images/design02/design02-sect04-img-2.jpg",
+            image: "/images/design02/design02-sect04-img-2.webp",
           },
         },
       ],
@@ -735,7 +735,7 @@ export const moesNailsMovement: DesignMovementPayload = {
       badge: "SYSTEM SPEC 02 // J-BEAUTY",
       status: "CALM 1-ON-1 ATELIER",
       heroImage: {
-        src: "/images/design02/design02-hero-img.jpg",
+        src: "/images/design02/design02-hero-img.webp",
         alt: "Tactile editorial close-up of natural nuance manicured hands",
         caption: "Natural daylight macro capture under linen background",
       },
