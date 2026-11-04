@@ -458,13 +458,15 @@
   line-height: var(--line-height-normal);
 }
 
-/* Status Indicator Dot: Used inside pills to denote live status / open hours */
-.moes-landing-root .status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent-green);
+/* Outlined clock status indicator matching stroke and typography color */
+.moes-landing-root .status-clock-icon {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
   flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  opacity: 0.8;
 }
 
 .moes-landing-root .status-dot--pink {

@@ -69,7 +69,12 @@ const scrollToSection = (href?: string) => {
       <div class="nav-middle-info show-1024">
         <!-- Reusable Theme Outlined Info Pill & Live Dot -->
         <div class="pill-outline">
-          <span class="status-dot"></span>
+          <!-- Using Lucide icon component -->
+          <Icon
+            name="lucide:clock"
+            class="status-clock-icon"
+            aria-hidden="true"
+          />
           <span>{{ data.statusBadge || "土日祝 & 平日夜 (18:00〜)" }}</span>
         </div>
         <span class="info-sep" aria-hidden="true">|</span>
@@ -245,29 +250,26 @@ const scrollToSection = (href?: string) => {
               <path
                 d="M160 40C205 40 230 110 230 260C230 330 215 410 160 410C105 410 90 330 90 260C90 110 115 40 160 40Z"
                 stroke="#E8DED1"
-                stroke-width="1.5"
+                stroke-width="8"
                 stroke-dasharray="4 6"
               />
               <path
                 d="M118 310C132 328 188 328 202 310"
                 stroke="#DE8698"
-                stroke-width="2"
+                stroke-width="5"
                 stroke-linecap="round"
                 opacity="0.8"
               />
-              <circle cx="160" cy="180" r="44" fill="#F4ECE1" opacity="0.6" />
-              <circle cx="185" cy="155" r="22" fill="#E5AC44" opacity="0.3" />
+              <circle cx="160" cy="180" r="44" fill="#F4ECE1" opacity="0.8" />
+              <circle cx="185" cy="155" r="22" fill="#E5AC44" opacity="0.5" />
               <path
                 d="M140 130C155 105 165 105 180 130"
                 stroke="#DE8698"
-                stroke-width="1.8"
+                stroke-width="4"
                 stroke-linecap="round"
-                opacity="0.65"
+                opacity="0.75"
               />
             </svg>
-            <span class="art-caption eyebrow-text"
-              >NUANCE ATELIER &middot; HAKUSAN</span
-            >
           </div>
         </aside>
       </div>
@@ -435,7 +437,9 @@ const scrollToSection = (href?: string) => {
   max-width: 680px;
   height: 100%;
   background-color: var(--color-bg);
-  box-shadow: -12px 0 36px rgba(45, 39, 36, 0.08);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0 0.14  0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+
   display: grid;
   grid-template-columns: 1fr;
   padding: var(--space-8);
@@ -467,8 +471,8 @@ const scrollToSection = (href?: string) => {
 }
 
 .sidebar-squiggle-wrap {
-  width: 130px;
-  margin-top: var(--space-2);
+  width: 150px;
+  margin-top: 0.2rem;
 }
 
 /* Nav Links */
@@ -534,7 +538,7 @@ const scrollToSection = (href?: string) => {
 }
 
 .meta-label {
-  color: var(--color-muted);
+  color: var(--color-text-secondary);
   font-weight: 600;
   letter-spacing: 0.04em;
 }

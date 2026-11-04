@@ -70,7 +70,7 @@ export const moesNailsMovement: DesignMovementPayload = {
       ],
       primaryAction: {
         label: "LINEで予約する",
-        href: "#section-booking",
+        href: "#booking",
         variant: "primary",
       },
     },
