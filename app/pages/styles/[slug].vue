@@ -32,5 +32,6 @@ store.loadMovement(
     <MovementsDesign01EditorialPizzaLanding v-if="slug === 'editorial-pizza'" />
 
     <MovementsDesign02Design02Landing v-else-if="slug === 'moes-nails'" />
+    <MovementsDesign03Design03Landing v-else-if="slug === 'sunpunch-eyewear'" />
   </main>
 </template>

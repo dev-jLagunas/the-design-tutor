@@ -1,7 +1,6 @@
 import type { DesignMovementPayload } from "~/types/schema";
 
 export const moesNailsMovement: DesignMovementPayload = {
-  // Add these two fields at the root level:
   id: "warm-organic-moes-nails",
   slug: "moes-nails",
   // ===========================================================================
@@ -55,7 +54,7 @@ export const moesNailsMovement: DesignMovementPayload = {
   },
 
   // ===========================================================================
-  // 02. LIVE COMMERCIAL SITE (JAPANESE)
+  // 02. LIVE COMMERCIAL SITE
   // ===========================================================================
   live: {
     navbar: {
@@ -699,7 +698,7 @@ export const moesNailsMovement: DesignMovementPayload = {
   },
 
   // ===========================================================================
-  // 03. EDUCATIONAL CURRICULUM (ENGLISH)
+  // 03. EDUCATIONAL SITE
   // ===========================================================================
   educational: {
     navbar: {
