@@ -30,27 +30,27 @@ export const moesNailsMovement: DesignMovementPayload = {
   // 01. PHASE 01: CLIENT INTAKE & BRIEF
   // ===========================================================================
   brief: {
-    clientName: "Moe's Nails (モエズネイルズ)",
-    industry: "Private Home-Studio Nail Salon & Hand Care Sanctuary",
-    location: "Hakusan City, Ishikawa Prefecture",
+    clientName: "Nails by Moe (モエズネイルズ)",
+    industry: "Private Home Nail Studio",
+    location: "Hakusan, Ishikawa",
     targetAudience:
-      "Local women in Hakusan and Kanazawa looking for a quiet, relaxing 1-on-1 space to get clean, natural Japanese gel nails and hand care without the noise of a crowded commercial salon.",
+      "Local clients in Hakusan and Kanazawa looking for a quiet, one-on-one space for clean nail care and natural nuance designs without the noise or rush of a big salon.",
     aestheticGoal:
-      "A warm organic minimal look inspired by the studio's actual room: natural cedar wood walls, soft daylight from a large window, clean white accents, indoor plants, and calm earthy tones.",
-    brandTone: ["Serene", "Tactile", "Trustworthy", "Warm"],
+      "A warm, minimalist look based on the physical room: light cedar wood, bright natural window light, house plants, and soft earthy colors.",
+    brandTone: ["Calm", "Down-to-Earth", "Clean", "Welcoming"],
     providedAssets: [
-      "Starting completely from zero with no prior identity or assets",
-      "Draft service list covering basic care, single colors, nuance art, and removal",
-      "Formal nailist certification credentials and hygiene standards",
+      "Starting from scratch with zero prior branding or photos",
+      "Draft service list covering care, single colors, nuance art, and removal",
+      "Formal JNEC nail licensing and hygiene certification records",
     ],
     coreChallenge:
-      "Taking the hesitation out of visiting a home-based studio for the first time by showing verified credentials, clear flat-rate pricing, dedicated parking, and an easy way to book directly through LINE.",
+      "Removing the awkwardness of visiting someone's house for an appointment by making parking obvious, showing upfront flat prices, proving formal qualifications, and keeping booking simple via LINE.",
     deliverables: [
-      "Mobile-friendly single-page landing site introducing the studio and Moe's background",
-      "Transparent service and pricing menu with clear appointment durations",
-      "First-time visitor guide explaining arrival, private studio entry, and dedicated parking",
-      "Interactive availability overview outlining weekend and weekday evening slots",
-      "Curated visual gallery highlighting natural nuance gel sets and clean cuticle care",
+      "Single-page mobile site introducing Moe and her private home studio",
+      "Clear service menu with flat rates and realistic treatment times",
+      "First-visit arrival guide covering parking and studio entry",
+      "Photo gallery showcasing clean cuticle work and everyday nuance designs",
+      "Direct LINE booking links with pre-filled inquiry text",
     ],
   },
 
@@ -65,11 +65,11 @@ export const moesNailsMovement: DesignMovementPayload = {
       statusBadge: "土日祝 & 平日夜 (18:00〜) 営業中",
       menuLabel: "メニュー",
       links: [
-        { label: "施術メニュー", href: "#services", indexNumber: "01" },
+        { label: "メニュー・料金", href: "#services", indexNumber: "01" },
         { label: "初めての方へ", href: "#guide", indexNumber: "02" },
-        { label: "アトリエと想い", href: "#about", indexNumber: "03" },
-        { label: "デザイン帖", href: "#gallery", indexNumber: "04" },
-        { label: "ご予約", href: "#booking", indexNumber: "05" },
+        { label: "サロン紹介", href: "#about", indexNumber: "03" },
+        { label: "デザイン一覧", href: "#gallery", indexNumber: "04" },
+        { label: "ご予約・アクセス", href: "#booking", indexNumber: "05" },
       ],
       primaryAction: {
         label: "LINEで予約する",
@@ -709,15 +709,19 @@ export const moesNailsMovement: DesignMovementPayload = {
       statusBadge: "CALM 1-ON-1 SYSTEM",
       menuLabel: "CURRICULUM",
       links: [
-        { label: "FLAT-RATE MENU", href: "#services", indexNumber: "01" },
-        { label: "PARKING & ACCESS", href: "#guide", indexNumber: "02" },
-        { label: "THE ATELIER", href: "#about", indexNumber: "03" },
-        { label: "NUANCE GALLERY", href: "#gallery", indexNumber: "04" },
-        { label: "LINE CALENDAR", href: "#booking", indexNumber: "05" },
+        { label: "CHARACTERISTICS", href: "#services", indexNumber: "01" },
+        { label: "ORIGINS & PRINCIPLES", href: "#guide", indexNumber: "02" },
+        {
+          label: "COMMERCIAL STRATEGY",
+          href: "#about",
+          indexNumber: "03",
+        },
+        { label: "WHEN TO USE", href: "#gallery", indexNumber: "04" },
+        { label: "CHEAT SHEET", href: "#booking", indexNumber: "05" },
       ],
       primaryAction: {
-        label: "INSPECT BOOKING",
-        href: "#section-booking",
+        label: "CHEAT SHEET",
+        href: "#booking",
         variant: "primary",
       },
     },
@@ -728,294 +732,299 @@ export const moesNailsMovement: DesignMovementPayload = {
     hero: {
       id: "hero",
       sectionNumber: "00",
-      eyebrow: "DESIGN SPEC // WARM ORGANIC MINIMALISM",
-      title: "自然光が心地いい、",
-      titleItalic: "私だけの手元時間",
+      eyebrow: "STYLE BREAKDOWN // DESIGN 02",
+      title: "WARM",
+      titleItalic: "MINIMALISM",
       subtitle:
-        "Deconstructing warm minimalism: natural linen tones, pill-radius containers, and calm editorial serifs.",
+        "Deconstructing warm minimalism: linen backgrounds, soft rounded corners, and calm editorial serifs.",
       description:
-        "Warm Organic Minimalism abandons sterile tech neutrals in favor of earthy linen, diffuse daylight, and domestic intimacy. It prioritizes emotional safety and psychological trust for 1-on-1 artisan services without relying on cold corporate conventions.",
-      badge: "SYSTEM SPEC 02 // J-BEAUTY",
-      status: "CALM 1-ON-1 ATELIER",
+        "Warm Organic Minimalism swaps out cold corporate grays and sterile whites for gentle linen tones, natural sunlight, and comfortable spacing. It creates an inviting, tactile space that makes personal services feel trustworthy and relaxed rather than clinical.",
+      badge: "STYLE 02 // WARM MINIMALISM",
+      status: "1-ON-1 PRIVATE STUDIO",
       heroImage: {
         src: "/images/design02/design02-hero-img.webp",
-        alt: "Tactile editorial close-up of natural nuance manicured hands",
-        caption: "Natural daylight macro capture under linen background",
+        alt: "Clean close-up photo of natural manicured nails resting on warm linen",
+        caption: "Natural daylight macro photo on a textured linen surface",
       },
       primaryAction: {
-        label: "LINEで予約",
-        href: "#booking", // was "#section-booking"
+        label: "CHEAT SHEET",
+        href: "#booking",
       },
       secondaryAction: {
-        label: "施術メニューと料金",
-        href: "#guide", // was "#section-services"
+        label: "EXPLORE ORIGINS",
+        href: "#guide",
       },
       // 3 Fast Metric Tidbits
       metrics: [
         {
           value: "1.45 : 1",
-          label: "Editorial Leading",
-          caption: "Relaxed Mincho line height for calm optical pacing",
+          label: "Relaxed Line Height",
+          caption: "Generous vertical spacing for effortless reading",
         },
         {
           value: "#FBF8F4",
-          label: "Warm Canvas",
-          caption: "Linen baseline replacing stark digital white (#FFF)",
+          label: "Linen Canvas",
+          caption: "Warm off-white base that avoids bright screen glare",
         },
         {
           value: "9999px",
-          label: "Pill Geometry",
-          caption: "Tactile friendly radii across interactive touch targets",
+          label: "Soft Pill Radii",
+          caption:
+            "Fully rounded buttons and tags that feel friendly and tactile",
         },
       ],
       // 4 Ambient Floating Tags / Tidbits
       tags: [
-        "Zero Harsh Dividers",
-        "Diffuse Daylight Macro",
-        "Warm Espresso Type",
-        "Shippori Mincho Editorial",
+        "Soft Borders",
+        "Natural Window Light",
+        "Warm Off-Black Text",
+        "Shippori Mincho Serifs",
       ],
     },
 
-    // EDUCATIONAL MODE: Section 01 (Deconstruction of Warm Minimalism principles)
+    // =========================================================================
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> MAIN CHARACTERISTICS
+    // =========================================================================
     section01: {
       id: "services",
       sectionNumber: "01",
       label: "Aesthetic Foundations",
       eyebrow: "CORE CHARACTERISTICS",
-      title: "The 4 Pillars of Warm Minimalism",
-      titleItalic: "Design Architecture",
+      title: "The Core Elements of Warm Minimalism",
+      titleItalic: "Warm Minimalism.",
       subtitle: "Deconstructing Tactile, Organic Digital Spaces",
       description:
-        "A systematic deconstruction of Warm Organic Minimalism: how tactile linen surfaces, human-centered curvature, grounded chromatic accents, and intentional emptiness replace cold digital sterile boxes with welcoming domestic warmth[cite: 27].",
-      badge: "Editorial System Specs",
-      body: "All four design rules maintain exact optical parity between Japanese Live and English Educational toggles[cite: 25, 26].",
+        "A clear look at how Warm Organic Minimalism works: using natural linen backgrounds, soft rounded shapes, grounded earth tones, and generous breathing room to make a website feel comfortable and welcoming instead of cold and corporate.",
+      badge: "Design Breakdown",
+      body: "These styling choices keep the exact same size, height, and spacing whether you view the live Japanese site or the English study mode.",
       primaryAction: {
-        label: "Explore Curriculum Specs",
+        label: "View Style Rules",
         href: "#curriculum",
       },
       items: [
         {
           id: "canvas",
-          title: "Tactile Linen Canvas",
-          subtitle: "Ditching Clinical Whites",
-          eyebrow: "Surface Theory",
+          title: "Warm Linen Background",
+          subtitle: "Ditching Harsh Digital Whites",
+          eyebrow: "Surface",
           price: 1,
-          badge: "Visual Substrate",
+          badge: "Background",
           status: "Base Layer",
-          tags: ["green", "Substrate"],
+          tags: ["green", "Color"],
           description:
-            "Clinical white boxes create cognitive strain and institutional coldness[cite: 27]. By grounding the canvas in natural linen pulp and warm wood values, the interface mirrors artisanal stationery[cite: 27].",
-          body: "References: Kenya Hara's 'White' and Scandinavian material design[cite: 27].",
+            "Bright white screens cause eye strain and make personal sites feel clinical. Using a soft linen tone gives the page a warm paper-like feel that looks natural in everyday daylight.",
+          body: "Focuses on material warmth and easy reading over high-glare contrast.",
           features: [
-            "Warm linen base (#FBF8F4) replacing stark #FFFFFF[cite: 25, 27]",
-            "Deep roasted espresso (#2D2724) avoiding harsh #000000[cite: 25, 27]",
-            "Base-frequency 0.75 procedural SVG micro-noise texture[cite: 20, 23]",
-            "Subtle diffused halos eliminating clinical edge fatigue[cite: 25, 27]",
+            "Soft linen base (#FBF8F4) instead of blinding bright white",
+            "Warm dark brown text (#2D2724) to avoid harsh pitch black",
+            "Subtle paper texture that adds tactile depth to flat screens",
+            "Gentle surface contrast that keeps long reading easy on the eyes",
           ],
           metadata: {
             accent: "green",
-            ruleNumber: "Rule 01",
-            principle: "Substrate Architecture",
+            ruleNumber: "Item 01",
+            principle: "Warm Base",
           },
         },
         {
           id: "geometry",
-          title: "Pill Radii & Organic Flow",
-          subtitle: "Tactile Touch Comfort",
-          eyebrow: "Geometry Scale",
+          title: "Pill Buttons & Soft Corners",
+          subtitle: "Comfortable, Friendly Shapes",
+          eyebrow: "Shapes",
           price: 2,
-          badge: "Humanist Curves",
-          status: "Shape System",
-          tags: ["orange", "Geometry"],
+          badge: "Geometry",
+          status: "Borders",
+          tags: ["orange", "Layout"],
           description:
-            "Sharp 90-degree corners trigger unconscious visual caution[cite: 27]. Humanist contours inspired by Alvar Aalto's bent birch soften interface boundaries, inviting physical touch[cite: 27].",
-          body: "Derived from Alvar Aalto's bent wood sanatorium philosophy[cite: 27].",
+            "Sharp 90-degree corners can look rigid and aggressive. Softening cards and buttons into rounded curves and pill shapes makes interactive elements feel inviting and easy to tap.",
+          body: "Uses natural curves that feel closer to woodcraft and ceramics than tech software.",
           features: [
-            "Full 9999px pill geometry for buttons, chips, and meta badges[cite: 25, 27]",
-            "Relaxed 16px to 20px card corner curvature for visual softness[cite: 27]",
-            "Strict 44px+ touch-box boundary on mobile touch targets[cite: 26]",
-            "Asymmetric organic framing mimicking natural wood and ceramics[cite: 25, 27]",
+            "Fully rounded pill shapes for buttons, tags, and badges",
+            "Soft 16px to 20px rounded corners on content cards",
+            "Generous tap areas on mobile so buttons are easy to hit",
+            "Light borders that define sections without heavy drop shadows",
           ],
           metadata: {
             accent: "orange",
-            ruleNumber: "Rule 02",
-            principle: "Contour Softening",
+            ruleNumber: "Item 02",
+            principle: "Soft Edges",
           },
         },
         {
           id: "chroma",
-          title: "Balanced Mid-Tone Accents",
-          subtitle: "Personality Without Glare",
-          eyebrow: "Chromatic System",
+          title: "Balanced Earth Tones",
+          subtitle: "Color Without the Glare",
+          eyebrow: "Palette",
           price: 3,
-          badge: "4-Tone Palette",
-          status: "Color Harmony",
+          badge: "Accents",
+          status: "Color Use",
           tags: ["pink", "Palette"],
           description:
-            "Instead of washed-out pastels or screaming neons, four mid-tone earth pigments inject creative cheer and visual hierarchy while remaining anchored to the neutral paper base[cite: 25, 27].",
-          body: "Carefully calibrated to retain 4.5:1 contrast against warm linen[cite: 25, 26].",
+            "Instead of washed-out pastels or loud fluorescent buttons, four cheerful earth tones highlight important details while keeping the layout grounded and calm.",
+          body: "Tested to ensure all text stays easy to read against the linen background.",
           features: [
-            "Terracotta Orange (#E08568) for warmth and prompt visibility[cite: 25, 27]",
-            "Botanical Sage (#7E9677) denoting organic safety and verified state[cite: 25, 27]",
-            "Rosy Blush Pink (#DE8698) guiding primary conversion CTAs[cite: 20, 25]",
-            "Honey Butter Yellow (#E5AC44) as playful typographic accents[cite: 20, 25]",
+            "Terracotta orange for primary highlights and notifications",
+            "Botanical sage green to signal confirmed dates and safety",
+            "Rosy blush pink for friendly tags and category chips",
+            "Honey yellow for playful accents and small icons",
           ],
           metadata: {
             accent: "pink",
-            ruleNumber: "Rule 03",
-            principle: "Chromatic Balance",
+            ruleNumber: "Item 03",
+            principle: "Color Balance",
           },
         },
         {
           id: "ma-space",
-          title: "Intentional Ma (余白) & Craft",
-          subtitle: "Negative Space as Content",
-          eyebrow: "Spatial Cadence",
+          title: "Generous Breathing Room",
+          subtitle: "Space That Lets Content Speak",
+          eyebrow: "Spacing",
           price: 4,
-          badge: "Mingei Philosophy",
-          status: "Layout Rhythm",
-          tags: ["yellow", "Rhythm"],
+          badge: "White Space",
+          status: "Rhythm",
+          tags: ["yellow", "Layout"],
           description:
-            "Rooted in the Japanese concept of Ma (間), emptiness is treated as an active structural element[cite: 27]. Eliminating aggressive banners and complex dashboards establishes an unhurried, reassuring pace[cite: 27].",
-          body: "Influenced by Sōetsu Yanagi's Mingei utilitarian folk-art movement[cite: 27].",
+            "Crowding a screen with banners and popups overwhelms visitors. Giving photos, prices, and text generous room to breathe creates a calm, unhurried pace that makes finding information effortless.",
+          body: "Prioritizes quiet clarity so visitors never feel rushed or confused.",
           features: [
-            "Strict 1.5 line-height discipline preventing vertical sprawl[cite: 20, 27]",
-            "Uncluttered negative space allowing photography to breathe[cite: 27]",
-            "Predictable transparent flat pricing removing purchase anxiety[cite: 26]",
-            "Authentic macro daylight photography over glossy stock flash[cite: 25, 27]",
+            "Relaxed line spacing for smooth, comfortable reading",
+            "Open layout margins that let photography stand out",
+            "Clear, upfront flat pricing with no hidden fine print",
+            "Real daylight photos instead of staged stock photography",
           ],
           metadata: {
             accent: "yellow",
-            ruleNumber: "Rule 04",
-            principle: "Intentional Interval",
+            ruleNumber: "Item 04",
+            principle: "Open Rhythm",
           },
         },
       ],
     },
-
-    // EDUCATIONAL MODE: Section 02 (Lineage & Historical Roots of Warm Minimalism)
+    // =========================================================================
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> ORIGINS
+    // =========================================================================
     section02: {
       id: "guide",
       sectionNumber: "02",
       label: "Lineage & Roots",
-      eyebrow: "HISTORICAL ARCHAEOLOGY",
-      title: "The Origins of Warm Minimalism",
-      titleItalic: "From Folk Craft to Digital Calm",
+      eyebrow: "DESIGN HISTORY & INFLUENCES",
+      title: "Where Warm Minimalism Comes From",
+      titleItalic: "Comes From.",
       subtitle:
-        "Three design traditions that replaced sterile tech boxes with human warmth.",
+        "Three design movements that replaced cold, clinical boxes with human comfort.",
       description:
-        "Warm Organic Minimalism emerged from the convergence of Japanese folk craft, Scandinavian organic functionalism, and independent print publishing. It rejects clinical gray dashboards in favor of tactile surfaces, intentional negative space, and domestic comfort[cite: 35].",
-      badge: "3-Beat Historical Breakdown",
-      body: "References: Kenya Hara's 'White', Sōetsu Yanagi's 'The Unknown Craftsman', and Alvar Aalto Foundation archives[cite: 35].",
+        "Warm Organic Minimalism combines Japanese folk craft, Scandinavian furniture design, and modern independent magazines. Instead of treating a screen like a cold digital tool, it borrows textures, soft edges, and open space to make websites feel as welcoming as a quiet home.",
+      badge: "Historical Roots",
+      body: "How physical craft traditions shaped a calmer, more approachable way to build websites.",
       primaryAction: {
-        label: "Explore Research Sources",
+        label: "CHEAT SHEET",
         href: "#curriculum",
       },
       items: [
         {
           id: "root-mingei",
-          title: "Japanese Ma (間) & Mingei (民藝)",
-          subtitle: "1920s // Intentional Emptiness & Everyday Craft",
-          eyebrow: "ROOT 01",
+          title: "Japanese Folk Craft & Open Space",
+          subtitle: "1920s // Practical Beauty & Breathing Room",
+          eyebrow: "INFLUENCE 01",
           badge: "Japan 1920s",
           status: "Craft Philosophy",
           tags: ["pink", "Folk Craft"],
           description:
-            "Founded by thinker Sōetsu Yanagi, the Mingei movement celebrated the unpretentious beauty of everyday handmade utilitarian objects[cite: 35]. Paired with the concept of Ma (intentional emptiness), space is treated as an active emotional element rather than a void to fill with UI clutter[cite: 35].",
-          body: "Principle: Restraint honors the visitor's attention by eliminating aggressive visual noise[cite: 35].",
+            "The Japanese Mingei movement focused on the simple, unpretentious beauty of everyday handmade tools. Paired with the concept of Ma (intentional empty space), it treats breathing room as a natural design element rather than an empty gap that needs to be crammed with buttons.",
+          body: "Leaving open space respects the visitor's attention by cutting out visual noise.",
           features: [
-            "Uncluttered negative space allowing typography to breathe[cite: 35]",
-            "Reverence for natural textures, washi paper, and ceramics[cite: 35]",
-            "Absence of urgent promotional badges and flashing banners[cite: 35]",
-            "Vertical Japanese typographic rhythms honoring classical layout[cite: 35]",
+            "Generous breathing room so photos and text never feel crowded",
+            "Appreciation for natural textures like washi paper, wood, and clay",
+            "No aggressive popups, flashing banners, or pushy sales alerts",
+            "Balanced, upright text pacing that feels relaxed and orderly",
           ],
           metadata: {
             accent: "pink",
             stepNumber: "01",
             era: "1920s Japan",
-            source: "Sōetsu Yanagi & Kenya Hara[cite: 35]",
+            source: "Mingei & Japanese Aesthetics",
           },
         },
         {
           id: "root-scandinavian",
-          title: "Scandinavian Organic Modernism",
-          subtitle: "1930s–1950s // Humanist Bent Wood & Soft Radii",
-          eyebrow: "ROOT 02",
+          title: "Scandinavian Organic Shapes",
+          subtitle: "1930s–1950s // Bent Wood & Humanist Curves",
+          eyebrow: "INFLUENCE 02",
           badge: "Nordic 1930s",
-          status: "Material Modernism",
-          tags: ["green", "Humanist Form"],
+          status: "Furniture Design",
+          tags: ["green", "Organic Form"],
           description:
-            "Architect Alvar Aalto rejected cold industrial tubular steel because it made sanatorium patients feel institutionalized[cite: 35]. By bending birch wood using steam, he proved that warm natural materials and soft radii make humans feel welcomed into a home sanctuary[cite: 35].",
-          body: "Principle: Interfaces should invite gentle touch rather than impose sharp mechanical edges[cite: 35].",
+            "Pioneering Finnish designer Alvar Aalto avoided cold metal furniture because he felt it made people feel like they were sitting in a hospital. By bending birch wood into gentle curves, he showed that natural materials and rounded edges instantly make a space feel warmer and more inviting.",
+          body: "Buttons and cards should feel comfortable and natural to tap, not sharp and rigid.",
           features: [
-            "Replacing sharp 90-degree corners with relaxed curves and pill radii[cite: 35]",
-            "Natural wood, linen, and clay color tokens over cold tech grays[cite: 35]",
-            "Ergonomic, touch-friendly interactive targets designed for human hands[cite: 35]",
-            "Soft organic accents and hand-drawn curves that humanize digital space[cite: 35]",
+            "Swapping sharp 90-degree corners for soft rounded cards and pill buttons",
+            "Natural linen, wood, and warm clay tones instead of sterile tech grays",
+            "Generous button sizes designed for comfortable tapping on mobile",
+            "Gentle, organic outlines that make digital screens feel tactile",
           ],
           metadata: {
             accent: "green",
             stepNumber: "02",
             era: "1930s–1950s Scandinavia",
-            source: "Alvar Aalto Foundation Archives[cite: 35]",
+            source: "Nordic Modernism",
           },
         },
         {
           id: "root-kinfolk",
-          title: "The Indie Print Editorial Shift",
-          subtitle: "2010s // The Pushback Against Flat Tech UI",
-          eyebrow: "ROOT 03",
+          title: "The Indie Magazine Revival",
+          subtitle: "2010s // The Pushback Against Flat Tech Apps",
+          eyebrow: "INFLUENCE 03",
           badge: "Print 2010s",
-          status: "Editorial Modernism",
-          tags: ["orange", "Editorial Shift"],
+          status: "Editorial Print",
+          tags: ["orange", "Print Revival"],
           description:
-            "In the 2010s, independent periodicals like Kinfolk rebelled against slick, glossy Silicon Valley flat design[cite: 35]. They reintroduced matte paper textures, natural window daylight, botanical ceramics, and calm serif type pairings into modern visual culture[cite: 32, 35].",
-          body: "Principle: A digital layout can evoke the physical intimacy of reading a book by a sunny window[cite: 35].",
+            "In the 2010s, independent lifestyle magazines pushed back against the sterile, hyper-glossy look of Silicon Valley apps. They brought back matte paper finishes, natural window sunlight, earthy ceramics, and relaxed serif fonts, proving that digital media could feel quiet and thoughtful.",
+          body: "A web page can capture the calm, relaxed feel of reading a good book on a Sunday afternoon.",
           features: [
-            "Tactile SVG procedural paper noise applied to neutral canvas backgrounds[cite: 35]",
-            "Classical Mincho and Garamond serifs scaled with generous line-height[cite: 35]",
-            "Diffuse natural sunlight photography without harsh studio flashes[cite: 35]",
-            "Quiet, confident pacing that builds trust through understated elegance[cite: 35]",
+            "Subtle paper texture that gives flat screens an organic, tactile feel",
+            "Warm, readable serif headlines with comfortable line spacing",
+            "Real daytime photos taken in natural light instead of studio flash",
+            "An unhurried pace that builds trust through quiet, clear details",
           ],
           metadata: {
             accent: "orange",
             stepNumber: "03",
             era: "2010s Independent Print",
-            source: "Editorial Specimen Archives[cite: 35]",
+            source: "Editorial Print Culture",
           },
         },
       ],
     },
 
     // =============================================================================
-    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 03: ARTISAN TRUST
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 03: CONVERSION & COMMERCIAL STRATEGY
     // =============================================================================
     section03: {
       id: "about",
       sectionNumber: "03",
-      label: "Artisan Profile & Trust",
-      eyebrow: "03 // ARTISAN PROFILE",
-      title: "The Solo Artisan Atelier",
-      titleItalic: "Humanizing Digital Trust",
-      subtitle: "The 4 Vectors of Solo Practitioner Authority",
+      label: "Conversion & Commercial Strategy",
+      eyebrow: "03 // WHY IT CONVERTS",
+      title: "Designing for Trust, Not Just Aesthetics.",
+      titleItalic: "Not Just Aesthetics.",
+      subtitle:
+        "The 4 business choices that turn hesitant visitors into paying clients.",
       description:
-        "For independent home-based studios, visitors need to connect with the human behind the craft. This section establishes emotional rapport, verifiable technical credentials, physical space clarity, and artistic philosophy to dissolve first-time booking hesitation[cite: 9, 11].",
-      badge: "Artisan Trust Architecture",
-      body: "Principle: Combining approachable personal storytelling with verified formal licensing builds faster psychological safety than generic corporate branding[cite: 9, 11].",
+        "Visiting an independent home studio for the first time takes far more trust than walking into a commercial high-street chain. This section breaks down how clear information, real photos, and predictable flat pricing eliminate hesitation before a customer ever sends a message.",
+      badge: "Conversion & Business Strategy",
+      body: "Core takeaway: People do not book because a site looks pretty; they book because the site answers their practical worries about money, location, and safety right away.",
       primaryAction: {
-        label: "Inspect Trust Mechanics",
+        label: "Inspect Booking Strategy",
         href: "#booking",
       },
       items: [
         {
           id: "about-profile",
-          title: "The Maker Behind the Screen",
-          subtitle: "Personal Narrative & Tone of Voice",
+          title: "A Face Behind the Counter",
+          subtitle: "Lowering First-Meeting Anxiety",
           eyebrow: "01",
-          badge: "Persona Vector",
+          badge: "Personal Trust",
           description:
-            "Introduces Moe as an approachable local creator rather than an aloof luxury institution. Establishing her voice and face early lowers interpersonal social friction, assuring guests that appointments are quiet, low-pressure, and conversational[cite: 9, 11].",
+            "Showing Moe's face, her friendly tone, and her personal approach makes the experience feel welcoming rather than awkward. Customers know exactly who will greet them at the door, turning a potentially intimidating residential visit into a relaxed one-on-one appointment.",
           metadata: {
             accent: "pink",
             badgeNumber: "01",
@@ -1024,12 +1033,12 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
         {
           id: "about-license",
-          title: "JNEC Grade 1 Verification",
-          subtitle: "Defeating Informal Hobbyist Skepticism",
+          title: "Proof of Formal Training",
+          subtitle: "Beating Hobbyist Skepticism",
           eyebrow: "02",
-          badge: "Credential Proof",
+          badge: "Verified Skill",
           description:
-            "The top-tier credential in Japanese nail technique. Displaying formal qualification alongside hygiene officer status provides empirical proof of anatomical expertise, directly answering the user's primary doubt: 'Is this practitioner properly trained?'[cite: 9, 11]",
+            "Independent practitioners often face skepticism about whether they are properly trained. Highlighting her top-level JNEC certification and strict sanitation practices reassures clients that their nails are in expert hands, not an uncertified hobbyist.",
           metadata: {
             accent: "orange",
             badgeNumber: "02",
@@ -1038,12 +1047,12 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
         {
           id: "about-sanctuary",
-          title: "The Domestic Sanctuary Spec",
-          subtitle: "Environmental Transparency & Comfort",
+          title: "Showing the Real Room",
+          subtitle: "Taking the Mystery Out of Arrival",
           eyebrow: "03",
-          badge: "Spatial Vector",
+          badge: "Real Atmosphere",
           description:
-            "Photographs of the cedar wood walls, natural window daylight, and indoor plants demystify the private residence. Removing visual ambiguity about where the client will sit turns the home setting from a source of anxiety into an exclusive sanctuary[cite: 9, 11].",
+            "Hiding an address behind 'DM for details' creates immediate doubt. Showing real daylight photos of the cedar wood interior, comfortable guest chair, and dedicated parking bay reassures drivers in Ishikawa that the space is safe, professional, and easy to reach.",
           metadata: {
             accent: "green",
             badgeNumber: "03",
@@ -1052,12 +1061,12 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
         {
           id: "about-kodawari",
-          title: "Artisan Kodawari & Nuance Craft",
-          subtitle: "Differentiated Technique & Nail Health",
+          title: "Zero-Surprise Flat Pricing",
+          subtitle: "Preventing Checkout Shock",
           eyebrow: "04",
-          badge: "Craft Philosophy",
+          badge: "Clear Value",
           description:
-            "Highlights non-sanding ParaGel, organic water cuticle prep, and custom nuanced color-mixing. Articulating Moe's specific technical boundaries positions the service around nail plate longevity and understated daily elegance rather than speed or volume[cite: 9, 11].",
+            "Commercial salon apps often hide extra fees for prep, nail removal, or single-finger art. Setting clear, all-inclusive flat rates with exact appointment durations builds trust instantly and helps clients pick a service without worrying about surprise upcharges.",
           metadata: {
             accent: "yellow",
             badgeNumber: "04",
@@ -1066,234 +1075,287 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
       ],
     },
-
     // =============================================================================
-    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 04: APPLICATION BOUNDARIES
+    // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 04: WHEN TO USE VS. AVOID
     // =============================================================================
     section04: {
       id: "gallery",
       sectionNumber: "04",
-      label: "Application Boundaries",
-      eyebrow: "04 // APPLICATION RULES",
-      title: "When to Use vs. When to Avoid",
-      titleItalic: "Contextual Design Viability",
-      subtitle:
-        "Analyzing where warm organic minimalism succeeds and where it fails[cite: 19].",
+      label: "Application Matrix",
+      eyebrow: "WHEN TO USE IT",
+      title: "Where It Works,",
+      titleItalic: "and where it fails.",
+      subtitle: "Style should match what your user is trying to get done.",
       description:
-        "Aesthetic systems must align with functional constraints and cognitive task goals. Warm Organic Minimalism prioritizes domestic intimacy, low optical fatigue, and interpersonal trust over high-density data parsing[cite: 19].",
-      badge: "8 Viability Criteria",
-      body: "Principle: Restraint and tactile surfaces comfort the visitor, but dense transactional utilities require higher border structure[cite: 19].",
+        "Warm Organic Minimalism is built for calm, high-trust spaces where people want to feel comfortable and unhurried. It works wonders for independent creators and wellness brands, but breaks down completely when applied to data-heavy software or discount stores.",
+      badge: "8 Practical Scenarios",
+      body: "Rule of thumb: If your visitor is relaxing, browsing, or building personal trust, use it. If they are in a rush, tracking live data, or managing complex tools, skip it.",
       primaryAction: {
-        label: "Explore Research Matrix",
-        href: "#curriculum",
+        label: "Jump to Booking Study",
+        href: "#booking",
       },
       items: [
         {
-          id: "edu-app-01",
-          title: "Private Studios & Solo Artisans",
-          subtitle: "Independent Creators & Ateliers",
+          id: "app-01-studios",
+          title: "Private Studios & Solo Makers",
+          subtitle: "1-on-1 Services & Ateliers",
           eyebrow: "01",
-          badge: "High Fit",
-          status: "Recommended[cite: 19]",
+          badge: "When to Use",
+          status: "Recommended",
           tags: ["green", "Best Fit"],
+          description:
+            "Independent nail artists, ceramicists, tailors, and private consultants. The warm tones and soft edges make a small business feel personal, established, and welcoming.",
+          features: [
+            "Lowers anxiety for first-time visitors entering a private space",
+            "Makes 1-on-1 appointments feel like an exclusive retreat",
+            "Allows close-up craft photography to take center stage",
+          ],
           metadata: {
             accent: "green",
-            course: "Artisan Trust Architecture",
+            course: "Personal Craft",
             image:
-              "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?q=80&w=900&auto=format&fit=crop", // Ceramic potter hands shaping clay
           },
         },
         {
-          id: "edu-app-02",
-          title: "Mindful Hospitality & Tea Salons",
-          subtitle: "Day Spas, Cafes & Bathhouses",
+          id: "app-02-wellness",
+          title: "Mindful Hospitality & Cafes",
+          subtitle: "Tea Rooms, Day Spas & Bakeries",
           eyebrow: "02",
-          badge: "High Fit",
-          status: "Recommended[cite: 19]",
+          badge: "When to Use",
+          status: "Recommended",
+          tags: ["green", "Best Fit"],
+          description:
+            "Calm neighborhood cafes, independent bakeries, and day spas. Linen backgrounds and warm lighting give visitors a taste of the peaceful atmosphere before they arrive.",
+          features: [
+            "Translates physical wood and linen interiors directly onto the screen",
+            "Eliminates aggressive popups so browsing feels relaxing",
+            "Shows off simple, high-quality ingredients and quiet spaces",
+          ],
+          metadata: {
+            accent: "green",
+            course: "Hospitality",
+            image:
+              "https://plus.unsplash.com/premium_photo-1664970900025-1e3099ca757a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", // Warm minimal sunlit coffee shop counter
+          },
+        },
+        {
+          id: "app-03-goods",
+          title: "Small-Batch Handcrafted Goods",
+          subtitle: "Clean Skincare & Natural Ceramics",
+          eyebrow: "03",
+          badge: "When to Use",
+          status: "Recommended",
           tags: ["orange", "Best Fit"],
+          description:
+            "Organic skincare, handmade ceramics, and ethical home goods. Soft palettes emphasize clean materials and honest production methods without flashy sales gimmicks.",
+          features: [
+            "Focuses attention on product texture rather than neon discount tags",
+            "Builds credibility for higher pricing through thoughtful craft",
+            "Keeps checkout simple, straightforward, and calm",
+          ],
           metadata: {
             accent: "orange",
-            course: "Tactile Hospitality Spec",
+            course: "Artisan Goods",
             image:
-              "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1536936812504-0e77dc3f0b40?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", // Glass dropper bottle and neutral skincare setup
           },
         },
         {
-          id: "edu-app-03",
-          title: "Sustainable & Small-Batch Goods",
-          subtitle: "Clean Skincare & Organic Ceramics",
-          eyebrow: "03",
-          badge: "High Fit",
-          status: "Recommended[cite: 19]",
-          tags: ["pink", "Best Fit"],
-          metadata: {
-            accent: "pink",
-            course: "Artisanal Retail Model",
-            image:
-              "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=900&auto=format&fit=crop",
-          },
-        },
-        {
-          id: "edu-app-04",
-          title: "Holistic Health & Movement Studios",
-          subtitle: "Yoga Ateliers & Breathwork",
+          id: "app-04-movement",
+          title: "Yoga & Movement Studios",
+          subtitle: "Pilates, Breathwork & Wellness",
           eyebrow: "04",
-          badge: "High Fit",
-          status: "Recommended[cite: 19]",
-          tags: ["yellow", "Best Fit"],
+          badge: "When to Use",
+          status: "Recommended",
+          tags: ["orange", "Best Fit"],
+          description:
+            "Intimate movement spaces and wellness practitioners. Soft rounded buttons and open layouts create an inviting atmosphere for beginners who might find traditional gyms intimidating.",
+          features: [
+            "Replaces competitive gym intensity with approachable health",
+            "Makes class schedules and instructor bios easy to read",
+            "Encourages unhurried trial bookings via simple direct messaging",
+          ],
           metadata: {
-            accent: "yellow",
-            course: "Sensory Calming Architecture",
+            accent: "orange",
+            course: "Wellness",
             image:
-              "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1593164842264-854604db2260?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", // Peaceful morning yoga pose in sunlight
           },
         },
         {
-          id: "edu-app-05",
-          title: "High-Density Data Dashboards",
-          subtitle: "Fintech, Dev Consoles & Analytics",
+          id: "app-05-dashboards",
+          title: "Data Dashboards & Analytics",
+          subtitle: "Fintech, Spreadsheets & Metrics",
           eyebrow: "05",
-          badge: "Poor Fit",
-          status: "Avoid[cite: 19]",
-          tags: ["pink", "Avoid"],
+          badge: "When to Avoid",
+          status: "Avoid",
+          tags: ["pink", "Poor Fit"],
+          description:
+            "Financial platforms, analytics consoles, and developer tools. Generous line spacing and soft linen contrast make large data tables nearly impossible to scan quickly.",
+          features: [
+            "Wastes valuable screen real estate needed for dense tables",
+            "Low-contrast earth tones make data columns blur together",
+            "Rounded cards add unnecessary visual padding around charts",
+          ],
           metadata: {
             accent: "pink",
-            course: "Grid Density Conflict",
+            course: "Data Density",
             image:
-              "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1707762890671-52ef6d6f51e7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", // Complex digital analytics charts and numbers
           },
         },
         {
-          id: "edu-app-06",
-          title: "High-Volume Discount E-Commerce",
+          id: "app-06-discounts",
+          title: "High-Volume Discount Stores",
           subtitle: "Flash Sales & Bargain Marketplaces",
           eyebrow: "06",
-          badge: "Poor Fit",
-          status: "Avoid[cite: 19]",
-          tags: ["orange", "Avoid"],
+          badge: "When to Avoid",
+          status: "Avoid",
+          tags: ["pink", "Poor Fit"],
+          description:
+            "Clearance outlets, wholesale stores, and impulse buy apps. These businesses rely on high-energy urgency, countdown timers, and bold price cuts that clash with a calm aesthetic.",
+          features: [
+            "Soft earth tones cannot create purchase urgency or FOMO",
+            "Gentle layouts slow down impulse buyers looking for quick deals",
+            "Muted badges hide discount percentages instead of highlighting them",
+          ],
           metadata: {
-            accent: "orange",
-            course: "Urgency Incompatibility",
+            accent: "pink",
+            course: "Urgency Sales",
             image:
-              "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1526178613552-2b45c6c302f0?q=80&w=900&auto=format&fit=crop", // Bright red SALE discount signs in retail racks
           },
         },
         {
-          id: "edu-app-07",
-          title: "Fast-Paced Action & Competitive Gaming",
-          subtitle: "Esports, FPS Hubs & Neon Arenas",
+          id: "app-07-gaming",
+          title: "Gaming & Competitive Sports",
+          subtitle: "Esports, Streaming & Gaming Hubs",
           eyebrow: "07",
-          badge: "Poor Fit",
-          status: "Avoid[cite: 19]",
-          tags: ["green", "Avoid"],
-          metadata: {
-            accent: "green",
-            course: "Pacing & Contrast Friction",
-            image:
-              "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=900&auto=format&fit=crop",
-          },
-        },
-        {
-          id: "edu-app-08",
-          title: "Enterprise ERP & Logistics Suites",
-          subtitle: "Multi-Tier Tabular Workspaces",
-          eyebrow: "08",
-          badge: "Poor Fit",
-          status: "Avoid[cite: 19]",
-          tags: ["yellow", "Avoid"],
+          badge: "When to Avoid",
+          status: "Avoid",
+          tags: ["yellow", "Poor Fit"],
+          description:
+            "Competitive gaming portals, hardware shops, and streaming overlays. The tranquil linen palette drains the kinetic, high-octane excitement users expect from gaming platforms.",
+          features: [
+            "Earthy tones feel completely out of place in dark digital gaming setups",
+            "Soft transitions feel sluggish compared to instant mechanical snap",
+            "Pill buttons lack the sharp, technical edge gamers gravitate toward",
+          ],
           metadata: {
             accent: "yellow",
-            course: "Information Density Limits",
+            course: "High Energy",
             image:
-              "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=900&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=900&auto=format&fit=crop", // Neon backlit mechanical keyboard and gaming setup
+          },
+        },
+        {
+          id: "app-08-utilities",
+          title: "Transit & Emergency Services",
+          subtitle: "Train Timetables & Urgent Portals",
+          eyebrow: "08",
+          badge: "When to Avoid",
+          status: "Avoid",
+          tags: ["yellow", "Poor Fit"],
+          description:
+            "Public transit trackers, flight boards, and medical utility portals. When someone is catching a train in direct sunlight, they need stark high-contrast text, not warm aesthetic subtleties.",
+          features: [
+            "Soft off-white linen washes out outdoors under bright direct sun",
+            "Editorial serifs take longer to read at a hurried glance",
+            "Deliberate white space forces extra scrolling during emergencies",
+          ],
+          metadata: {
+            accent: "yellow",
+            course: "Public Utility",
+            image:
+              "https://images.unsplash.com/photo-1619025873875-59dfdd2bbbd6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", // Subway platform transit signage and rapid train
           },
         },
       ],
     },
-
     // =============================================================================
     // 03. EDUCATIONAL CURRICULUM (ENGLISH) -> SECTION 05: FRONT-END CHEAT SHEET
     // =============================================================================
     section05: {
       id: "booking",
       sectionNumber: "05",
-      label: "Implementation Cheat Sheet",
-      eyebrow: "05 // FRONT-END CHEAT SHEET",
-      title: "Front-End Implementation & Tokens",
-      titleItalic: "Technical Architecture Reference",
+      label: "Front-End Cheat Sheet",
+      eyebrow: "05 // QUICK CHEAT SHEET",
+      title: "Design Tokens &",
+      titleItalic: "CSS Setup.",
       subtitle:
-        "Production tokens, font metrics, and interaction curves ready for copy-paste[cite: 31].",
+        "The core tokens, type pairings, and curves used to build this look.",
       description:
-        "A complete reference manual of CSS custom properties, optical typography pairings, and micro-interaction curves establishing Warm Organic Minimalism[cite: 31]. All tokens can be copied directly into modern front-end design systems[cite: 31].",
-      badge: "Design Token Reference",
-      body: "Reference: Derived from Scandinavian bent-wood ergonomics and Japanese Ma spacing disciplines[cite: 31].",
+        "These are the practical CSS variables, font rules, and spacing tokens used throughout this design. You do not need a massive framework to get this feel; these basic building blocks are what give the site its warm, tactile finish.",
+      badge: "Production Cheat Sheet",
+      body: "Copy what you need. These tokens keep spacing, color contrast, and rounded shapes consistent across the whole page.",
       primaryAction: {
-        label: "Copy Design System Tokens",
+        label: "Copy CSS Tokens",
         href: "#booking",
       },
       items: [
         {
           id: "tokens-palette",
-          title: "Color Palette & Canvas Tokens",
-          subtitle: "Warm Linen Substrate & 4 Mid-Tone Accents[cite: 31, 32]",
+          title: "Base Canvas & Accent Colors",
+          subtitle: "Warm Linen Base & 4 Earthy Accents",
           eyebrow: "TOKEN GROUP 01",
-          badge: "CSS Variables",
-          status: "Production Ready",
-          tags: ["pink", "Color Tokens"],
+          badge: "Colors",
+          status: "Palette Tokens",
+          tags: ["pink", "Colors"],
           description:
-            "Substitutes harsh digital white (#FFF) with natural warm linen (#FBF8F4) and pure black (#000) with roasted espresso (#2D2724)[cite: 31, 32].",
+            "Replaces glaring white backgrounds with a gentle linen tone, and swaps harsh pitch black text for a soft espresso brown.",
           features: [
-            "--color-bg: #FBF8F4 (Warm Linen Base)[cite: 31, 32]",
-            "--color-surface: #F4ECE1 (Soft Clay / Wood)[cite: 31, 32]",
-            "--color-text: #2D2724 (Roasted Espresso)[cite: 31, 32]",
-            "--accent-pink: #DE8698 | --accent-yellow: #E5AC44[cite: 31, 32]",
-            "--accent-orange: #E08568 | --accent-green: #7E9677[cite: 31, 32]",
+            "--color-bg: #FBF8F4 (Warm Linen Background)",
+            "--color-surface: #F4ECE1 (Soft Clay / Wood Accent)",
+            "--color-text: #2D2724 (Deep Espresso Brown Text)",
+            "--accent-pink: #DE8698 | --accent-yellow: #E5AC44",
+            "--accent-orange: #E08568 | --accent-green: #7E9677",
           ],
           metadata: {
             accent: "pink",
             tokenType: "color",
             copyPayload:
-              ":root {\n  --color-bg: #fbf8f4;\n  --color-surface: #f4ece1;\n  --color-card: #ffffff;\n  --color-border: #e8ded1;\n  --color-border-strong: #d8c7b5;\n  --color-text: #2d2724;\n  --color-text-secondary: #6e635c;\n  --color-muted: #9c8f85;\n  --accent-orange: #e08568;\n  --accent-green: #7e9677;\n  --accent-pink: rgb(222, 134, 152);\n  --accent-yellow: #e5ac44;\n}",
+              ":root {\n  --color-bg: #fbf8f4;\n  --color-surface: #f4ece1;\n  --color-card: #ffffff;\n  --color-border: #e8ded1;\n  --color-border-strong: #d8c7b5;\n  --color-text: #2d2724;\n  --color-text-secondary: #6e635c;\n  --color-muted: #9c8f85;\n  --accent-orange: #e08568;\n  --accent-green: #7e9677;\n  --accent-pink: #de8698;\n  --accent-yellow: #e5ac44;\n}",
           },
         },
         {
           id: "tokens-typography",
-          title: "Typography Scale & Lineage",
-          subtitle: "Strict 2-Family Editorial System[cite: 31, 32]",
+          title: "Type Hierarchy & Line Pacing",
+          subtitle: "Editorial Display Serif Paired with Clean Gothic",
           eyebrow: "TOKEN GROUP 02",
-          badge: "Font Pairings",
-          status: "Dual-Locale Matched",
+          badge: "Typography",
+          status: "Type Tokens",
           tags: ["orange", "Typography"],
           description:
-            "Optical line-height capping at 1.5 to eliminate vertical sprawl while maintaining relaxed editorial Mincho pacing[cite: 31, 32].",
+            "A disciplined two-family system that pairs an expressive Mincho serif for titles with a clean, high-legibility Gothic sans for details and navigation.",
           features: [
-            "Display EN: Cormorant Garamond / Display JA: Shippori Mincho[cite: 31, 32]",
-            "Body EN: Plus Jakarta Sans / Body JA: Zen Kaku Gothic New[cite: 31, 32]",
-            "Line-Height Disciplines: Tight (1.25) / Normal (1.50)[cite: 31]",
-            "Letter-Spacing: Display (-0.01em) / Vertical Editorial (0.22em)[cite: 32]",
+            "Display Serif: Shippori Mincho for calm, warm headlines",
+            "Body Sans: Zen Kaku Gothic New for crisp, readable UI copy",
+            "Line Height: Tight 1.25 for large titles and 1.50 for body paragraphs",
+            "Letter Spacing: Relaxed display titles and wide 0.22em tracking on vertical accents",
           ],
           metadata: {
             accent: "orange",
             tokenType: "typography",
             copyPayload:
-              ":root {\n  --font-display: 'Shippori Mincho', 'Cormorant Garamond', serif;\n  --font-body: 'Zen Kaku Gothic New', 'Plus Jakarta Sans', sans-serif;\n  --line-height-tight: 1.25;\n  --line-height-normal: 1.5;\n}",
+              ":root {\n  --font-display: 'Shippori Mincho', 'Yu Mincho', serif;\n  --font-body: 'Zen Kaku Gothic New', sans-serif;\n  --line-height-tight: 1.25;\n  --line-height-normal: 1.5;\n}",
           },
         },
         {
           id: "tokens-geometry",
-          title: "Pill Geometry & Organic Radii",
-          subtitle: "Soft Humanist Contours[cite: 31, 32]",
+          title: "Soft Corners & Pill Radii",
+          subtitle: "Touch-Friendly Contours",
           eyebrow: "TOKEN GROUP 03",
-          badge: "Radius Scale",
-          status: "Touch Friendly",
+          badge: "Corner Radii",
+          status: "Shapes",
           tags: ["yellow", "Geometry"],
           description:
-            "Replaces sharp mechanical 90-degree corners with tactile curves derived from Alvar Aalto's bent wood principles[cite: 31].",
+            "Replaces sharp boxy corners with soft curves and pill shapes that look natural and feel great to tap on mobile screens.",
           features: [
-            "--radius-pill: 9999px (Interactive buttons, chips, tags)[cite: 31, 32]",
-            "--radius-lg: 18px (Structural containers and modal shells)[cite: 31, 32]",
-            "--radius-md: 12px (Nested preview media & image cards)[cite: 32]",
-            "--radius-sm: 8px (Inner chips, controls, touch targets)[cite: 32]",
+            "--radius-pill: 9999px (Buttons, badges, and status pills)",
+            "--radius-lg: 18px (Main content cards and modal boxes)",
+            "--radius-md: 12px (Nested image previews and service blocks)",
+            "--radius-sm: 8px (Small controls, tags, and icons)",
           ],
           metadata: {
             accent: "yellow",
@@ -1304,25 +1366,25 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
         {
           id: "tokens-motion",
-          title: "Easing Curves & Tactile Shadows",
-          subtitle: "Unhurried Physics Pacing[cite: 31]",
+          title: "Smooth Transitions & Soft Shadows",
+          subtitle: "Unhurried Easing & Subtle Depth",
           eyebrow: "TOKEN GROUP 04",
-          badge: "Motion Physics",
-          status: "Low Fatigue",
+          badge: "Motion",
+          status: "Transitions",
           tags: ["green", "Transitions"],
           description:
-            "Gentle ease-out deceleration curves avoiding aggressive spring bounce or disorienting digital snap[cite: 31].",
+            "Smooth hover lifts and soft warm shadows that give elements tactile depth without bouncy or distracting animations.",
           features: [
-            "--transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1)[cite: 31]",
-            "Hover Lift: translateY(-2px) to translateY(-4px)[cite: 31]",
-            "Warm Shadow: 0 4px 20px rgba(45, 39, 36, 0.03)[cite: 31]",
-            "Active Scrim: rgba(45, 39, 36, 0.55) with 6px-8px backdrop blur",
+            "--transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+            "Hover Micro-lift: translateY(-1px) to translateY(-2px)",
+            "Warm Card Shadow: Soft diffused drop shadow with warm brown undertones",
+            "Modal Backdrop: Subtle dark brown blur without completely hiding the page",
           ],
           metadata: {
             accent: "green",
             tokenType: "motion",
             copyPayload:
-              ":root {\n  --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);\n  --warm-shadow: 0 4px 20px rgba(45, 39, 36, 0.03);\n}",
+              ":root {\n  --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);\n  --line-height-tight: 1.25;\n  --line-height-normal: 1.5;\n}",
           },
         },
       ],
@@ -1333,22 +1395,22 @@ export const moesNailsMovement: DesignMovementPayload = {
     footer: {
       id: "footer",
       brand: {
-        title: "Movement 02",
+        title: "DESIGN 02",
         subtitle: "Warm Organic Minimalism Design System",
         tagline: "Tactile Editorial Architecture for Boutique Service Brands",
       },
       navigation: [
-        { label: "01 Specs & Pillars", href: "#services" },
-        { label: "02 Interaction Guide", href: "#guide" },
-        { label: "03 Artisan Trust", href: "#about" },
-        { label: "04 Style Archive", href: "#gallery" },
-        { label: "05 System Manifest", href: "#booking" },
+        { label: "01 CHARACTERISTICS", href: "#services" },
+        { label: "02 ORIGINS & PRINCIPLES", href: "#guide" },
+        { label: "03 COMMERCIAL STRATEGY", href: "#about" },
+        { label: "04 WHEN TO USE", href: "#gallery" },
+        { label: "05 CHEAT SHEET", href: "#booking" },
       ],
       curriculumRecap: [
-        "Strict 2-font system: Shippori Mincho display alongside Zen Kaku Gothic body",
-        "Subtle tactile noise overlay and 60-30-10 palette anchored on #FBF8F4",
-        "Zero-overlap mobile slide cards replacing bloated full-screen overlays",
-        "Linear anchor jumps with smooth easing and touch targets exceeding 44px",
+        "A clean two-font pairing: Shippori Mincho for warm titles and Zen Kaku Gothic for easy reading",
+        "A soft linen background (#FBF8F4) with subtle paper texture instead of harsh bright white",
+        "Smooth horizontal cards on mobile that let you browse without clunky full-screen popups",
+        "Effortless page navigation with gentle scrolling and large, thumb-friendly tap targets",
       ],
       citations: [
         {
@@ -1375,7 +1437,7 @@ export const moesNailsMovement: DesignMovementPayload = {
         },
       },
       copyright:
-        "Movement 02 Curriculum Spec. Built for personal study and reference.",
+        "Built as an open design case study. Feel free to inspect, adapt, and use these ideas.",
     },
   },
 
@@ -1384,42 +1446,74 @@ export const moesNailsMovement: DesignMovementPayload = {
   // ===========================================================================
   caseStudy: {
     angle:
-      "A friendly, home-based nail salon in Hakusan designed with warm linen neutrals, pill-radius framing, and cheerful color accents, avoiding sterile tech minimalism and intimidating high-luxury tropes.",
+      "A real-world client build for an independent home nail studio in Hakusan, launching initially as a part-time weekend and evening service. Built in close collaboration with the owner from intake to launch, the site solves the primary handoff from social media discovery: visitors find her through visual Instagram posts, but land here to get clear answers on pricing, location, credibility, and booking without the clutter of a rigid backend system.",
     decisions: [
       {
-        area: "Navbar Layout & Badges",
+        area: "Frictionless LINE Booking Terminal",
         choice:
-          "Kept live studio status ('土日祝 & 平日夜 営業中') and dedicated parking visibility front and center in the navigation header.",
+          "Skipped building a heavy database or custom booking engine in favor of a direct LINE connection with pre-formatted inquiry text.",
         rationale:
-          "Solves the two primary hesitations of local automotive visitors immediately: when the studio is open and where to park.",
+          "Because the studio is opening with weekend and evening slots, a multi-step booking system would add maintenance overhead and user friction. LINE allows clients to tap once, paste their preferred timing, and share reference photos directly in chat.",
       },
       {
-        area: "Direct LINE Primary CTA",
+        area: "Information Density vs. Warm Minimalism",
         choice:
-          "Integrated LINE directly into the global header instead of an external calendar or multi-step checkout form.",
+          "Structured content into interactive tabs, expandable accordions, and subtle visual indicators rather than long walls of text.",
         rationale:
-          "Leverages the universal Japanese messaging standard, allowing direct 1-on-1 photo sharing for custom nail references.",
+          "Minimalism easily fails when a business must share real logistics like pricing, prep, and parking. Breaking dense information into clear, expandable modules preserves breathing room while ensuring practical details remain fast to find.",
+      },
+      {
+        area: "Japanese Typography & Vertical Rhythm",
+        choice:
+          "Integrated vertical writing modes (writing-mode: vertical-rl) for key Japanese accents and section spines paired with Shippori Mincho and Zen Kaku Gothic New.",
+        rationale:
+          "Honors traditional Japanese editorial pacing while maintaining strict optical sizing and line-height limits (1.25 for titles, 1.5 for body) so the layout never balloons across screen sizes.",
+      },
+      {
+        area: "Micro-Interactions & Affordance Cues",
+        choice:
+          "Added gentle hover states, soft accent glows, active pill highlights, and temporary guide cues to interactive elements.",
+        rationale:
+          "Minimal interfaces run the risk of looking flat or non-clickable. Clear, polite interactive feedback reassures users that items can be tapped, expanded, or toggled without aggressive animations.",
+      },
+      {
+        area: "GSAP Pinned Rails & Horizontal Motion",
+        choice:
+          "Used horizontal pinned scroll tracks for the trust and lineage sections, balanced by an image-forward gallery.",
+        rationale:
+          "Pacing alternates between informative structured reads and visual breathing space, letting the high-resolution nail and interior photography anchor the page without overwhelming the user.",
+      },
+      {
+        area: "Pixel-Strict Mobile Responsive Rigor",
+        choice:
+          "Locked down critical touch targets, explicit pixel constraints, and absolute positioning anchors across mobile viewports.",
+        rationale:
+          "Prevents layout jumps or unexpected wrapping when users switch orientations or browse on smaller phone screens, keeping buttons thumb-friendly and exceeding 44px.",
       },
     ],
     scrapped: [
-      "Scrapped dark-mode options early; dark themes felt clinical or nocturnal rather than inviting and sunlit.",
-      "Scrapped autoplay ambient audio to maintain quiet, low-friction mobile browsing during transit.",
+      "Scrapped a full-fledged calendar booking database; manual scheduling via direct LINE chat fits part-time launch hours far better and allows personal client communication from day one.",
     ],
     takeaway:
-      "Warm organic minimalism relies on subtle contrast, natural daylight tones, and transparent pricing to turn private residential spaces into trusted sanctuaries.",
+      "Good minimalism does not mean withholding practical facts. By pairing warm textures and unhurried editorial pacing with transparent pricing, parking guidance, and one-tap messaging, a personal home studio achieves genuine commercial trust.",
     hypothesis: {
       primaryGoal:
-        "Eliminate first-time booking anxiety and turn local mobile visits into direct LINE consultation inquiries.",
+        "Bridge the gap between casual Instagram photo discovery and real, confident appointment inquiries for a new private residential salon.",
       signals: [
         {
-          vector: "Arrival Certainty",
+          vector: "Zero Pricing & Service Doubts",
           expectedOutcome:
-            "Dedicated parking badges and arrival steps reduce hesitation for drivers in Hakusan and Kanazawa.",
+            "Flat-rate pricing cards with exact durations (e.g. 90 min) and clear inclusions eliminate hesitation around surprise salon upcharges.",
         },
         {
-          vector: "Zero Pricing Confusion",
+          vector: "Arrival & Parking Certainty",
           expectedOutcome:
-            "Flat-rate cards including care and removal prevent surprise upcharges and cart abandonment.",
+            "Prominently displaying dedicated parking bay details and station proximity removes the common anxiety of driving to a private residential address.",
+        },
+        {
+          vector: "High-Intent Chat Conversion",
+          expectedOutcome:
+            "One-tap LINE buttons with pre-filled session templates make reaching out feel low-pressure, resulting in higher inquiry-to-booking rates.",
         },
       ],
     },

@@ -218,7 +218,7 @@ onBeforeUnmount(() => gsapCtx?.revert());
         <div class="heading-right-flank">
           <div class="vertical-eyebrow-spine">
             <span class="vertical-eyebrow-text font-display vertical-text">
-              {{ isEdu ? "CURRICULUM SPEC" : "施術帖・料金" }}
+              {{ isEdu ? "INFO" : "施術帖・料金" }}
             </span>
           </div>
         </div>
@@ -331,9 +331,6 @@ onBeforeUnmount(() => gsapCtx?.revert());
 
             <!-- Checklist with Minimalist Bullets/Dots -->
             <div v-if="activeItem.features?.length" class="feature-includes">
-              <span class="includes-label eyebrow-text text-muted">
-                コースに含まれるケア内容
-              </span>
               <ul class="includes-list font-body caption-text">
                 <li v-for="(feat, fIdx) in activeItem.features" :key="fIdx">
                   <span class="feature-dot" aria-hidden="true"></span>

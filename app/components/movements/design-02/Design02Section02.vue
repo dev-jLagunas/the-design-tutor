@@ -23,12 +23,9 @@ const guideImages: Record<string, string> = {
   "step-arrival": "/images/design02/design02-sect02-img02.webp",
   "step-sanctuary": "/images/design02/design02-sect02-img03.webp",
   // Edu mode keys
-  "root-mingei":
-    "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=900&auto=format&fit=crop",
-  "root-scandinavian":
-    "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=900&auto=format&fit=crop",
-  "root-kinfolk":
-    "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=900&auto=format&fit=crop",
+  "root-mingei": "/images/design02/design02-sect02-img01.webp",
+  "root-scandinavian": "/images/design02/design02-sect02-img02.webp",
+  "root-kinfolk": "/images/design02/design02-sect02-img03.webp",
 };
 
 const sectionRef = ref<HTMLElement | null>(null);
@@ -270,7 +267,7 @@ const scrollToBooking = (href?: string) => {
         <div class="heading-right-flank d-desktop-only">
           <div class="vertical-eyebrow-spine">
             <span class="vertical-eyebrow-text font-display vertical-text">
-              {{ isEdu ? "HISTORICAL ARCHAEOLOGY" : "初訪案内・手順帖" }}
+              {{ isEdu ? "ORIGINS" : "初訪案内・手順帖" }}
             </span>
           </div>
         </div>

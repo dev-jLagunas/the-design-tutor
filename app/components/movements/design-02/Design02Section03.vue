@@ -32,13 +32,11 @@ const trustImages: Record<string, string> = {
 
   // 2. License / Certification Proof
   "about-license": "/images/design02/design02-sect03-img-1.webp",
-  "trust-hygiene":
-    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop",
+  "trust-hygiene": "/images/design02/design02-moe-main-pic.webp",
 
   // 3. Sunny Room / Private Sanctuary
   "about-sanctuary": "/images/design02/design02-sect03-img-2.webp",
-  "trust-paragel":
-    "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop",
+  "trust-paragel": "/images/design02/design02-sect03-img-2.webp",
 
   // 4. Artisan Kodawari / Nuance Pigments
   "about-kodawari": "/images/design02/design02-sect03-img-3.webp",
@@ -246,7 +244,7 @@ onBeforeUnmount(() => gsapCtx?.revert());
         <div class="heading-right-flank d-desktop-only">
           <div class="vertical-eyebrow-spine">
             <span class="vertical-eyebrow-text font-display vertical-text">
-              {{ isEdu ? "ARTISAN PROFILE" : "技術資格・衛生規律" }}
+              {{ isEdu ? "TRUST" : "技術資格・衛生規律" }}
             </span>
           </div>
         </div>

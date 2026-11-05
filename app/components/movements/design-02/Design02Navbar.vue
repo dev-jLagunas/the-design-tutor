@@ -84,7 +84,7 @@ const scrollToSection = (href?: string) => {
           rel="noopener noreferrer"
           class="info-map-link btn-tertiary"
         >
-          <span>白山市徳丸町 (松任駅 車2分)</span>
+          <span>白山市徳丸町 (松任駅 車7分)</span>
           <Icon name="lucide:arrow-up-right" class="external-icon" />
         </a>
       </div>
