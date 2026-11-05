@@ -214,10 +214,10 @@ onBeforeUnmount(() => {
                 <span class="status-text">
                   {{
                     isEducational
-                      ? `RULE // 0${idx + 1}`
+                      ? `RULE  0${idx + 1}`
                       : idx === 3
-                        ? "LAST BAKE SOLD"
-                        : "IN OVEN ROTATION"
+                        ? "SOLD OUT"
+                        : "AVAILABLE"
                   }}
                 </span>
               </span>

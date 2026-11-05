@@ -23,9 +23,9 @@ const steps = [
   {
     num: "1",
     label: "WHAT IS THIS PLATFORM?",
-    category: "Living Websites, Not Static Mockups",
+    category: "Living and Interactive Website Mockups",
     icon: "lucide:layers",
-    desc: "A hands-on gallery breaking down distinct visual design styles through complete, production-ready landing pages. Every project explores a unique aesthetic pairing, letting you inspect real code, layout systems, and responsive hierarchy directly in the browser.",
+    desc: "An interactive case study platform that breaks down distinct design styles through living landing pages. Instead of viewing static mockups, you explore fully built websites in real time while dissecting the design theory, layout rules, and technical decisions behind them.",
     colorTheme: "card-gold",
   },
   {

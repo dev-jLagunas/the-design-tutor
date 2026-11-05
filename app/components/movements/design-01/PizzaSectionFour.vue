@@ -2,6 +2,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 
+defineProps<{
+  isEducational?: boolean;
+}>();
+
 // 8 Curated Placeholders for the nocturnal gallery
 const galleryImages = [
   {
@@ -245,8 +249,14 @@ onBeforeUnmount(() => {
       <div class="center-content-lockup">
         <!-- Deep Dish, By The Slice typography matching SectionZero Hero -->
         <h2 class="hero-headline font-display floating-bounce">
-          <span class="title-roman">DEEP DISH,</span>
-          <em class="title-italic">BY THE SLICE.</em>
+          <template v-if="isEducational">
+            <span class="title-roman">A MIX OF</span>
+            <em class="title-italic">POLISH & EDGE.</em>
+          </template>
+          <template v-else>
+            <span class="title-roman">DEEP DISH,</span>
+            <em class="title-italic">BY THE SLICE.</em>
+          </template>
         </h2>
       </div>
 

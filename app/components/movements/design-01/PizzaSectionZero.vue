@@ -1,4 +1,3 @@
-<!-- components/movements/design-01/pizza-section0.vue -->
 <script setup lang="ts">
 import {
   ref,

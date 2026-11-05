@@ -341,7 +341,7 @@ export const editorialPizzaMovement: MovementDefinition = {
       title: "Good records,",
       titleHighlight: "cold drinks, and hot pizza.",
       subtitle:
-        "We set this place up to be more than just a quick bite—it's a relaxed late-night bar where you can have a drink and listen to great music.",
+        "We set this place up to be more than just a quick bite. It's a relaxed late-night bar where you can have a drink and listen to great music.",
       leadCopy:
         "When we renovated the shop, we kept things simple and raw: poured concrete floors, warm dim lighting, and a long brushed steel counter with two turntables right behind the bar.",
       vibePillars: [
@@ -350,7 +350,7 @@ export const editorialPizzaMovement: MovementDefinition = {
           label: "ON THE DECKS",
           title: "All Vinyl, All Night",
           description:
-            "No streaming playlists or random ads. We spin actual records from open to close—mostly classic jazz funk, dub, and late-night electronic grooves kept at a volume where you can still talk.",
+            "No streaming playlists or random ads. We spin actual records from open to close. Mostly classic jazz funk, dub, and late-night electronic grooves kept at a volume where you can still talk.",
         },
         {
           index: "02",
@@ -418,7 +418,7 @@ export const editorialPizzaMovement: MovementDefinition = {
         headline: "2-21-12 Katamachi, Kanazawa, Ishikawa 920-0981",
         subheadline: "Directly behind the central Katamachi Scramble",
         codeLines: [
-          "SERVICE HOURS: Wednesday – Monday // 18:00 – 02:00",
+          "SERVICE HOURS: Wednesday – Monday | 18:00 – 02:00",
           "REGULAR CLOSING: Tuesdays (Deep clean & pan seasoning)",
           "PAYMENT: Cash, Visa/Mastercard/Amex, Apple Pay, IC Transit",
           "STATUS: Walk ins Welcome",
@@ -475,7 +475,7 @@ export const editorialPizzaMovement: MovementDefinition = {
     navbar: {
       brandMark: "EDITORIAL NOIR",
       subBrandMark: "SPEC-003 // VERIFIED ACADEMIC STANDARD",
-      statusBadge: "6-BEAT BREAKDOWN",
+      statusBadge: "6-BEAT BREAKDOWN BELOW",
       navItems: [
         {
           label: "CHARACTERISTICS",
@@ -498,7 +498,7 @@ export const editorialPizzaMovement: MovementDefinition = {
           indexNumber: "04",
         },
         {
-          label: "SYSTEM ANATOMY",
+          label: "HOW TO USE",
           targetId: "#section-story",
           indexNumber: "05",
         },
@@ -566,47 +566,47 @@ export const editorialPizzaMovement: MovementDefinition = {
     section02: {
       sectionNumber: "05",
       sectionAnchorId: "section-story",
-      eyebrow: "02 // APPLICATION MATRIX",
-      title: "Strategic Selection.",
-      titleHighlight: "When to Deploy vs. Avoid.",
+      eyebrow: "WHEN TO USE IT",
+      title: "Where It Works,",
+      titleHighlight: "and where it falls apart.",
       subtitle:
-        "Design movements are strategic tools. Deploying Editorial Noir in the wrong commercial vertical damages readability and user flow.",
+        "Every design style is a tool. Editorial Noir sets a great mood, but using it in the wrong place makes a site frustrating and hard to read.",
       storyParagraphs: [
-        "Aesthetic decisions are commercial decisions. Editorial Noir intentionally creates friction, exclusivity, and cultural mood—making it powerful for experiential brands, but actively harmful for quick transactional workflows.",
-        "Rule of thumb: If your user is savoring an experience, exploring culture, or seeking atmosphere, embrace it. If your user is in a rush, stressed, or completing an operational chore, pick a different style.",
+        "Visual style should match what someone is trying to do. Editorial Noir is all about late-night energy, exclusivity, and atmosphere. That makes it great for places you visit to relax or explore, but a terrible choice for quick tasks or tools.",
+        "Rule of thumb: If visitors are here to enjoy an experience or soak in a vibe, lean into it. If they are in a hurry, managing data, or trying to get work done, pick something cleaner and simpler.",
       ],
       coreValues: [
         {
           index: "01",
-          label: "HIGH AFFINITY",
-          title: "Nightlife, Hospitality & Cultural Brands",
+          label: "BEST FIT",
+          title: "Bars, Restaurants & Boutique Brands",
           description:
-            "Cocktail bars, vinyl listening lounges, boutique late counters, and indie fashion labels. Atmospheric low-light palettes and direct-flash photography immerse users into the physical room before they step through the door.",
+            "Cocktail lounges, record bars, indie clothing brands, and intimate food spots. The dim lighting and direct flash photos pull people right into the room before they even visit.",
         },
         {
           index: "02",
-          label: "ANTI-PATTERN",
-          title: "Enterprise SaaS, Data & Complex Dashboards",
+          label: "POOR FIT",
+          title: "Dashboards, Software & Heavy Data",
           description:
-            "Avoid in high-density data environments. High-contrast Didone serifs cause optical shimmer ('dazzle') when scanning tables or numbers, and harsh 1px steel dividers add unnecessary clutter to complex workflows.",
+            "Keep this away from dashboards, spreadsheets, and tech products. Razor-thin serif letters shimmer and tire your eyes when reading small numbers, and harsh borders add too much clutter.",
         },
         {
           index: "03",
-          label: "ACCESSIBILITY RISK",
-          title: "Mass Utilities, Healthcare & Public Transit",
+          label: "AVOID",
+          title: "Public Utilities, Travel & Healthcare",
           description:
-            "Avoid where universal accessibility and rapid glanceability are non-negotiable. Low-key dark gamuts and delicate hairline serifs fail outdoors in direct sunlight and create high visual fatigue during critical tasks.",
+            "Skip this anywhere fast, clear information is critical. Dark backgrounds and fine lines wash out easily under outdoor sunlight, making quick scanning difficult when people just need answers.",
         },
       ],
       closingManifesto:
-        "Style should never fight the user's intent: use mood to build culture, never to hide basic utility.",
+        "Design should never get in the way of what someone needs. Use atmosphere to tell a story, not to hide basic facts.",
     },
 
     // --- Tier 3: Section 03 (The 4 Design System Rules) -> Mounted at PizzaSectionOne ---
     section03: {
       sectionNumber: "01",
       sectionAnchorId: "section-slices",
-      eyebrow: "01 // ANATOMY OF EDITORIAL NOIR",
+      eyebrow: "CHARACTERISTICS OF EDITORIAL NOIR",
       title: "Severe contrast,",
       titleHighlight: "unbracketed geometry.",
       subtitle:
@@ -616,7 +616,7 @@ export const editorialPizzaMovement: MovementDefinition = {
       cards: [
         {
           id: "rule-01",
-          badge: "RULE 01 // TYPE",
+          badge: "RULE 01 TYPE",
           title: "Extreme Stroke Contrast",
           subtitle: "Didone display serifs paired with utilitarian monospace",
           category: "TYPOGRAPHY",
@@ -642,7 +642,7 @@ export const editorialPizzaMovement: MovementDefinition = {
         },
         {
           id: "rule-02",
-          badge: "RULE 02 // STRUCTURE",
+          badge: "RULE 02 STRUCTURE",
           title: "1px Hairlines & 0px Radii",
           subtitle: "Strict grid dividers without rounded corners",
           category: "FRAMING",
@@ -668,7 +668,7 @@ export const editorialPizzaMovement: MovementDefinition = {
         },
         {
           id: "rule-03",
-          badge: "RULE 03 // COLOR",
+          badge: "RULE 03 COLOR",
           title: "Low-Key Smoked Canvas",
           subtitle: "Smoked charcoal, concrete, and halogen amber",
           category: "CHROMATICS",
@@ -694,7 +694,7 @@ export const editorialPizzaMovement: MovementDefinition = {
         },
         {
           id: "rule-04",
-          badge: "RULE 04 // LIGHT",
+          badge: "RULE 04 LIGHT",
           title: "Direct-Flash Photography",
           subtitle: "Harsh chiaroscuro and authentic night-owl scenes",
           category: "IMAGERY",
@@ -731,47 +731,46 @@ export const editorialPizzaMovement: MovementDefinition = {
     section04: {
       sectionNumber: "03",
       sectionAnchorId: "section-sound",
-      eyebrow: "HISTORICAL ARCHAEOLOGY // ARCHIVAL ROOTS",
+      eyebrow: "DESIGN HISTORY & INFLUENCES",
       title: "From 18th-Century Paris,",
-      titleHighlight: "to Soho Basements.",
+      titleHighlight: "to Late-Night Soho Bars.",
       subtitle:
-        "How Enlightenment typographic rigor was stripped of classicism by late-20th-century nocturnal countercultures to forge modern Editorial Noir.",
+        "How classical luxury typography collided with gritty underground music culture to create modern Editorial Noir.",
       leadCopy:
-        "The movement survives on friction: merging the royal elegance of Giambattista Bodoni and Firmin Didot with raw newsprint, direct-flash 35mm club photography, and industrial zero-radius framing.",
+        "Editorial Noir is built on contrast: pairing the sharp, elegant serifs of high-fashion print with direct-flash club photography, stark black backgrounds, and raw grids.",
       vibePillars: [
         {
           index: "01",
-          label: "TYPOGRAPHIC ORIGIN",
-          title: "The Didone Rationalism (1788)",
+          label: "THE TYPE STYLE",
+          title: "Extreme Contrast Serifs (Late 1700s)",
           description:
-            "Designers discarded humanist calligraphic serifs for unbracketed hairlines and heavy vertical stems, creating the high-contrast luxury silhouette that defines modern display scale.",
+            "Designers like Bodoni and Didot replaced soft handwritten letterforms with razor-thin horizontal lines and heavy vertical stems, creating the dramatic headline look still used by luxury brands today.",
         },
         {
           index: "02",
-          label: "EDITORIAL PACING",
-          title: "Brodovitch & White Space (1940s)",
+          label: "MAGAZINE PACING",
+          title: "Dynamic Layouts & White Space (1940s)",
           description:
-            "Alexey Brodovitch pioneered asymmetric column tension and cinematic contrast in print, setting severe Didone typography alongside full-bleed chiaroscuro photography.",
+            "Art director Alexey Brodovitch broke the mold of rigid columns in print, mixing massive scale shifts, dramatic shadows, and generous breathing room to make pages feel like film scenes.",
         },
         {
           index: "03",
-          label: "UNDERGROUND NOIR",
-          title: "Soho Indie Zines & Flash (1970s)",
+          label: "AFTER-HOURS ENERGY",
+          title: "Punk Zines & Flash Photos (1970s)",
           description:
-            "Post-punk publications paired high-fashion typefaces with raw point-and-shoot flash photos, establishing the high-low aesthetic tension of nocturnal luxury.",
+            "Independent indie zines stripped away the polish by throwing refined serif headlines right next to grainy, harsh flash photography, establishing a moody late-night aesthetic.",
         },
       ],
       media: {
         src: "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1200&q=80",
         alt: "Vintage letterpress metal type blocks laid out in an archival drawer",
         caption:
-          "Cast metal type blocks showing high-contrast modern letterforms.",
+          "Traditional metal type blocks showing high-contrast display letterforms.",
         badge: "ARCHIVAL PRINT",
       },
       footerNote:
-        "Rule of thumb: Didone display strokes shimmer and vanish below 24px ('dazzle'). Use them strictly for display scales and counterbalance with monospace metadata.",
+        "Pro tip: High-contrast serif headlines become hard to read at small sizes because the thin strokes disappear. Keep them big for titles, and pair them with simple monospace or sans-serif fonts for details.",
     },
-
     // --- Tier 5: Section 05 (Implementation Cheat Sheet) -> Mounted at PizzaSectionTwo ---
     section05: {
       sectionNumber: "02",
@@ -844,33 +843,33 @@ export const editorialPizzaMovement: MovementDefinition = {
 
     // --- Bottom Tier: Footer ---
     footer: {
-      brandColophon: "THE DESIGN TUTOR // CURRICULUM SPEC SPEC-003",
+      brandColophon: "THE DESIGN TUTOR | EDITORIAL NOIR",
       legalNotice:
-        "ACADEMIC DECONSTRUCTION PREPARED FOR THE DESIGN TUTOR CATALOG. RESEARCH VERIFIED AGAINST ESTABLISHED TYPOGRAPHIC LITERATURE.",
+        "Every design movement starts with a real-world client brief, followed by historical research, custom token mapping, and a production build you can inspect in code.",
       operationalDetails: [
-        "Curriculum Version: 3.2.0",
-        "Author: The Design Tutor Engineering Group",
+        "Design 01",
+        "Author: The Design Tutor | Juan Lagunas",
         "Sourced: Bringhurst, Müller-Brockmann, Heller",
       ],
       resourceLinks: [
         {
           label: "Letterform Archive (San Francisco)",
           url: "https://oa.letterformarchive.org",
-          tag: "DIGITAL ARCHIVE",
+          tag: "SOURCE",
           description:
             "Online collection of mid-century high-fashion periodicals and zines.",
         },
         {
           label: "Fonts In Use: Modern Serif Directory",
           url: "https://fontsinuse.com",
-          tag: "SPECIMEN",
+          tag: "SOURCE",
           description:
             "Curated real-world usage of Bodoni, Didot, and high-contrast editorial.",
         },
         {
           label: "Typewolf: Bodoni & High-Contrast Guide",
           url: "https://www.typewolf.com",
-          tag: "PAIRING GUIDE",
+          tag: "SOURCE",
           description:
             "Scale recommendations and web font rendering considerations.",
         },

@@ -32,7 +32,7 @@ const isEdu = computed(() => store.isEduMode);
     <PizzaSectionThree :data="sections.section04" :is-educational="isEdu" />
 
     <!-- Section 4: Fullscreen Horizontal Image Reel -->
-    <PizzaSectionFour />
+    <PizzaSectionFour :is-educational="isEdu" />
 
     <!-- Section 5: The Foundry Story, Core Values & Socials -->
     <PizzaSectionFive :data="sections.section02" :is-educational="isEdu" />

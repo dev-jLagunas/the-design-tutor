@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
       <div v-if="data.alertBanner" class="alert-banner-block bg-border">
         <div class="alert-indicator font-body">
           <Icon name="lucide:info" class="alert-icon" />
-          <span>DIRECTIVE NOTICE</span>
+          <span>NOTICE</span>
         </div>
         <p class="alert-body">{{ data.alertBanner.message }}</p>
       </div>
