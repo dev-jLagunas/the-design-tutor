@@ -83,24 +83,46 @@ export const sunpunchMovement: DesignMovementPayload = {
       id: "hero",
       sectionNumber: "00",
       eyebrow: "DROP 01 // VENICE BEACH, CA",
-      title: "SERIOUS SUN PROTECTION.",
+      title: "SERIOUS OPTICS.",
       titleItalic: "ZERO SERIOUS ATTITUDE.",
       subtitle:
-        "High-voltage statement eyewear built with shatterproof UV400 optics and runway silhouettes.",
+        "Runway-grade statement sunglasses engineered with shatterproof UV400 lenses, custom Italian acetate, and zero luxury markup.",
       description:
-        "Sunglasses have one job: shield your eyes. Everything else is pure fun. Six custom-molded frames built from premium acetate at honest prices ($60 to $85). Worldwide express shipping from Venice Beach.",
-      badge: "6 DEBUT FRAMES",
-      status: "WORLDWIDE SHIPPING",
+        "Sunglasses have one job: shield your eyes. Everything else is pure fun. Six sculptural frames built like optical tanks at honest flat pricing ($60 to $85)—shipped worldwide straight from Venice Beach.",
+      badge: "06 DEBUT FRAMES",
+      status: "UV400 LAB CERTIFIED",
       primaryAction: {
         label: "SHOP THE 6 FRAMES",
         href: "#collection",
       },
       secondaryAction: {
-        label: "SEE LAB SPECS",
+        label: "INSPECT LAB SPECS",
         href: "#specs",
       },
-      metrics: [],
-      tags: [],
+      metrics: [
+        {
+          value: "100%",
+          label: "UV400 SHIELD",
+          caption: "Full UVA/UVB optical block",
+        },
+        {
+          value: "$60–$85",
+          label: "FLAT PRICING",
+          caption: "No $300 designer tax",
+        },
+        {
+          value: "5-BARREL",
+          label: "STEEL HINGES",
+          caption: "German optical core-wire",
+        },
+      ],
+      tags: [
+        "SHATTERPROOF POLYCARBONATE",
+        "ITALIAN CELLULOSE ACETATE",
+        "ANTI-GLARE COATING",
+        "FAST $5 US SHIPPING",
+        "30-DAY FREE SWAPS",
+      ],
     },
     section01: {
       id: "collection",
@@ -255,21 +277,43 @@ export const sunpunchMovement: DesignMovementPayload = {
       title: "POP",
       titleItalic: "MAXIMALISM",
       subtitle:
-        "High-density e-commerce: bold acid hues, kinetic scale shifts, and expressive commerce architecture.",
+        "High-density e-commerce: bold acid hues, ink-framed sanctuary cards, and expressive merchandising.",
       description:
-        "Pop Maximalism rejects quiet beige restraint in favor of loud chromatic confidence, stacked typography, and sticker-slapped product merchandising without breaking checkout usability.",
-      badge: "STYLE 03 // POP MAXIMALISM",
-      status: "DIRECT-TO-CONSUMER SPEC",
+        "Pop Maximalism rejects quiet beige restraint in favor of loud chromatic confidence, chunky display typography, and tactile sticker-slapped product cards without breaking checkout usability.",
+      badge: "STYLE 03 // SPEC",
+      status: "HIGH-CONTRAST DTC",
       primaryAction: {
-        label: "CHEAT SHEET",
+        label: "OPEN CHEAT SHEET",
         href: "#tokens",
       },
       secondaryAction: {
         label: "EXPLORE ORIGINS",
         href: "#origins",
       },
-      metrics: [],
-      tags: [],
+      metrics: [
+        {
+          value: "2.5PX",
+          label: "INK BORDERS",
+          caption: "Hard zero-blur offset shadows",
+        },
+        {
+          value: "8-COLOR",
+          label: "ACID PALETTE",
+          caption: "White cards keep text crisp",
+        },
+        {
+          value: "3-LAYER",
+          label: "Z-DEPTH",
+          caption: "Canvas, cards, floating cutouts",
+        },
+      ],
+      tags: [
+        "INK-FRAMED CARDS",
+        "GEOMETRIC CALLOUTS",
+        "KINETIC MARQUEES",
+        "HIGH CONTRAST",
+        "IMPULSE CHECKOUT",
+      ],
     },
     section01: {
       id: "characteristics",

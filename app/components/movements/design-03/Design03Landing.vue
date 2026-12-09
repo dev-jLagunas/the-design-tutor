@@ -1,128 +1,70 @@
 <!-- components/movements/design-03/Design03Landing.vue -->
 <script setup lang="ts">
-import { computed } from "vue";
+import "~/assets/css/design-03/theme.css";
+import { computed, ref } from "vue";
 import { useShowcaseStore } from "~/stores/useShowcaseStore";
+import TheNavbar from "./TheNavbar.vue";
+import TheHero from "./TheHero.vue";
 
 const store = useShowcaseStore();
-
-// Hydrated dual-mode section container (Live Commercial vs. Educational)
 const sections = computed(() => store.activeSections as any);
-const isEdu = computed(() => store.isEduMode);
+
+export type CanvasBg =
+  | "bg-sanctuary"
+  | "bg-blue"
+  | "bg-yellow"
+  | "bg-pink"
+  | "bg-lime";
+
+// Global background state controlled via TheNavbar's BG chooser
+const globalCanvas = ref<CanvasBg>("bg-sanctuary");
 </script>
 
 <template>
-  <div v-if="sections" class="sunpunch-landing-root">
-    <div class="scaffold-placeholder flex-col flex-center">
-      <div class="mode-badge font-b-group">
-        {{
-          isEdu
-            ? "EDUCATIONAL MODE // DESIGN 03"
-            : "LIVE COMMERCIAL MODE // DROP 01"
-        }}
-      </div>
+  <div v-if="sections" :class="['sunpunch-landing-root', globalCanvas]">
+    <!-- Fixed Ben-Day halftone dot texture layer across the global canvas -->
+    <div class="halftone-overlay" aria-hidden="true"></div>
 
-      <h1 class="hero-display-title">
-        {{ sections.hero?.title || "SUNPUNCH EYEWEAR" }}
-      </h1>
+    <!-- Top-level tactile navigation bar -->
+    <TheNavbar v-model:canvas="globalCanvas" />
+    <TheHero />
 
-      <p v-if="sections.hero?.subtitle" class="hero-subtitle">
-        {{ sections.hero.subtitle }}
-      </p>
-
-      <p class="scaffold-status-msg">
-        New design has been created and is routeable to.
-      </p>
-
-      <div class="spec-status-cluster flex-center">
-        <span class="status-chip">SLUG: sunpunch-eyewear</span>
-        <span class="status-chip">CATEGORY: Maximalism</span>
-        <span class="status-chip">PRICE: $60 – $85</span>
-      </div>
-    </div>
+    <!-- Main sectional canvas container -->
+    <main class="landing-main-stage">
+      <!-- Sections 00–05 will mount sequentially here -->
+    </main>
   </div>
 </template>
 
 <style scoped>
-/* Base theme variables and landing container scaffolding */
 .sunpunch-landing-root {
+  position: relative;
   min-height: 100vh;
   width: 100%;
-  background-color: var(--color-bg, #faf7f0);
-  color: var(--color-text, #0e0e11);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  box-sizing: border-box;
+  transition: background-color var(--transition-smooth);
 }
 
-.scaffold-placeholder {
+.halftone-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* Layer 1: Sparse, razor-thin black elongated diamond stars (4 per 640x640 tile)
+     Layer 2: Original subtle 16px background dot grid */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpath d='M118 72 L119.1 94 L131 95 L119.1 96 L118 118 L116.9 96 L105 95 L116.9 94 Z' fill='%230E0E11' fill-opacity='0.12'/%3E%3Cpath d='M492 184 L493 202 L503 203 L493 204 L492 222 L491 204 L481 203 L491 202 Z' fill='%230E0E11' fill-opacity='0.1'/%3E%3Cpath d='M246 410 L247.1 432 L259 433 L247.1 434 L246 456 L244.9 434 L233 433 L244.9 432 Z' fill='%230E0E11' fill-opacity='0.11'/%3E%3Cpath d='M558 518 L559 535 L568 536 L559 537 L558 554 L557 537 L548 536 L557 535 Z' fill='%230E0E11' fill-opacity='0.1'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(14, 14, 17, 0.1) 1.25px, transparent 1.25px);
+  background-size:
+    640px 640px,
+    16px 16px;
+  background-position:
+    0 0,
+    0 0;
+}
+
+.landing-main-stage {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 680px;
-  background: #ffffff;
-  border: 2.5px solid #0e0e11;
-  box-shadow: 6px 6px 0px #0e0e11;
-  border-radius: 14px;
-  padding: 3rem 2rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.mode-badge {
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  background: #d8ff38;
-  color: #0e0e11;
-  border: 1.5px solid #0e0e11;
-}
-
-.hero-display-title {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: #0e0e11;
-  margin: 0;
-}
-
-.hero-subtitle {
-  font-size: 1rem;
-  color: #5a5a66;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.scaffold-status-msg {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ff4d00;
-  margin: 0;
-}
-
-.spec-status-cluster {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 0.5rem;
-}
-
-.status-chip {
-  font-size: 0.72rem;
-  font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
-  font-weight: 700;
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  background: #f4f4f6;
-  border: 1px solid #d4d4d8;
-  color: #0e0e11;
 }
 </style>
