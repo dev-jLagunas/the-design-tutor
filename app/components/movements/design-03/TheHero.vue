@@ -148,18 +148,17 @@ const productSequence: SequenceFrame[] = [
 // =========================================================================
 const crawlerFrames = [
   { num: "01", src: "/images/design03/lens1-b.webp" },
-  { num: "02", src: "/images/design03/lens2-a.webp" },
-  { num: "03", src: "/images/design03/lens3-a.webp" },
-  { num: "04", src: "/images/design03/lens1-c.webp" },
-  { num: "05", src: "/images/design03/lens2-b.webp" },
-  { num: "06", src: "/images/design03/lens3-b.webp" },
+  { num: "02", src: "/images/design03/lens1-c.webp" },
+  { num: "03", src: "/images/design03/lens2-a.webp" },
+  { num: "04", src: "/images/design03/lens3-a.webp" },
+  { num: "05", src: "/images/design03/lens3-b.webp" },
+  { num: "06", src: "/images/design03/lens2-b.webp" },
 ];
 
 const heroGlassesIdx = ref(0);
 const modelFrameIdx = ref(0);
 const productFrameIdx = ref(0);
 
-// Independent magnifying glass loupe state per image card
 const loupes = reactive<
   Record<"heroGlasses" | "model" | "product", LoupeState>
 >({
@@ -303,9 +302,10 @@ onBeforeUnmount(() => {
     <div class="container">
       <div class="bento-grid">
         <!-- =================================================================
-             6 FLOATING STICKER PLACEHOLDERS ACROSS GRID SEAMS
+             6 FLOATING STICKER PLACEHOLDERS (Scatter left & right with tiles)
              ================================================================= -->
         <div
+          data-exit-dir="left"
           class="seam-sticker seam-sticker-a gsap-seam-sticker"
           aria-hidden="true"
           title="Custom sticker slot A"
@@ -322,6 +322,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          data-exit-dir="right"
           class="seam-sticker seam-sticker-b gsap-seam-sticker"
           aria-hidden="true"
           title="Custom sticker slot B"
@@ -345,6 +346,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          data-exit-dir="left"
           class="seam-sticker seam-sticker-c gsap-seam-sticker"
           aria-hidden="true"
           title="Custom sticker slot C"
@@ -372,6 +374,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          data-exit-dir="right"
           class="seam-sticker seam-sticker-d gsap-seam-sticker"
           aria-hidden="true"
           title="Custom sticker slot D"
@@ -388,6 +391,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          data-exit-dir="left"
           class="seam-sticker seam-sticker-e gsap-seam-sticker"
           aria-hidden="true"
           title="Custom sticker slot E"
@@ -412,6 +416,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          data-exit-dir="right"
           class="seam-sticker seam-sticker-f gsap-seam-sticker"
           aria-hidden="true"
           title="Custom sticker slot F"
@@ -427,9 +432,12 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- -----------------------------------------------------------------
-             TILE 01 (TOP ROW): MAIN STATEMENT CARD
+             TILE 01 (TOP LEFT): MAIN STATEMENT CARD -> EXITS LEFT
              ----------------------------------------------------------------- -->
-        <article class="card bento-tile tile-headline gsap-bento-card">
+        <article
+          data-exit-dir="left"
+          class="card bento-tile tile-headline gsap-bento-card"
+        >
           <div class="tile-top-bar">
             <span class="eyebrow text-secondary">{{ hero.eyebrow }}</span>
             <span class="eyebrow hide-xs">{{ hero.badge }}</span>
@@ -452,9 +460,10 @@ onBeforeUnmount(() => {
         </article>
 
         <!-- -----------------------------------------------------------------
-             TILE 01B (TOP ROW): PURE SUNGLASSES IMAGE SEQUENCE + MAGNIFIER
+             TILE 01B (TOP CENTER): PURE SUNGLASSES SEQUENCE -> EXITS LEFT
              ----------------------------------------------------------------- -->
         <article
+          data-exit-dir="left"
           class="card bento-tile tile-media-card tile-hero-glasses gsap-bento-card"
           @mouseenter="(e) => handleLoupeEnter('heroGlasses', e)"
           @mousemove="(e) => handleLoupeMove('heroGlasses', e)"
@@ -467,7 +476,6 @@ onBeforeUnmount(() => {
               class="full-bleed-img"
             />
 
-            <!-- Tactile Ink-Bordered Magnifying Glass Loupe -->
             <div
               v-if="loupes.heroGlasses.active"
               class="magnifier-rig"
@@ -492,9 +500,9 @@ onBeforeUnmount(() => {
         </article>
 
         <!-- -----------------------------------------------------------------
-             TILE 02: FULL-BLEED MODEL SEQUENCE CARD + MAGNIFIER
+             TILE 02 (TOP RIGHT): MODEL SEQUENCE CARD -> EXITS RIGHT
              ----------------------------------------------------------------- -->
-        <div class="tile-model-wrapper gsap-bento-card">
+        <div data-exit-dir="right" class="tile-model-wrapper gsap-bento-card">
           <div
             class="shape-box shape-star hero-star-corner"
             style="--shape-bg: var(--accent-pink); color: #ffffff"
@@ -519,7 +527,6 @@ onBeforeUnmount(() => {
                 class="full-bleed-img"
               />
 
-              <!-- Tactile Ink-Bordered Magnifying Glass Loupe -->
               <div
                 v-if="loupes.model.active"
                 class="magnifier-rig"
@@ -545,9 +552,9 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- -----------------------------------------------------------------
-             TILE 03: FULL-BLEED PRODUCT SEQUENCE CARD + MAGNIFIER
+             TILE 03 (BOTTOM LEFT): PRODUCT SEQUENCE CARD -> EXITS LEFT
              ----------------------------------------------------------------- -->
-        <div class="tile-product-wrapper gsap-bento-card">
+        <div data-exit-dir="left" class="tile-product-wrapper gsap-bento-card">
           <div
             class="shape-box shape-star hero-star-corner hero-star-reverse"
             style="--shape-bg: var(--accent-yellow)"
@@ -572,7 +579,6 @@ onBeforeUnmount(() => {
                 class="full-bleed-img"
               />
 
-              <!-- Tactile Ink-Bordered Magnifying Glass Loupe -->
               <div
                 v-if="loupes.product.active"
                 class="magnifier-rig"
@@ -598,9 +604,12 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- -----------------------------------------------------------------
-             TILE 04: LAB METRICS CARD
+             TILE 04 (BOTTOM CENTER): LAB METRICS CARD -> EXITS RIGHT
              ----------------------------------------------------------------- -->
-        <article class="card bento-tile tile-metrics gsap-bento-card">
+        <article
+          data-exit-dir="right"
+          class="card bento-tile tile-metrics gsap-bento-card"
+        >
           <div class="simple-card-header">
             <span class="eyebrow text-secondary hide-xs">{{
               hero.status
@@ -626,9 +635,12 @@ onBeforeUnmount(() => {
         </article>
 
         <!-- -----------------------------------------------------------------
-             TILE 05: OPTICAL MANIFESTO CARD
+             TILE 05 (BOTTOM RIGHT): OPTICAL MANIFESTO CARD -> EXITS RIGHT
              ----------------------------------------------------------------- -->
-        <article class="card bento-tile tile-tags gsap-bento-card">
+        <article
+          data-exit-dir="right"
+          class="card bento-tile tile-tags gsap-bento-card"
+        >
           <div class="simple-card-header">
             <span class="eyebrow text-secondary hide-xs">OPTICAL SPEC</span>
             <h2 class="font-display info-card-title">ZERO MARKUP.</h2>
@@ -643,9 +655,10 @@ onBeforeUnmount(() => {
         </article>
 
         <!-- -----------------------------------------------------------------
-             BOTTOM ROW: HALF-WIDTH PRIMARY & SECONDARY CTA BUTTONS
+             BOTTOM ROW: HALF-WIDTH CTAS (LEFT EXITS LEFT, RIGHT EXITS RIGHT)
              ----------------------------------------------------------------- -->
         <a
+          data-exit-dir="left"
           :href="hero.primaryAction.href"
           class="btn-primary bento-cta-btn tile-cta-primary gsap-bento-card"
           @click.prevent="scrollToHref(hero.primaryAction.href)"
@@ -654,6 +667,7 @@ onBeforeUnmount(() => {
         </a>
 
         <a
+          data-exit-dir="right"
           :href="hero.secondaryAction.href"
           class="btn-secondary bento-cta-btn tile-cta-secondary gsap-bento-card"
           @click.prevent="scrollToHref(hero.secondaryAction.href)"
@@ -664,11 +678,14 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- =====================================================================
-         SECTION TRANSITION CRAWLER BANNER: SUBTLE NUMBERS + PROMINENT GLASSES
+         SECTION TRANSITION CRAWLER BANNER -> EXITS LEFT ON SCROLL
          ===================================================================== -->
-    <div class="hero-crawler-band bg-lime" aria-label="Debut 01 to 06 preview">
+    <div
+      data-exit-dir="left"
+      class="hero-crawler-band"
+      aria-label="Debut 01 to 06 preview"
+    >
       <div class="crawler-track">
-        <!-- First sequence 01..06 -->
         <div
           v-for="item in crawlerFrames"
           :key="`a-${item.num}`"
@@ -682,7 +699,6 @@ onBeforeUnmount(() => {
           />
         </div>
 
-        <!-- Duplicate sequence 01..06 for seamless infinite loop -->
         <div
           v-for="item in crawlerFrames"
           :key="`b-${item.num}`"
@@ -1198,7 +1214,6 @@ onBeforeUnmount(() => {
   z-index: 2;
 }
 
-/* Crisp glass reflection crescent inside the loupe */
 .lens-glint {
   position: absolute;
   top: 10px;
@@ -1211,7 +1226,6 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-/* Angled tactile handle extending from bottom-right of the circular lens */
 .magnifier-handle {
   position: absolute;
   bottom: -18px;
@@ -1366,7 +1380,6 @@ onBeforeUnmount(() => {
   padding-inline: var(--space-6);
 }
 
-/* Much smaller, understated monospace index number */
 .crawler-num {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.72rem;
@@ -1377,7 +1390,6 @@ onBeforeUnmount(() => {
   margin-top: 4px;
 }
 
-/* Prominent cutout eyewear silhouette */
 .crawler-cutout-img {
   width: 128px;
   height: 60px;
