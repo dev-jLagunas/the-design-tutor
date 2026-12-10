@@ -1052,7 +1052,7 @@ onBeforeUnmount(() => {
   position: absolute;
   top: -8px;
   right: -6px;
-  width: 44px;
+  width: 88px;
   padding: 6px;
   z-index: 15;
   pointer-events: none;

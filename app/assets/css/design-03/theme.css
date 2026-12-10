@@ -3,14 +3,12 @@
    assets/css/design-03/theme.css
    ========================================================================== */
 
-/* -------------------------------------------------------------------------
-   00. FONT IMPORTS
-   ------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap");
-
-:root {
+/* ==========================================================================
+   RESET, ROOT & SCOPED TOKENS
+   ========================================================================== */
+.sunpunch-landing-root {
   /* -----------------------------------------------------------------------
-     1. TYPOGRAPHY: STRICT 2-FONT LIMIT
+     1. TYPOGRAPHY: STRICT 2-FONT LIMIT (Scoped to Design 03 only)
      ----------------------------------------------------------------------- */
   --font-display: "Syne", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
@@ -94,12 +92,7 @@
      7. LAYOUT DEFAULTS
      ----------------------------------------------------------------------- */
   --container-max: 1800px;
-}
 
-/* ==========================================================================
-   RESET & ROOT
-   ========================================================================== */
-.sunpunch-landing-root {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -116,56 +109,56 @@
 }
 
 /* ==========================================================================
-   TYPOGRAPHY UTILITIES
+   TYPOGRAPHY UTILITIES (Scoped to Design 03)
    ========================================================================== */
-.font-display {
+.sunpunch-landing-root .font-display {
   font-family: var(--font-display);
   line-height: var(--line-height-tight);
 }
 
-.font-body {
+.sunpunch-landing-root .font-body {
   font-family: var(--font-body);
 }
 
-.text-muted {
+.sunpunch-landing-root .text-muted {
   color: var(--color-muted);
 }
-.text-secondary {
+.sunpunch-landing-root .text-secondary {
   color: var(--color-text-secondary);
 }
 
-.text-xs {
+.sunpunch-landing-root .text-xs {
   font-size: var(--text-xs);
 }
-.text-sm {
+.sunpunch-landing-root .text-sm {
   font-size: var(--text-sm);
 }
-.text-base {
+.sunpunch-landing-root .text-base {
   font-size: var(--text-base);
 }
-.text-lg {
+.sunpunch-landing-root .text-lg {
   font-size: var(--text-lg);
 }
-.text-xl {
+.sunpunch-landing-root .text-xl {
   font-size: var(--text-xl);
 }
-.text-2xl {
+.sunpunch-landing-root .text-2xl {
   font-size: var(--text-2xl);
 }
-.text-3xl {
+.sunpunch-landing-root .text-3xl {
   font-size: var(--text-3xl);
   line-height: var(--line-height-tight);
 }
-.text-4xl {
+.sunpunch-landing-root .text-4xl {
   font-size: var(--text-4xl);
   line-height: var(--line-height-tight);
 }
-.text-5xl {
+.sunpunch-landing-root .text-5xl {
   font-size: var(--text-5xl);
   line-height: var(--line-height-tight);
 }
 
-.eyebrow {
+.sunpunch-landing-root .eyebrow {
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 800;
@@ -176,14 +169,14 @@
 /* ==========================================================================
    TACTILE CONTAINERS & SURFACE CARDS
    ========================================================================== */
-.container {
+.sunpunch-landing-root .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--space-4);
 }
 
-.card {
+.sunpunch-landing-root .card {
   background-color: var(--color-card);
   border: var(--border-heavy);
   border-radius: var(--radius-lg);
@@ -194,33 +187,33 @@
 }
 
 /* Surface color modifiers for accents or chromatic sections */
-.bg-sanctuary {
+.sunpunch-landing-root .bg-sanctuary {
   background-color: var(--color-bg);
 }
-.bg-white {
+.sunpunch-landing-root .bg-white {
   background-color: var(--color-surface);
 }
-.bg-lime {
+.sunpunch-landing-root .bg-lime {
   background-color: var(--accent-lime);
 }
-.bg-orange {
+.sunpunch-landing-root .bg-orange {
   background-color: var(--accent-orange);
   color: #ffffff;
 }
-.bg-blue {
+.sunpunch-landing-root .bg-blue {
   background-color: var(--accent-blue);
   color: #ffffff;
 }
-.bg-pink {
+.sunpunch-landing-root .bg-pink {
   background-color: var(--accent-pink);
   color: #ffffff;
 }
-.bg-yellow {
+.sunpunch-landing-root .bg-yellow {
   background-color: var(--accent-yellow);
 }
 
 /* Static Badges: Crisp rectangular tags (never pill-shaped) */
-.badge {
+.sunpunch-landing-root .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -238,14 +231,14 @@
   user-select: none;
 }
 
-.divider {
+.sunpunch-landing-root .divider {
   width: 100%;
   height: 2.5px;
   background-color: var(--color-border);
   margin-block: var(--space-8);
 }
 
-.grid-cards {
+.sunpunch-landing-root .grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-6);
@@ -254,7 +247,7 @@
 /* ==========================================================================
    GEOMETRIC SHAPE CONTAINERS (With Crisp 2.5px Border + Hard Shadow)
    ========================================================================== */
-.shape-box {
+.sunpunch-landing-root .shape-box {
   --shape-bg: var(--color-surface);
   position: relative;
   display: inline-flex;
@@ -266,7 +259,7 @@
   isolation: isolate;
 }
 
-.shape-circle {
+.sunpunch-landing-root .shape-circle {
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background-color: var(--shape-bg);
@@ -275,7 +268,7 @@
   padding: var(--space-5);
 }
 
-.shape-square {
+.sunpunch-landing-root .shape-square {
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-xs);
   background-color: var(--shape-bg);
@@ -284,14 +277,14 @@
   padding: var(--space-5);
 }
 
-.shape-triangle,
-.shape-star {
+.sunpunch-landing-root .shape-triangle,
+.sunpunch-landing-root .shape-star {
   aspect-ratio: 1 / 1;
   filter: drop-shadow(4px 4px 0px var(--color-border));
 }
 
-.shape-triangle::before,
-.shape-star::before {
+.sunpunch-landing-root .shape-triangle::before,
+.sunpunch-landing-root .shape-star::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -300,8 +293,8 @@
   z-index: -2;
 }
 
-.shape-triangle::after,
-.shape-star::after {
+.sunpunch-landing-root .shape-triangle::after,
+.sunpunch-landing-root .shape-star::after {
   content: "";
   position: absolute;
   inset: 3px;
@@ -310,12 +303,12 @@
   z-index: -1;
 }
 
-.shape-triangle {
+.sunpunch-landing-root .shape-triangle {
   --shape-clip: polygon(50% 4%, 4% 94%, 96% 94%);
   padding: 38% 18% 14%;
 }
 
-.shape-star {
+.sunpunch-landing-root .shape-star {
   --shape-clip: polygon(
     50% 0%,
     61% 14%,
@@ -344,9 +337,9 @@
 /* ==========================================================================
    TACTILE POP BUTTONS (Pill shape = clickable affordance)
    ========================================================================== */
-.btn-primary,
-.btn-secondary,
-.btn-tertiary {
+.sunpunch-landing-root .btn-primary,
+.sunpunch-landing-root .btn-secondary,
+.sunpunch-landing-root .btn-tertiary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -367,50 +360,50 @@
 }
 
 /* Primary CTA: Bright Orange (Use sparingly for core conversion actions) */
-.btn-primary {
+.sunpunch-landing-root .btn-primary {
   background-color: var(--accent-orange);
   color: #ffffff;
   border: var(--border-heavy);
   box-shadow: var(--shadow-hard-sm);
 }
 
-.btn-primary:hover {
+.sunpunch-landing-root .btn-primary:hover {
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-hard);
 }
 
-.btn-primary:active {
+.sunpunch-landing-root .btn-primary:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0px var(--color-border);
 }
 
 /* Secondary Action: High-visibility Acid Green -> Pure White on hover */
-.btn-secondary {
+.sunpunch-landing-root .btn-secondary {
   background-color: transparent;
   color: var(--color-text);
   border: var(--border-heavy);
   box-shadow: var(--shadow-hard-sm);
 }
 
-.btn-secondary:hover {
+.sunpunch-landing-root .btn-secondary:hover {
   background-color: var(--accent-lime);
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-hard);
 }
 
-.btn-secondary:active {
+.sunpunch-landing-root .btn-secondary:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0px var(--color-border);
 }
 
 /* Tertiary Link Button */
-.btn-tertiary {
+.sunpunch-landing-root .btn-tertiary {
   background-color: transparent;
   color: var(--color-text);
   border: 2px solid transparent;
 }
 
-.btn-tertiary:hover {
+.sunpunch-landing-root .btn-tertiary:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 2.5px;

@@ -20,6 +20,9 @@ export default defineNuxtConfig({
       "Shippori+Mincho": [500, 600],
       "Zen+Kaku+Gothic+New": [400, 500, 700],
       "Cormorant+Garamond": [500, 600],
+
+      // Movement 03: Pop Maximalism
+      Syne: [700, 800],
     },
     display: "swap",
     prefetch: true,

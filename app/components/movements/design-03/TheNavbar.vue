@@ -281,7 +281,7 @@ onBeforeUnmount(() => {
       <Transition name="drawer-fade">
         <div
           v-if="isDrawerOpen"
-          class="drawer-backdrop"
+          class="drawer-backdrop sunpunch-landing-root"
           @click.self="closeDrawer"
         >
           <!-- Left-Side Visual Showcase Stage over Overlay -->
@@ -714,6 +714,7 @@ onBeforeUnmount(() => {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
+  min-height: unset;
   background-color: rgba(14, 14, 17, 0.6);
   backdrop-filter: blur(4px);
   z-index: 999;

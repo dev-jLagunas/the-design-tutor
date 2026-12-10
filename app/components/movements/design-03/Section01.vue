@@ -35,10 +35,10 @@ const items = computed<UniversalItem[]>(() => section.value.items ?? []);
 // HEADER PORTRAIT STOP-MOTION SEQUENCE (4-Frame Model Reel + Hover Pause)
 // =========================================================================
 const headerPortraitSequence = [
-  "/images/design03/model1-a.webp",
-  "/images/design03/model1-b.webp",
-  "/images/design03/model1-c.webp",
-  "/images/design03/model1-d.webp",
+  "/images/design03/model2-a.webp",
+  "/images/design03/model2-b.webp",
+  "/images/design03/model2-c.webp",
+  "/images/design03/model2-d.webp",
 ];
 
 const portraitFrameIdx = ref(0);
@@ -188,6 +188,13 @@ const startSequences = () => {
 
 const selectItem = (index: number) => {
   activeIndex.value = index;
+  frameIdx.value = 0;
+};
+
+const stepActiveItem = (delta: number) => {
+  const total = items.value.length;
+  if (!total) return;
+  activeIndex.value = (activeIndex.value + delta + total) % total;
   frameIdx.value = 0;
 };
 
@@ -542,7 +549,7 @@ onBeforeUnmount(() => {
              ----------------------------------------------------------------- -->
         <div v-if="activeItem" class="active-stage-wrapper gsap-s1-reveal">
           <article class="card active-stage-card">
-            <!-- Top Meta Strip + 50% Larger Rotating Geometric Price Tag -->
+            <!-- Top Meta Strip + Blocked Stepper Arrows + Rotating Price Tag -->
             <div class="stage-top-strip">
               <div class="stage-badges">
                 <span class="badge bg-yellow">
@@ -556,22 +563,79 @@ onBeforeUnmount(() => {
                 </span>
               </div>
 
-              <!-- 50% Larger Rotating Geometric Price Stamp on Active Stage -->
-              <div
-                v-if="activeItem.price !== undefined"
-                :class="[
-                  'shape-box',
-                  'price-shape-stage',
-                  activePricePreset.shapeClass,
-                ]"
-                :style="{
-                  '--shape-bg': activePricePreset.bg,
-                  color: activePricePreset.color,
-                }"
-              >
-                <span class="font-display price-shape-stage-text">
-                  ${{ activeItem.price }}
-                </span>
+              <div class="stage-top-controls">
+                <!-- Blocked Carbon-Ink Left / Right Option Switcher Arrows -->
+                <div
+                  class="stage-nav-arrows"
+                  role="group"
+                  aria-label="Cycle through frames"
+                >
+                  <button
+                    type="button"
+                    class="stage-arrow-btn"
+                    aria-label="Previous option"
+                    title="Previous option"
+                    @click="stepActiveItem(-1)"
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12.5 4.5L7 10L12.5 15.5"
+                        stroke="currentColor"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="stage-arrow-btn"
+                    aria-label="Next option"
+                    title="Next option"
+                    @click="stepActiveItem(1)"
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M7.5 4.5L13 10L7.5 15.5"
+                        stroke="currentColor"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- 50% Larger Rotating Geometric Price Stamp on Active Stage -->
+                <div
+                  v-if="activeItem.price !== undefined"
+                  :class="[
+                    'shape-box',
+                    'price-shape-stage',
+                    activePricePreset.shapeClass,
+                  ]"
+                  :style="{
+                    '--shape-bg': activePricePreset.bg,
+                    color: activePricePreset.color,
+                  }"
+                >
+                  <span class="font-display price-shape-stage-text">
+                    ${{ activeItem.price }}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -696,7 +760,7 @@ onBeforeUnmount(() => {
       <Transition name="modal-pop">
         <div
           v-if="isModalOpen && activeItem"
-          class="lightbox-backdrop"
+          class="lightbox-backdrop sunpunch-landing-root"
           role="dialog"
           aria-modal="true"
           :aria-label="`${activeItem.title} expanded view`"
@@ -1284,12 +1348,65 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
 }
 
+.stage-top-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+/* Blocked Carbon-Ink Option Stepper Arrows */
+.stage-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
+  color: #ffffff;
+  border: var(--border-heavy);
+  box-shadow: var(--shadow-hard-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.stage-arrow-btn:hover {
+  background-color: var(--accent-lime);
+  color: var(--color-text);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard);
+}
+
+.stage-arrow-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .stage-arrow-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 /* Accent-Lime Stop-Motion Viewport */
 .stage-media-box {
   position: relative;
   width: 100%;
   height: 290px;
-  background-color: var(--accent-lime);
+  background-color: var(--color-surface);
   border: var(--border-heavy);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1353,8 +1470,8 @@ onBeforeUnmount(() => {
   gap: 5px;
   padding: 6px 15px;
   border-radius: var(--radius-pill);
-  background-color: var(--accent-orange);
-  color: #ffffff;
+  background-color: var(--accent-lime);
+  color: var(--color-text);
   border: var(--border-heavy);
   box-shadow: var(--shadow-hard-sm);
   font-family: var(--font-body);
@@ -1477,6 +1594,7 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  min-height: unset;
   background-color: rgba(14, 14, 17, 0.72);
   backdrop-filter: blur(4px);
   display: flex;
